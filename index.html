@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeSMP Farm Rehberi</title>
+<meta name="description" content="TeSMP satış fiyatlarına göre en kârlı farmlar, craft ve köylü takası kârları, nerf riski ve kazanç hesaplayıcı.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23ff8a2b' d='M1 1h6v6H1z'/><path fill='%23ffd08a' d='M2 2h2v2H2z'/></svg>">
+<style>
+:root{color-scheme:dark;--bg:#191c1b;--card:#222725;--sunk:#141716;--line:#39403c;--text:#ece8de;--mute:#a9b0a8;--resin:#ff8a2b;--good:#96d67f;--bad:#ff8377;--warn:#f2c14e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main,header>div,footer{max-width:1080px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:36px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.5rem;margin:64px 0 6px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)} .good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--resin)}
+:focus-visible{outline:2px solid var(--resin);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--sunk);border-bottom:2px solid var(--line);overflow-x:auto}
+nav div{max-width:1080px;margin:auto;padding:0 8px;display:flex}
+nav a{color:var(--text);text-decoration:none;padding:12px 10px;white-space:nowrap;font-size:.93rem}
+nav a:hover{color:var(--resin)}
+.panel{background:var(--card);border:2px solid var(--line);padding:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--mute);align-content:start}
+input,select{font:inherit;color:var(--text);background:var(--sunk);border:2px solid var(--line);padding:8px 10px;width:100%;min-height:42px;border-radius:0}
+input[type=range]{padding:0;accent-color:var(--resin);border:0;background:none}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.pick{border-top:4px solid var(--resin)}
+.pick .big{font-size:1.6rem;font-weight:700;line-height:1.2}
+.pick p{font-size:.94rem;margin:8px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 100px 84px;gap:12px;align-items:center}
+.head{padding:8px 16px;color:var(--mute);font-size:.85rem}
+.row>:not(:first-child){text-align:right}
+details.farm{background:var(--card);border:2px solid var(--line);margin-bottom:6px}
+details.farm summary{cursor:pointer;padding:12px 16px;list-style:none}
+details.farm summary::-webkit-details-marker{display:none}
+details.farm[open] summary{border-bottom:2px solid var(--line)}
+details.farm summary:hover b{color:var(--resin)}
+.body{padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.body ol{margin:0 0 12px;padding-left:20px}.body li{margin-bottom:6px}
+.bar{height:4px;background:var(--sunk);margin-top:6px}.bar i{display:block;height:100%;background:var(--resin)}
+.risk{letter-spacing:1px}
+.scroll{overflow-x:auto;border:2px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;font-size:.85rem}
+td.num,th.num{text-align:right}
+tr:last-child td{border:0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;margin-top:16px}
+.list div{border-top:1px solid var(--line);padding:14px 0}
+.list p{margin:0;color:var(--mute);font-size:.95rem}
+button{font:inherit;color:var(--text);background:var(--card);border:2px solid var(--line);padding:8px 14px;cursor:pointer;min-height:42px}
+button:hover{border-color:var(--resin)}
+footer{margin-top:72px;padding-bottom:40px;color:var(--mute);font-size:.9rem}
+@media(max-width:680px){
+ .row{grid-template-columns:minmax(0,1fr) auto}.row>:nth-child(n+3){display:none}
+ .body{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Bölümler"><div>
+<a href="#plan">Planım</a><a href="#farmlar">Farmlar</a><a href="#gizli">Gizli kârlar</a><a href="#cevir">Craft ve takas</a><a href="#tuzak">Tuzaklar</a><a href="#nerf">Nerf takibi</a><a href="#hesap">Hesaplayıcı</a><a href="#fiyat">Fiyatlar</a>
+</div></nav>
+<main>
+<h1>TeSMP'de şu an ne farmlamalısın?</h1>
+<p class="mute" id="status">Fiyatlar yükleniyor…</p>
+
+<section id="plan">
+<form class="panel form" id="planForm">
+<label>Hangi aşamadasın?<select name="stage"><option value="0">Yeni başladım</option><option value="1">Elmas ekipmanım var</option><option value="2">Zenginim, büyük kurarım</option></select></label>
+<label>Nasıl oynuyorsun?<select name="style"><option value="any">Fark etmez</option><option value="active">Başında oynarım</option><option value="afk">AFK bırakırım</option></select></label>
+<label>Günde kaç saat?<input name="hours" type="number" min="0.5" max="24" step="0.5" value="3"></label>
+<label>Kaç gün için plan?<input name="days" type="number" min="1" max="90" value="14"></label>
+<label>Nerf riskine bakışın<select name="caution"><option value="1">Dengeli</option><option value="2">Garantici</option><option value="0">Riski umursamam</option></select></label>
+</form>
+<div class="picks" id="picks" aria-live="polite"></div>
+<p class="mute" style="margin-top:12px">Sıralama; dönem sonu kazancı, kurulum süresi, nerf ihtimali ve tahminin güvenilirliğine göre yapılır. Servet III büyün yoksa patates gelirini %40, elmas gelirini yarı yarıya düşük düşün.</p>
+</section>
+
+<section id="farmlar">
+<h2>Farm sıralaması</h2>
+<p class="mute">Kazançlar oyuncuların değil sunucunun satış fiyatıyla hesaplandı. Saatlik hızlar tahmindir: bir farmı aç, kendi ölçtüğün hızı yaz, sıralama güncellensin.</p>
+<div class="form" style="margin:16px 0">
+<label>Göster<select id="filter"><option value="all">Hepsi</option><option value="afk">Sadece AFK</option><option value="active">Sadece aktif</option><option value="safe">Düşük nerf riski</option><option value="start">Başlangıç seviyesi</option></select></label>
+<label>Sırala<select id="sort"><option value="p">Saatlik net kazanç</option><option value="r">En düşük risk</option><option value="s">En hızlı kurulum</option></select></label>
+<label><span>Nerf gelirse? <b class="num" id="nerfOut">%0</b></span><input id="nerf" type="range" min="0" max="75" step="5" value="0"></label>
+</div>
+<p class="mute" id="nerfNote" hidden>Fiyat düşüşü riskle orantılı uygulanıyor: 5/5 riskli farm tam düşer, 1/5 riskli farm beşte biri kadar.</p>
+<div class="row head" aria-hidden="true"><span>Farm</span><span>Net $/saat</span><span>1M$ süresi</span><span>Nerf riski</span></div>
+<div id="farms"></div>
+<button id="reset" type="button">Hızlarımı sıfırla</button>
+</section>
+
+<section id="gizli"><h2>Akla gelmeyen kârlar</h2><p class="mute">Fiyat tablosu, tarifler ve ganimet oranları birlikte incelenince çıkan fırsatlar.</p><div class="list" id="tricks"></div></section>
+
+<section id="cevir">
+<h2>Çevirince kâr edenler</h2>
+<p class="mute">Oyundaki bütün tarifler ve köylü takasları fiyat tablosuyla karşılaştırıldı. Maliyet, malzemeyi sunucuya satsan alacağın paradır.</p>
+<h3 style="margin-top:20px">Craft ve fırın</h3><div class="scroll"><table id="crafts"></table></div>
+<p class="warn" style="margin-top:8px">Reçine tuğla için güncelleme notu 0,75$, fiyat tablosu 1,5$ diyor. Fırınlamadan önce oyunda <code>/worth</code> ile bak.</p>
+<h3 style="margin-top:28px">Köylü ve seyyar tüccar</h3><div class="scroll"><table id="trades"></table></div>
+<p class="mute" style="margin-top:8px">İyileştirilmiş: zombi köylüyken senin iyileştirdiğin köylünün kalıcı indirimi. Zümrüt, sunucu fiyatından sayıldı.</p>
+</section>
+
+<section id="tuzak"><h2>Para kaybettiren tuzaklar</h2><div class="list" id="traps"></div>
+<h2>Bu sunucuya özel kurallar</h2><div class="list" id="rules"></div></section>
+
+<section id="nerf">
+<h2>Nerf takibi</h2>
+<p>Reçine örneği kalıbı gösteriyor: kolay ölçeklenen, bir anda herkesin kurduğu ve piyasaya para basan ürün ilk kesilen oluyor. Riski şöyle yönet:</p>
+<ul>
+<li>Kurulum süresini 2 günde çıkarmayan riskli farmı kurma.</li>
+<li>Gelirini en az iki farklı üründen sağla, biri 1-2 riskli olsun.</li>
+<li>Riskli ürünü stoklama, her oturum sonunda sat.</li>
+<li>Her güncellemede önce o ürünün yan ürünlerine bak. Fiyatı unutulan bir eşya kalmış olabilir.</li>
+<li>Fiyatı düşen farmı hemen yıkma: yan ürüne çevrilebiliyorsa yaşamaya devam eder.</li>
+</ul>
+<div class="scroll"><table id="history"></table></div>
+</section>
+
+<section id="hesap">
+<h2>Kendi farmını ya da spawnerını hesapla</h2>
+<p class="mute">Spawnerlar pasif gelir sağlar ama 30 gün ömürlüdür. Alırken fiyatını ve saatlik üretimini gir. Süre envanterde dururken de işlediği için yalnızca çalıştığı saatleri say. Kalan süre spawnerın açıklamasında yazar.</p>
+<form class="panel form" id="calc">
+<label>Eşya<input name="item" list="items" value="Kemik" autocomplete="off"></label>
+<label>Saatte kaç adet<input name="rate" type="number" min="0" value="1000"></label>
+<label>Toplam maliyet ($)<input name="cost" type="number" min="0" value="50000"></label>
+<label>Ömrü (gün)<input name="life" type="number" min="1" value="30"></label>
+<label>Günde kaç saat çalışır<input name="hours" type="number" min="0" max="24" value="6"></label>
+<label>Beklediğin nerf (%)<input name="nerf" type="number" min="0" max="100" value="0"></label>
+</form>
+<datalist id="items"></datalist>
+<p id="calcOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
+<h3 style="margin-top:28px">Hangi spawner daha değerli?</h3>
+<p class="mute">Yaratık başına değer, vanilla ganimet ortalamasıyla hesaplandı. Sunucunun spawnerı farklı verebilir. Son sütun, yukarıdaki maliyet ve süreye göre parasını çıkarması için gereken hız.</p>
+<div class="scroll"><table id="spawners"></table></div>
+</section>
+
+<section id="fiyat">
+<h2>Fiyat listesi</h2>
+<label style="max-width:420px;margin:12px 0">Eşya ara<input id="q" type="search" placeholder="örn. reçine"></label>
+<div class="scroll"><table id="prices"></table></div>
+<p class="mute" id="priceNote" style="margin-top:8px"></p>
+</section>
+</main>
+<footer>
+<p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a> ve oyunun kendi tarif ve ganimet dosyaları. Oyuncular tarafından hazırlanmıştır, TeSMP ile resmi bir bağı yoktur.</p>
+</footer>
+<script type="module">
+import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, END_CLOSED, END_ITEMS, profit, expected } from './farms.js';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const nf = (d) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d });
+const usd = (n) => nf(Math.abs(n) >= 100 ? 0 : 2).format(n) + '$';
+const fold = (s) => s.toLocaleLowerCase('tr');
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const CONF = { A: 'Verim oyun verisinden, hız tahmini', B: 'Kısmen tahmin', C: 'Deneysel: önce küçük dene' };
+const VILLAGER = { armorer: 'Zırhçı', toolsmith: 'Alet ustası', weaponsmith: 'Silahtar', librarian: 'Kütüphaneci', farmer: 'Çiftçi', mason: 'Taşçı', butcher: 'Kasap', leatherworker: 'Deri işçisi', cartographer: 'Haritacı', shepherd: 'Çoban', fisherman: 'Balıkçı', fletcher: 'Okçu', cleric: 'Rahip', smith: 'Demirci', wandering_trader: 'Seyyar tüccar' };
+
+const list = (rows) => rows.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+$('tricks').innerHTML = list(TRICKS); $('traps').innerHTML = list(TRAPS); $('rules').innerHTML = list(RULES);
+
+let D;
+try {
+  const r = await fetch('./data.json', { cache: 'no-cache' });
+  if (!r.ok) throw r.status;
+  D = await r.json();
+} catch (e) {
+  $('status').textContent = 'Fiyatlar yüklenemedi. Sayfayı yenile.';
+  throw e;
+}
+const { P, names } = D;
+const nm = (id) => esc(names[id] ?? id);
+const qty = ([id, n]) => `${nf(2).format(n)} ${nm(id)}`;
+$('status').textContent = `${nf(0).format(D.list.length)} eşyanın fiyatı, son değişiklik kaydı: ${new Date(D.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+
+const closed = (f) => END_CLOSED && f.end;
+let rates = store.get('rates', {});
+const rate = (f) => rates[f.id] ?? f.rate;
+const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h < 10 ? nf(1).format(h) + ' saat' : nf(0).format(h) + ' saat'; };
+const risk = (n) => `<span class="${n >= 4 ? 'bad' : n === 3 ? 'warn' : 'good'} num">${n}/5</span>`;
+
+function drawPlan() {
+  const v = Object.fromEntries(new FormData($('planForm')));
+  store.set('plan', v);
+  const o = { hours: Math.min(24, +v.hours || 0), days: +v.days || 0, caution: +v.caution };
+  const top = FARMS.filter((f) => !closed(f) && f.stage <= +v.stage && (v.style === 'any' || f.afk === (v.style === 'afk')))
+    .map((f) => [f, expected(f, P, { ...o, rate: rate(f) })]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $('picks').innerHTML = top.map(([f, e], i) => `<article class="panel pick"><span class="mute">${['İlk tercih', 'İkinci', 'Üçüncü'][i]}</span><h3>${esc(f.name)}</h3><div class="big num">${usd(profit(f, P, rate(f)))}<small class="mute">/saat</small></div><p>${esc(f.why)}</p><p class="mute">${o.days} günde beklenen: <b class="num">${usd(e)}</b>. Kurulum ${nf(1).format(f.setup)} saat, nerf riski ${risk(f.risk)}.</p><a href="#f-${f.id}" data-open="${f.id}">Nasıl yapılır?</a></article>`).join('') || '<p class="panel">Bu süreye sığan bir farm yok. Saati ya da gün sayısını artır.</p>';
+}
+
+function drawFarms() {
+  const nerf = +$('nerf').value / 100, fl = $('filter').value, so = $('sort').value;
+  $('nerfOut').textContent = '%' + $('nerf').value; $('nerfNote').hidden = !nerf;
+  const open = new Set([...document.querySelectorAll('details.farm[open]')].map((d) => d.dataset.id));
+  const rows = FARMS.filter((f) => ({ all: true, afk: f.afk, active: !f.afk, safe: f.risk <= 2, start: f.stage === 0 })[fl]).map((f) => [f, profit(f, P, rate(f), nerf)]);
+  rows.sort((a, b) => !!closed(a[0]) - !!closed(b[0]) || (so === 'r' ? a[0].risk - b[0].risk : so === 's' ? a[0].setup - b[0].setup : 0) || b[1] - a[1]);
+  const max = Math.max(...rows.filter((r) => !closed(r[0])).map((r) => r[1]), 1);
+  $('farms').innerHTML = rows.map(([f, p]) => `<details class="farm" id="f-${f.id}" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><div class="row"><span><b>${esc(f.name)}</b> <span class="mute">${f.afk ? 'AFK' : 'aktif'}</span>${closed(f) ? ' <b class="bad">End kapalı</b>' : ''}</span><b class="num ${p > 0 ? 'good' : 'bad'}">${usd(p)}</b><span class="num">${million(p)}</span>${risk(f.risk)}</div><div class="bar"><i style="width:${closed(f) ? 0 : Math.max(0, p / max * 100)}%"></i></div></summary>
+<div class="body"><div><p>${esc(f.why)}</p><ol>${f.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><p class="warn">${esc(f.warn)}</p></div>
+<div><label>Saatte kaç ${esc(f.unit)}?<input type="number" min="0" step="any" data-rate="${f.id}" value="${rate(f)}"></label>
+<p style="margin-top:12px"><span class="mute">Birim başına gelir:</span><br>${f.out.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>${f.cost ? `<p><span class="mute">Gider:</span><br>${f.cost.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>` : ''}
+<p class="mute">1M$ süresi: ${million(p)}<br>Nerf riski: ${f.risk}/5<br>Kurulum: yaklaşık ${nf(1).format(f.setup)} saat<br>Veri: ${CONF[f.conf]}</p></div></div></details>`).join('');
+}
+function openFarm(id) {
+  if (!FARMS.some((f) => f.id === id)) return;
+  if (!$('f-' + id)) { $('filter').value = 'all'; drawFarms(); }
+  $('f-' + id).open = true; $('f-' + id).scrollIntoView();
+}
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); history.replaceState(null, '', '#f-' + a.dataset.open); openFarm(a.dataset.open); } });
+$('farms').addEventListener('change', (e) => {
+  const id = e.target.dataset.rate; if (!id) return;
+  const n = parseFloat(e.target.value);
+  if (n >= 0) rates[id] = n; else delete rates[id];
+  store.set('rates', rates); drawFarms(); drawPlan();
+});
+$('reset').onclick = () => { rates = {}; store.set('rates', rates); drawFarms(); drawPlan(); };
+for (const id of ['filter', 'sort', 'nerf']) $(id).addEventListener('input', drawFarms);
+
+const saved = store.get('plan', {});
+for (const [k, v] of Object.entries(saved)) if ($('planForm').elements[k]) $('planForm').elements[k].value = v;
+$('planForm').addEventListener('input', drawPlan); $('planForm').onsubmit = (e) => e.preventDefault();
+
+const gain = (c, v) => `<td class="num ${v > c ? 'good' : 'bad'}">${v > c ? '+' : ''}${usd(v - c)}</td>`;
+$('crafts').innerHTML = '<thead><tr><th>Malzeme<th>Ürün<th class="num">Maliyet<th class="num">Satış<th class="num">Kâr</thead><tbody>' + D.crafts.filter((c) => !END_CLOSED || !c.in.some(([i]) => END_ITEMS.includes(i))).map((c) => `<tr><td>${c.in.map(qty).join(' + ')} <span class="mute">${esc(c.t)}</span></td><td>${qty(c.out)}</td><td class="num">${usd(c.cost)}</td><td class="num">${usd(c.val)}</td>${gain(c.cost, c.val)}</tr>`).join('') + '</tbody>';
+$('trades').innerHTML = '<thead><tr><th>Kim<th>Verdiğin<th>Aldığın<th class="num">Normal kâr<th class="num">İyileştirilmiş<th class="num">Stok</thead><tbody>' + D.trades.map((t) => `<tr><td>${esc(VILLAGER[t.v] ?? t.v)}${t.lv ? ` <span class="mute">sv. ${t.lv}</span>` : ''}</td><td>${qty(t.in)}${t.add ? ' + ' + qty(t.add) : ''}</td><td>${qty(t.out)}</td>${gain(t.cost, t.val)}${t.v === 'wandering_trader' ? '<td class="num mute">–</td>' : gain(t.cCost, t.val)}<td class="num">${t.max ?? '–'}</td></tr>`).join('') + '</tbody>';
+$('history').innerHTML = '<thead><tr><th>Tarih<th>Eşya<th class="num">Eski<th class="num">Yeni<th class="num">Değişim</thead><tbody>' + D.history.map((h) => `<tr><td class="num">${esc(h.d.split('-').reverse().join('.'))}</td><td>${esc(h.name)}</td><td class="num">${usd(h.from)}</td><td class="num">${usd(h.to)}</td><td class="num ${h.to < h.from ? 'bad' : 'good'}">${h.from ? (h.to > h.from ? '+' : '−') + '%' + nf(0).format(Math.abs(h.to / h.from - 1) * 100) : 'yeni'}</td></tr>`).join('') + '</tbody>';
+
+const sorted = [...D.list].sort((a, b) => b[1] - a[1]);
+function drawPrices() {
+  const q = fold($('q').value.trim()), hit = sorted.filter((i) => fold(i[0]).includes(q));
+  $('prices').innerHTML = '<thead><tr><th>Eşya<th class="num">Tane<th class="num">Yığın</thead><tbody>' + hit.slice(0, 50).map(([n, p, s]) => `<tr><td>${esc(n)}</td><td class="num">${nf(4).format(p)}$</td><td class="num">${usd(p * s)}${s < 64 ? ` <span class="mute">(${s})</span>` : ''}</td></tr>`).join('') + '</tbody>';
+  $('priceNote').textContent = hit.length ? `${nf(0).format(hit.length)} sonuçtan ${Math.min(50, hit.length)} tanesi gösteriliyor, pahalıdan ucuza.` : 'Bu isimde eşya yok.';
+}
+$('q').addEventListener('input', drawPrices);
+
+$('items').innerHTML = [...new Set(D.list.map((i) => i[0]))].map((n) => `<option value="${esc(n)}">`).join('');
+function drawCalc() {
+  const v = Object.fromEntries(new FormData($('calc')));
+  const life = v.life * Math.min(24, v.hours);
+  $('spawners').innerHTML = '<thead><tr><th>Spawner<th class="num">Yaratık başına<th class="num">Başa baş hızı</thead><tbody>' + SPAWNERS.map(([n, l]) => [n, l.reduce((a, [id, q]) => a + P[id] * q, 0)]).sort((a, b) => b[1] - a[1]).map(([n, x]) => `<tr><td>${esc(n)}</td><td class="num">${usd(x)}</td><td class="num">${life > 0 ? nf(0).format(Math.ceil(v.cost / life / x)) + '/saat' : '–'}</td></tr>`).join('') + '</tbody>';
+  const it = D.list.find((i) => fold(i[0]) === fold(v.item.trim()));
+  if (!it) { $('calcOut').textContent = 'Listeden bir eşya seç.'; return; }
+  const perH = it[1] * v.rate * (1 - Math.min(100, v.nerf) / 100), hours = v.life * Math.min(24, v.hours), net = perH * hours - v.cost;
+  const pay = perH > 0 ? v.cost / perH : Infinity;
+  $('calcOut').innerHTML = `Saatte <b class="num">${usd(perH)}</b>, ömrü boyunca net <b class="num ${net >= 0 ? 'good' : 'bad'}">${usd(net)}</b>. ` + (pay <= hours ? `Parasını <b class="num">${nf(1).format(pay)}</b> çalışma saatinde çıkarır.` : '<b class="bad">Süresi dolmadan parasını çıkarmaz, alma.</b>');
+}
+$('calc').addEventListener('input', drawCalc); $('calc').onsubmit = (e) => e.preventDefault();
+
+drawPlan(); drawFarms(); drawPrices(); drawCalc();
+const fromHash = () => location.hash.startsWith('#f-') && openFarm(location.hash.slice(3));
+addEventListener('hashchange', fromHash); fromHash();
+</script>
+</body>
+</html>
