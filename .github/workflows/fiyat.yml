@@ -22,6 +22,10 @@ jobs:
           git config user.email "$GITHUB_REPOSITORY_OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
           git commit -m "Fiyatlar güncellendi" data.json && git push
       - run: mkdir _site && cp index.html *.js data.json *.woff minecraft-font-LICENSE.txt _site/
+      # Tarayıcı eski .js dosyasını yeni sayfayla karıştırmasın: her yayında yeni adres
+      - run: |
+          sed -i -E "s#from '\./(farms|fx)\.js'#from './\1.js?v=$GITHUB_SHA'#" _site/index.html
+          test "$(grep -c "js?v=$GITHUB_SHA" _site/index.html)" = 2
       - uses: actions/upload-pages-artifact@v3
       - id: d
         uses: actions/deploy-pages@v4
