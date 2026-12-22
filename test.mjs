@@ -21,8 +21,11 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Her farmın örneği olmalı, adresler doğru biçimde olmalı. --net ile canlı kontrol
-const { LINKS, FARMS: F } = await import('./farms.js');
+const { LINKS, CATS, FARMS: F } = await import('./farms.js');
 assert.deepEqual(Object.keys(LINKS).sort(), F.map((f) => f.id).sort(), 'farm ve örnek listesi uyuşmuyor');
+assert.deepEqual(Object.values(CATS).flat().sort(), F.map((f) => f.id).sort(), 'farm ve tür listesi uyuşmuyor');
+const ico = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8').match(/const ICO = \{([\s\S]*?)\};/)[1];
+for (const f of F) { const n = ico.match(new RegExp(`\\b${f.id}: '(\\w+)'`))?.[1]; assert(n && art.includes(`  ${n}: '`), `${f.id}: ikon yok`); }
 for (const [k, { v, r }] of Object.entries(LINKS)) { assert.ok(r.length, k); for (const x of v) assert.match(x[0], /^[\w-]{11}$/, k); for (const x of r) assert.equal(new URL(x[1]).protocol, 'https:', k); }
 if (process.argv.includes('--net')) {
   const urls = Object.values(LINKS).flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);

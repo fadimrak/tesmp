@@ -126,7 +126,7 @@ nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-botto
 #lead{font-size:22px;margin:32px 0 16px;text-shadow:2px 2px 0 #3f3f3f}
 .more{grid-column:1/-1}.more>summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--resin);text-decoration:underline;text-underline-offset:4px;list-style:none}
 .more>summary::-webkit-details-marker{display:none}.more>summary::before{content:"+";margin-right:10px}.more[open]>summary::before{content:"-"}.more .form{padding:8px 0 12px}
-#all{width:auto;margin:4px 16px 0 0}
+#cats{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}#cats button{width:auto}#cats button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
 .btn{display:grid;place-items:center;min-height:44px;margin-top:14px;color:#fff;text-decoration:none;background:#3f7d2a;box-shadow:inset 2px 2px 0 #7cc45f,inset -2px -4px 0 #24501a,0 0 0 2px #000;text-shadow:2px 2px 0 #1d3b14}
 .btn:hover{background:#4c9633;box-shadow:inset 2px 2px 0 #9be47c,inset -2px -4px 0 #24501a,0 0 0 2px #fff}
 .vids{display:grid;gap:12px;margin:10px 0 14px}
@@ -196,9 +196,10 @@ footer{padding-top:24px;color:var(--mute)}
 <h2>Farm sıralaması</h2>
 <p class="mute">Bir farma dokun: videosu, yapılışı ve hesabı açılır. Hızlar tahmindir, kendi ölçtüğün hızı yazarsan sıralama güncellenir.</p>
 <div class="form" style="margin:16px 0">
-<label>Farm ara<input id="fq" type="search" placeholder="örn. demir"></label>
+<label>Farm ara<input id="fq" type="search" placeholder="örn. reçine, miselyum, demir"></label>
 <label>Göster<select id="filter"><option value="all">Hepsi</option><option value="afk">Sadece AFK</option><option value="active">Sadece aktif</option><option value="safe">Düşük nerf riski</option><option value="start">Başlangıç seviyesi</option></select></label>
 </div>
+<div id="cats" role="group" aria-label="Farm türü"></div>
 <details class="more"><summary>Sırala ve nerf dene</summary><div class="form">
 <label>Sırala<select id="sort"><option value="p">Saatlik net kazanç</option><option value="r">En düşük risk</option><option value="s">En hızlı kurulum</option></select></label>
 <label><span>Nerf gelirse? <b class="num" id="nerfOut">%0</b></span><input id="nerf" type="range" min="0" max="75" step="5" value="0"></label>
@@ -207,7 +208,6 @@ footer{padding-top:24px;color:var(--mute)}
 <div class="row head" aria-hidden="true"><span>Farm</span><span>Net $/saat</span><span>1M$ süresi</span><span>Nerf riski</span></div>
 <div id="farms"></div>
 <p id="noFarm" hidden>Bu aramaya uyan farm yok.</p>
-<button id="all" type="button"></button>
 <button id="reset" type="button">Hızlarımı sıfırla</button>
 </section>
 
@@ -268,10 +268,11 @@ footer{padding-top:24px;color:var(--mute)}
 <p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a> ve oyunun kendi tarif ve ganimet dosyaları. Oyuncular tarafından hazırlanmıştır, TeSMP ile resmi bir bağı yoktur.</p>
 </footer>
 <script type="module">
-import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, LINKS, END_CLOSED, END_ITEMS, profit, expected } from './farms.js';
+import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, LINKS, CATS, END_CLOSED, END_ITEMS, profit, expected } from './farms.js';
 import { img, xp, reveal, flip, count, advance, shake } from './fx.js';
 const $ = (id) => document.getElementById(id);
-const ICO = { wither: 'star', elytra: 'elytra', obsidian: 'block', lava: 'block', shulker: 'shulker', armorer: 'helmet', potato: 'potato', wheat: 'wheat', turtle: 'egg', crystal: 'crystal', enderman: 'pearl', warped: 'pearl', gold: 'gold', resin: 'resin', brush: 'brush', moss: 'moss', kelp: 'bone', blaze: 'rod', drowned: 'trident', raid: 'totem', netherite: 'debris', diamond: 'diamond', monument: 'sponge', treasure: 'heart', bamboo: 'bamboo', cane: 'bamboo', armadillo: 'scute', chicken: 'egg', iron: 'iron', cobweb: 'web', disc: 'disc' };
+const ICO = { wither: 'star', elytra: 'elytra', obsidian: 'block', lava: 'block', shulker: 'shulker', armorer: 'helmet', potato: 'potato', wheat: 'wheat', turtle: 'egg', crystal: 'crystal', enderman: 'pearl', warped: 'pearl', gold: 'gold', resin: 'resin', brush: 'brush', moss: 'moss', kelp: 'bone', blaze: 'rod', drowned: 'trident', raid: 'totem', netherite: 'debris', diamond: 'diamond', monument: 'sponge', treasure: 'heart', bamboo: 'bamboo', cane: 'bamboo', armadillo: 'scute', chicken: 'egg', iron: 'iron', cobweb: 'web', disc: 'disc',
+  mycelium: 'mycelium', mushroom: 'shroom', coral: 'coral', goldcarrot: 'carrot', carrot: 'carrot', mason: 'quartz', quartz: 'quartz', stick: 'rod', wart: 'wart', beet: 'beet', rooted: 'dirt', clay: 'clay', pumpkin: 'pumpkin', cactus: 'cactus', cocoa: 'potato', berry: 'berry', glow: 'berry', honey: 'honey', sniffer: 'moss', wool: 'wool', rabbit: 'rabbit', mob: 'bone', spawner: 'bone', creeper: 'creeper', witch: 'potion', slime: 'slime', guardian: 'crystal', frog: 'frog', amethyst: 'amethyst', vein: 'iron', sulfur: 'sulfur', trial: 'key', ancient: 'sculk', arch: 'pot' };
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const video = ([id, text, ch]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" ${ext}><span class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span><span><b>${esc(text)}</b><span class="mute">YouTube, ${esc(ch)}</span></span></a>`;
 const examples = ({ v, r, n }) => `<h3>Örnek yapımlar</h3>${n ? `<p class="mute">${esc(n)}</p>` : ''}${v.length ? `<div class="vids">${v.map(video).join('')}</div>` : ''}<ul class="refs">${r.map(([k, u, t]) => `<li><a href="${u}" ${ext}>${esc(t)}</a> <span class="mute">${k}</span></li>`).join('')}</ul>`;
@@ -318,17 +319,21 @@ function drawPlan() {
   if (top[0]) $('planLive').textContent = `İlk tercih: ${top[0][0].name}, saatte ${usd(profit(top[0][0], P, rate(top[0][0])))}`;
 }
 
-let showAll = false;
+let cat = '';
+$('cats').innerHTML = [['', 'Hepsi', FARMS.length], ...Object.entries(CATS).map(([k, l]) => [k, k, l.length])].map(([v, t, n]) => `<button type="button" data-cat="${v}" aria-pressed="${v === cat}">${t} <span class="num">${n}</span></button>`).join('');
+const setCat = (c) => { cat = c; for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.cat === c); drawFarms(); };
+$('cats').onclick = (e) => { const b = e.target.closest('button'); if (b) setCat(b.dataset.cat); };
+// Ad, birim ve satılan eşyalarda arar
+const hay = (f) => fold([f.name, f.unit, ...f.out.map(([i]) => names[i] ?? i)].join(' '));
 function drawFarms() {
   const nerf = +$('nerf').value / 100, fl = $('filter').value, so = $('sort').value, q = fold($('fq').value.trim());
   $('nerfOut').textContent = '%' + $('nerf').value; $('nerfNote').hidden = !nerf;
   const open = new Set([...document.querySelectorAll('details.farm[open]')].map((d) => d.dataset.id));
-  const rows = FARMS.filter((f) => ({ all: true, afk: f.afk, active: !f.afk, safe: f.risk <= 2, start: f.stage === 0 })[fl] && fold(f.name).includes(q)).map((f) => [f, profit(f, P, rate(f), nerf)]);
+  const rows = FARMS.filter((f) => ({ all: true, afk: f.afk, active: !f.afk, safe: f.risk <= 2, start: f.stage === 0 })[fl] && (q ? hay(f).includes(q) : !cat || CATS[cat].includes(f.id))).map((f) => [f, profit(f, P, rate(f), nerf)]);
   rows.sort((a, b) => !!closed(a[0]) - !!closed(b[0]) || (so === 'r' ? a[0].risk - b[0].risk : so === 's' ? a[0].setup - b[0].setup : 0) || b[1] - a[1]);
   const max = Math.max(...rows.filter((r) => !closed(r[0])).map((r) => r[1]), 1);
-  const cut = !showAll && !q && rows.length > 8;
-  $('all').hidden = !cut; $('all').textContent = `Kalan ${rows.length - 8} farmı göster`; $('noFarm').hidden = rows.length > 0;
-  flip($('farms'), () => { $('farms').innerHTML = (cut ? rows.slice(0, 8) : rows).map(([f, p]) => `<details class="farm" id="f-${f.id}" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><div class="row"><span class="name">${slot(f)}<span><b>${esc(f.name)}</b> <span class="mute">${f.afk ? 'AFK' : 'aktif'}</span>${closed(f) ? ' <b class="bad">End kapalı</b>' : ''}</span></span><b class="num ${p > 0 ? 'good' : 'bad'}">${usd(p)}</b><span class="num">${million(p)}</span>${risk(f.risk)}</div><div class="bar"><i style="--v:${closed(f) ? 0 : Math.max(0, p / max).toFixed(3)}"></i></div></summary>
+  $('noFarm').hidden = rows.length > 0;
+  flip($('farms'), () => { $('farms').innerHTML = rows.map(([f, p]) => `<details class="farm" id="f-${f.id}" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><div class="row"><span class="name">${slot(f)}<span><b>${esc(f.name)}</b> <span class="mute">${f.afk ? 'AFK' : 'aktif'}</span>${closed(f) ? ' <b class="bad">End kapalı</b>' : ''}</span></span><b class="num ${p > 0 ? 'good' : 'bad'}">${usd(p)}</b><span class="num">${million(p)}</span>${risk(f.risk)}</div><div class="bar"><i style="--v:${closed(f) ? 0 : Math.max(0, p / max).toFixed(3)}"></i></div></summary>
 <div class="body"><div><p>${esc(f.why)}</p><h3>Nasıl yapılır</h3><ol>${f.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><p class="warn">${esc(f.warn)}</p>${examples(LINKS[f.id])}</div>
 <div><label>Saatte kaç ${esc(f.unit)}?<input type="number" min="0" step="any" data-rate="${f.id}" value="${rate(f)}"></label>
 <p style="margin-top:12px"><span class="mute">Birim başına gelir:</span><br>${f.out.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>${f.cost ? `<p><span class="mute">Gider:</span><br>${f.cost.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>` : ''}
@@ -336,7 +341,7 @@ function drawFarms() {
 }
 function openFarm(id) {
   if (!FARMS.some((f) => f.id === id)) return;
-  if (!$('f-' + id)) { $('filter').value = 'all'; $('fq').value = ''; showAll = true; drawFarms(); }
+  if (!$('f-' + id)) { $('filter').value = 'all'; $('fq').value = ''; setCat(''); }
   $('f-' + id).open = true; $('f-' + id).scrollIntoView();
 }
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); history.replaceState(null, '', '#f-' + a.dataset.open); openFarm(a.dataset.open); } });
@@ -349,7 +354,6 @@ $('farms').addEventListener('change', (e) => {
 $('farms').addEventListener('toggle', (e) => { if (e.target.open && e.target.matches('.farm')) { const f = FARMS.find((x) => x.id === e.target.dataset.id); advance(f.id, f.name, ICO[f.id]); } }, true);
 $('nerf').addEventListener('change', () => { if (+$('nerf').value >= 25) { shake($('farms')); $('farms').classList.add('hurt'); setTimeout(() => $('farms').classList.remove('hurt'), 450); advance('nerf', 'Nerf yedin!', 'creeper'); } });
 $('reset').onclick = () => { rates = {}; store.set('rates', rates); drawFarms(); drawPlan(); };
-$('all').onclick = () => { const n = $('farms').children.length; showAll = true; drawFarms(); $('farms').children[n].querySelector('summary').focus(); };
 for (const id of ['fq', 'filter', 'sort', 'nerf']) $(id).addEventListener('input', drawFarms);
 
 const saved = store.get('plan', {});
