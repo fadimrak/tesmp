@@ -15,4 +15,18 @@ assert.equal(profit(fake, prices), 50);
 assert.equal(profit(fake, prices, 10, 0.5), 20); // nerf geliri keser, gideri kesmez
 assert.equal(expected(fake, prices, { hours: 1, days: 5, caution: 1 }), 0); // kurulum tüm süreyi yer
 assert(list.length > 1000 && crafts.every((c) => c.val > c.cost) && trades.every((t) => t.val > t.cCost && t.cured >= 1));
+// Yinelenen id bağlantıları ve form alanlarını sessizce bozar
+const ids = [...fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8').split('<script')[0].matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
+const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
+for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
+// Her farmın örneği olmalı, adresler doğru biçimde olmalı. --net ile canlı kontrol
+const { LINKS, FARMS: F } = await import('./farms.js');
+assert.deepEqual(Object.keys(LINKS).sort(), F.map((f) => f.id).sort(), 'farm ve örnek listesi uyuşmuyor');
+for (const [k, { v, r }] of Object.entries(LINKS)) { assert.ok(r.length, k); for (const x of v) assert.match(x[0], /^[\w-]{11}$/, k); for (const x of r) assert.equal(new URL(x[1]).protocol, 'https:', k); }
+if (process.argv.includes('--net')) {
+  const urls = Object.values(LINKS).flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);
+  // 401: video var ama gömmeye kapalı. Forumlar betiklere 403 döner, onları tarayıcıda aç
+  await Promise.all(urls.map(async ([u, ch]) => { const r = await fetch(u); const a = ch && r.ok ? (await r.json()).author_name : ch; if ((!r.ok && r.status !== 401) || a !== ch) console.log(r.status, u, a ?? ''); }));
+}
 console.log('tamam');
