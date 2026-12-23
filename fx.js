@@ -65,6 +65,13 @@ const ART = {
   key: '..bbbb...bB..Bb..b....b..bBbbBb....bB......bbb.....bB......bbb..',
   sculk: 'PPPPBPPPPbPPPPbPPPPBPPPPPPsPPsPPBPsPPsPBPPsPPsPPPbPBBPbPPPPPPPPP',
   pot: '..OOOO.....OO.....OooO...OooooO.OokookoOOookkooO.OooooO...OOOO..',
+  copper: 'oooooooOoOoooBoOooooooBOooBoooOOoBBooooOooooOooOoOoooooOOOOOOOOO',
+  pie: '..........oooo...oOoooo.ooooOoooYyYyYyYyyyyyyyyy.yyyyyy.........',
+  horse: '..b.b.....bbbb...bbkbbb..bbbbbbbbbbb.bBbbbbb..B.bBbb....BBBBb...',
+  hay: 'yYyryYyyyyYryyYyYyyryYyyrrrrrrrryyYryyYyyYyryyyYyyyrYyyyYyyryyYy',
+  fish: '..........bbb....bbbbb.BbkbbbbBBbbbbbbBB.bBbbb.B..bbb...........',
+  glass: 'wwwwwwwww..w...ww.w....www.....ww.....www....w.ww...w..wwwwwwwww',
+  furnace: 'dddddddddggggggddgkkkkgddggggggddddddddddkkooykddkoyyokddddddddd',
 };
 const cache = {};
 export function icon(name) {
