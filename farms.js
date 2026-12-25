@@ -43,20 +43,15 @@ export const RULES = [
   ['Açık kullanma sınırı', 'Kural 2 dupe ve açıkları yasaklıyor. Craft ve takas kârı normal oyun, ama sonsuz para döngüsü bulursan yetkiliye sor. Ban riski kârdan pahalı.'],
 ];
 
-// Süreli spawnerlar: yaratık başına vanilla ortalama ganimet (Ganimet büyüsü yok)
+// Sunucudaki süreli spawnerlar (yalnızca bu sekizi var): yaratık başına vanilla ortalama ganimet (Ganimet büyüsü yok)
 export const SPAWNERS = [
   ['Demir Golem', [['iron_ingot', 4], ['poppy', 1]]],
-  ['Ghast', [['ghast_tear', 0.5], ['gunpowder', 1]]],
   ['İnek (eti pişir)', [['cooked_beef', 2], ['leather', 1]]],
-  ['Koyun (eti pişir)', [['cooked_mutton', 1.5], ['white_wool', 1]]],
   ['Blaze', [['blaze_rod', 0.5]]],
-  ['Tavuk (eti pişir)', [['cooked_chicken', 1], ['feather', 1]]],
   ['Örümcek', [['string', 1], ['spider_eye', 1 / 3]]],
   ['İskelet', [['bone', 1], ['arrow', 1]]],
   ['Zombi', [['rotten_flesh', 1]]],
   ['Creeper', [['gunpowder', 1]]],
-  ['Enderman', [['ender_pearl', 0.5]]],
-  ['Zombileşmiş Piglin', [['rotten_flesh', 0.5], ['gold_nugget', 0.5]]],
   ['Domuz (eti pişir)', [['cooked_porkchop', 2]]],
 ];
 
