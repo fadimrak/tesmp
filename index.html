@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 65 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 72 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="TeSMP Farm Rehberi">
 <meta property="og:image" content="https://tesmp.fadimrak.xyz/logo.png">
@@ -427,7 +427,7 @@ const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h <
 const KAT = { Bitki: '#5fbf3f', 'Yaratık': '#e8503f', Hayvan: '#ffd84a', 'Demir ve altın': '#c4c4c4', 'Taş ve maden': '#b06bea' }, TIP = { oto: 'Otomatik', yari: 'Yarı otomatik', el: 'Başında durulur' };
 const income = new Map(DESIGNS.map((d) => [d, gross(d, P)])), ranked = [...DESIGNS].sort((a, b) => income.get(b) - income.get(a));
 const zor = (d) => `<span class="${d.zor < 2 ? 'good' : d.zor < 4 ? 'warn' : 'bad'}">${ZOR[d.zor]}</span>`;
-const OZL = { kemik: (d) => /kemik/.test(d.gider), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => /şema/i.test([...d.v, ...d.r].map((x) => x.join(' ')).join(' ')) };
+const OZL = { kemik: (d) => /kemik/.test(d.gider) || d.cost?.some(([i]) => /^bone_/.test(i)), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => /şema/i.test([...d.v, ...d.r].map((x) => x.join(' ')).join(' ')) };
 const item = ([i, , t]) => t ? esc(t) : nm(i); // karışık ürünlerin kendi adı var
 let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');

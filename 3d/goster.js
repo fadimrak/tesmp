@@ -131,7 +131,7 @@ export async function ac(kutu, id, names) {
   cv.addEventListener('pointerdown', (e) => { bas = [e.clientX, e.clientY]; }, { signal }); cv.addEventListener('pointerup', (e) => { if (bas && e.button === 0 && Math.hypot(e.clientX - bas[0], e.clientY - bas[1]) < 6) sec(e); bas = null; }, { signal });
   sahne.addEventListener('click', (e) => {
     const b = e.target.closest('button'), v = b?.dataset.v; if (!v) return;
-    if (v === 'genel') sigdir([.62, .55, 1]); if (v === 'ust') sigdir([0, 1, .001]);
+    if (v === 'genel') sigdir([.62, .55, 1], 0, st.y + 1); if (v === 'ust') sigdir([0, 1, .001], 0, st.y + 1);
     if (v === 'kesit' || v === 'tek') { st[v] = !st[v]; b.setAttribute('aria-pressed', st[v]); kur(); }
     if (v === '+' || v === '-') { cam.position.sub(ctl.target).multiplyScalar(v === '+' ? .75 : 1.33).add(ctl.target); ciz(); }
     if (v === 'tam') document.fullscreenElement ? document.exitFullscreen() : sahne.requestFullscreen();

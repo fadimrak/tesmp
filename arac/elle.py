@@ -172,6 +172,40 @@ def _(m):
         m.k(13,kat+1,5,None); m.k(12,kat+1,5,None); m.k(17,kat+1,5,None); m.k(14,kat+1,4,'white_bed[facing=east,part=foot]'); m.k(15,kat+1,4,'white_bed[facing=east,part=head]')
     m.d(13,10,3,16,10,7,'deepslate_tile_slab[type=bottom]')
 
+@f('mega-patates',t='video',y='Kismet',n='Kulenin 4 katı gösterildi, videoda aynı kat onlarca kez üst üste tekrarlanıyor. Vagon boşaltma ve depo bölümü videoda ayrıntılı gösterilmediği için çizilmedi')
+def _(m):
+    # Dört eşkenar dörtgen modül (yarıçap 9) çapraz cam ve su hatlarıyla birbirine yaslanır; varilleri merkezden 10 blok uzakta
+    MOD=((0,10),(0,-10),(10,0),(-10,0)); BOS={(x,z) for x in (-1,0,1) for z in (-1,0,1)}
+    ici=lambda x,z: any(abs(x-a)+abs(z-b)<=9 and max(abs(x),abs(z))<=18 for a,b in MOD) and (x,z) not in BOS
+    TAR={(x,z) for x in range(-19,20) for z in range(-19,20) if ici(x,z)}
+    KEN={(x+a,z+b) for x,z in TAR for a in (-1,0,1) for b in (-1,0,1) if abs(a)+abs(b)==1}-TAR-BOS
+    TUM=TAR|KEN|BOS
+    for kat in range(4):
+        y=kat*5
+        for x,z in TUM: m.k(x,y,z,'terracotta')
+        for z in range(-18,19):  # zikzak ray: her satır bir sonrakine uçtan döner
+            X=sorted(x for x,q in TUM if q==z); a,b=X[0]+1,X[-1]-1
+            for x in range(a,b+1): m.k(x,y+1,z,'powered_rail[powered=true,shape=east_west]' if (x+z)%9==0 else 'rail[shape=east_west]')
+        for z in range(-18,18,2):
+            for s in (-1,1):
+                u=min(max(s*x for x,q in TUM if q==w)-1 for w in (z,z+1)); w=z if s>0 else z-1
+                if s<0 and z==-18: continue
+                u=min(max(s*x for x,q in TUM if q==v)-1 for v in (w,w+1))
+                for v in (w,w+1):
+                    for x in range(u+1,20): m.k(s*x,y+1,v,None)
+                m.k(s*u,y+1,w,'rail[shape=south_%s]'%('west' if s>0 else 'east')); m.k(s*u,y+1,w+1,'rail[shape=north_%s]'%('west' if s>0 else 'east'))
+        for x,z in TAR: m.k(x,y+2,z,'farmland[moisture=7]'); m.k(x,y+3,z,'potatoes[age=%d]'%(7 if (x*7+z*13+kat)%5 else 3))
+        for x,z in KEN:
+            capraz=abs(x)==abs(z) and abs(x)<10; m.k(x,y+2,z,'water' if capraz else 'dark_oak_log[axis=y]'); m.k(x,y+3,z,'glass')
+            m.k(x,y+4,z,'glowstone' if (abs(x),abs(z)) in ((2,2),(9,9),(10,10),(2,18),(18,2),(5,14),(14,5)) else 'glass')
+        for x,z in BOS: m.k(x,y+2,z,'spruce_planks'); m.k(x,y+3,z,'glass' if x and z else None if x==z==0 else 'spruce_trapdoor[facing=north,half=bottom,open=false]')
+        for a,b in MOD:
+            m.k(a,y+3,b,'composter[level=0]')
+            for x in (-1,0,1):
+                for z in (-1,0,1): m.k(a+x,y+4,b+z,'spruce_trapdoor[facing=north,half=bottom,open=false]')
+            m.e('villager',a+(3 if a==0 else 0),y+3,b+(3 if b==0 else 0),(a+b+kat)%4)
+        for x,z in ((-6,-12),(3,9),(8,2)): m.e('hopper_minecart',x,y+1,z,1)
+
 # --- tariften ---
 @f('tas-jenerator',t='tarif',y='Shulkercraft')
 def _(m):
