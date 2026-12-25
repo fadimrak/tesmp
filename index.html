@@ -400,8 +400,8 @@ async function model3d(id) {
   try {
     const { ac } = await import('./3d/goster.js'); if (s !== sira3d) return;
     const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
-    kapat3d = a.kapat; const { t, y } = a.m;
-    sahne.insertAdjacentHTML('afterend', `<p class="mute">${KAYNAK[t]}${y ? esc(t === 'temsili' ? ` Asıl tasarım: ${y}` : y) : ''}</p>${t === 'temsili' ? '' : `<details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`}`);
+    kapat3d = a.kapat; const { t, y, n } = a.m;
+    sahne.insertAdjacentHTML('afterend', `<p class="mute">${KAYNAK[t]}${y ? esc(t === 'temsili' ? ` Asıl tasarım: ${y}` : y) : ''}${n ? `. ${esc(n)}` : ''}</p>${t === 'temsili' ? '' : `<details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`}`);
   } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
 }
 addEventListener('hashchange', route); route();
