@@ -110,6 +110,14 @@ export const DESIGNS = [
     adim: ['Kamış su kenarında kendi kendine büyür.', 'Modüller boyu uzayan kamışı otomatik kırar.', 'Kâğıt yapmak gelir getirmez, ikisi de 1,60$. Kamışı doğrudan sat.'],
     arti: ['Hammadde harcamaz.', 'Modül modül kurulur, istediğin yerde durursun.'], eksi: ['Blok sayısı çok yüksek.', 'Tamamını kurmak uzun sürer.'],
     v: [], r: [abf(6372, '160 modüllü kamış farmı şeması')] },
+  { id: 'mega-slime', name: 'Mega slime farmı', ico: 'slime', kat: 'Yaratık', zor: 5, tip: 'oto', boy: '28×26×47', out: [['slime_ball', 600000]], gider: 'Enfeksiyon ve Sızma İksiri',
+    ne: 'Sitedeki en hızlı slime farmı. Tepedeki 100 armadillo Enfeksiyon İksiriyle gümüşçün doğurur, gümüşçünler de Sızma İksiri yiyip lavda ölünce slime\'a dönüşür. Saatte 600.000 top, 66.667 slime bloğu eder.',
+    adim: ['Teknedeki zombi armadilloları korkutur. Kapanan armadillo kumun içinde boğulur ama ölmez, her darbede gümüşçün çıkarabilir.', 'Su gümüşçünleri dört boruya dağıtır. Örümcek ağları düşüşü yavaşlatır, tam o sırada üstlerine Sızma İksiri atılır.', 'Borunun dibindeki lav gümüşçünleri öldürür, yerlerinde slime doğar.', 'Slime\'lar yüksek kuleden ruh kamp ateşlerine düşüp ölür. 13 hunili vagon topları alıp su yoluna boşaltır.', 'Zamanlayıcı hunileri elle doldurulur: armadillo tarafı 41 ve 4, gümüşçün tarafı 8 ve 4 eşya. Şematik bu eşyaları taşımaz.'],
+    mal: [['Beyaz boyalı cam', 1812], ['Kuvars bloğu', 492], ['Düz taş', 305], ['Elektrikli ray', 286], ['Huni', 260], ['Ruh kamp ateşi', 169], ['Gözlemci', 106], ['Yapışkan piston', 74], ['Armadillo', 100], ['Hunili vagon', 13]],
+    arti: ['Şalterle açılıp kapanır, vurman gerekmez.', 'Overworld\'de tek başına çalışır, portal istemez.', 'Topu bloğa çevirince değer kaybı olmaz, 9 kat az yer tutar.'],
+    eksi: ['Alttaki depo shulker kutusu doldurur. Sunucuda kutu olmadığı için o kısmı kurma, su yolunun sonuna huni ve üretici dizip slime bloğu yap.', 'Bloğa çevirsen bile saatte yaklaşık 19 çift sandık dolar. Çevirmezsen 174.', 'Zamanlayıcıya göre saatte kabaca 280 Sızma, 30 Enfeksiyon İksiri harcar. Uzun açık tutacaksan otomatik iksir düzeneği kur.', 'Aynı anda çok yaratık ve eşya olur, sunucuyu ve bilgisayarını yorar.'],
+    not: 'Saatte 600.000 tasarımcının kendi dünyasındaki rakamı. Kendisi, yaratık sınırı düşük sunucuda farmın çalışmadığını söylüyor. TeSMP\'de denenmedi, önce dört borudan birini kurup ölç.',
+    v: [['919nU12FFv0', 'Nasıl çalıştığı ve çalıştırılması', 'Kismet']], r: [tmc('7w/243k-oozing-slime-farm', 'Aynı yöntemle saatte 243.000 top yapan küçük sürüm, şemasıyla')] },
   { id: 'iksirli-slime', name: 'Sızma iksirli slime farmı', ico: 'slime', kat: 'Yaratık', zor: 2, tip: 'el', out: [['slime_ball', 108000]], gider: 'iksir, kar bloğu ve bal kabağı',
     ne: 'Sızma İksiri etkisindeyken ölen canlının yerinde slime doğar. Bu farm kar golemlerini toplu halde kullanıp kısa sürede çok slime üretir.',
     adim: ['Kar bloğu ve yontulmuş bal kabağıyla kar golemleri yapılır.', 'Üstlerine Sızma İksiri atılır.', 'Kalabalığı sen kesersin, slime\'lar doğar ve onları da kesersin.', '4 dakikalık bir tur 7.200 slime topu verir.'],
@@ -404,7 +412,7 @@ export const DESIGNS = [
 // "Ne arıyorsun?" kısayolları
 export const BEST = [
   ['En kolay başlangıç', 'yumurta'], ['En ekonomik büyük farm', 'su-yosunu'], ['En az yer kaplayan', 'mikro-kakao'], ['En çok ürün çeşidi', 'genel-mob'], ['En iyi demir kaynağı', 'mega-demir'], ['En iyi redstone kaynağı', 'cadi'],
-  ['En iyi slime kaynağı', 'iksirli-slime'], ['Para ve tecrübe bir arada', 'mega-guardian'], ['Az redstone isteyen', 'mega-kaktus'], ['En iyi otomatik ikili', 'pirozom-toz'], ['Düşük bütçeyle kazanç', 'bogulmus'], ['Gözden kaçan fırsat', 'orumcek'],
+  ['En iyi slime kaynağı', 'mega-slime'], ['Para ve tecrübe bir arada', 'mega-guardian'], ['Az redstone isteyen', 'mega-kaktus'], ['En iyi otomatik ikili', 'pirozom-toz'], ['Düşük bütçeyle kazanç', 'bogulmus'], ['Gözden kaçan fırsat', 'orumcek'],
 ];
 const worth = (l, P) => l.reduce((a, [id, n]) => a + (P[id] ?? NaN) * n, 0);
 export const gross = (d, P) => worth(d.out, P);
