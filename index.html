@@ -393,7 +393,7 @@ dlg.addEventListener('click', (e) => {
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
-const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
+const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', karma: 'Tasarımcının dosyasından kuruldu, deposu bu sitede yeniden çizildi. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
 async function model3d(id) {
   const s = ++sira3d; kapat3d?.(); kapat3d = null; if (!id) return;
   const kutu = $('design').querySelector('#model'), sahne = kutu.firstElementChild;

@@ -24,7 +24,7 @@ const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = aw
 assert.deepEqual(fs.readdirSync(new URL('./3d/m/', import.meta.url)).sort(), DESIGNS.map((d) => d.id + '.bin').sort());
 for (const { id } of DESIGNS) {
   const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), [w, h, d] = m.b, B = [undefined, ...m.p.map((s) => blok(s))];
-  assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
+  assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'karma', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
   for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
   const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
 }
