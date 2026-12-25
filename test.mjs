@@ -12,7 +12,7 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
-assert.equal(DESIGNS.length, 59); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 59);
+assert.equal(DESIGNS.length, 64); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 64);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
 for (const d of DESIGNS) {
   assert(gross(d, P) > 0 && Number.isFinite(net(d, P)), `${d.id}: fiyat yok`); assert(['Bitki', 'Yaratık', 'Hayvan', 'Demir ve altın', 'Taş ve maden'].includes(d.kat), `${d.id}: tür`); assert([undefined, 'oto', 'yari', 'el'].includes(d.tip), d.id); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);

@@ -481,5 +481,44 @@ def _(m):
             if (x,y,z) not in m.c: m.k(x,y,z,R)
     T=F0+13; m.k(4,T,-2,'tripwire[east=true,west=true,attached=true]'); m.k(3,T,-2,FC('tripwire_hook','east',attached='true')); m.k(5,T,-2,FC('tripwire_hook','west',attached='true')); m.k(6,T,-2,I); m.k(2,T,-2,I); m.k(1,T,-2,I)
     m.k(1,T+1,-2,FC('repeater','east',delay=2)); m.k(0,T+1,-2,I); m.k(0,T+2,-2,'redstone_wire'); m.k(1,T+2,-2,I); m.k(2,T+2,-2,FC('sticky_piston','east')); m.k(3,T+2,-2,'slime_block'); m.k(3,T+2,-3,'slime_block')
+@f('muzik-diski',t='video',y='Shulkercraft',n='Karttaki gibi 4 katlı kuruldu. Çatının 96 blok üstündeki AFK noktası gösterilmedi')
+def _(m):  # y=0: en alttaki sandık. Kuyu x=0, z=0; iskelet doğuda, golem batıda
+    B='smooth_stone'; C='glass'; KAT=4; Y0=29; cat=Y0+3*KAT
+    for i in range(3): sandik(m,0,2-i,i,0,i+1,'west')  # üç çift sandık, her biri bir blok yana kayık
+    m.k(0,3,0,FC('hopper','down')); m.k(0,1,0,FC('hopper','south')); m.k(0,0,1,FC('hopper','south')); m.k(0,4,0,'smooth_stone_slab[type=bottom]')
+    for y in range(4,26,2):  # bir blok aralıklı 11 halka, düşüş 22 blok
+        for x,z in ((1,0),(-1,0),(0,1),(0,-1)): m.k(x,y,z,B)
+    m.d(2,4,0,6,4,0,B); m.k(7,3,0,B)  # iskelet tüneli, sonunda bir blok alçak durak
+    for z in (-1,1): m.d(0,5,z,7,5,z,C); m.k(7,4,z,C)
+    m.d(8,4,0,8,5,0,C); m.d(2,6,0,7,6,0,C); m.e('skeleton',7,4,0,1)
+    m.k(-2,5,0,'smooth_stone_slab[type=top]'); m.k(-2,6,0,'smooth_stone_slab[type=bottom]')  # ok golemi vurmasın
+    m.k(-8,2,0,B); m.e('iron_golem',-8,3,0,3); H=[(x,z) for x in (-9,-8,-7) for z in (-1,0,1) if (x,z)!=(-8,0)]
+    for x,z in H:
+        q=','.join(n+'=true' for n,(a,b) in dict(east=(1,0),north=(0,-1),south=(0,1),west=(-1,0)).items() if (x+a,z+b) in H)
+        m.d(x,3,z,x,5,z,'spruce_fence['+q+']')
+    for x in range(-8,9):  # su tablası: kaynaklar kenarda, ortadaki deliğe akar
+        for z in range(-8,9):
+            if x or z: u=max(abs(x),abs(z)); m.k(x,26,z,B); m.k(x,27,z,'water'+(f'[level={8-u}]' if u<8 else ''))
+    m.cev(-9,27,-9,9,27,9,C)
+    for a in (-1,1):
+        for b in (-1,1):
+            m.k(8*a,28,8*b,'water')
+            for x,z in ((9,8),(8,9),(9,9)): m.k(x*a,28,z*b,C)
+    cam={(0,-7),(-1,-6),(3,-4),(-4,-3)}  # dört yöne dönen cam direkler
+    cam={p for x,z in cam for p in ((x,z),(-z,x),(-x,-z),(z,-x))}
+    for y in range(Y0,cat,3):
+        for x in range(-7,8):
+            for z in range(-7,8):
+                if abs(x)+abs(z)>7 or not(x or z): continue
+                if (x,z) in cam: m.d(x,y,z,x,y+2,z,C)
+                else: m.k(x,y,z,B); m.k(x,y+2,z,FC('spruce_trapdoor','north',half='top'))
+        m.k(0,y,0,FC('dispenser','up')); m.k(0,y+2,0,FC('observer','up'))
+    m.d(-14,cat,-14,14,cat,14,'smooth_stone_slab[type=bottom]'); m.k(0,cat,0,FC('dispenser','up'))
+    m.d(-4,cat+1,0,4,cat+1,1,B); m.k(-4,cat+1,2,B); y=cat+2  # saat: karşılaştırıcı, 13 tekrarlayıcı
+    toz(m,(-4,y,0),(0,y,0),(4,y,0),(4,y,1)); m.k(-4,y,1,FC('comparator','south',mode='subtract')); m.k(-4,y,2,FC('lever','north',face='floor'))
+    for x in (-3,-2,-1,1,2,3): m.k(x,y,0,FC('repeater','west',delay=4))
+    for x in range(-3,4): m.k(x,y,1,FC('repeater','east',delay=4))
+    m.k(0,y,0,'redstone_wire[east=side,west=side]'); m.k(-4,y,0,'redstone_wire[east=side,south=side]')
+    m.e('creeper',3,Y0+1,2,1); m.e('creeper',-3,Y0+4,-1,3)
 def kur(ad):
     m=M(); fn,k=F[ad]; fn(m); return m.c,m.E,k
