@@ -62,11 +62,6 @@ export const SPAWNERS = [
 export const ZOR = ['Çok kolay', 'Kolay', 'Orta', 'Zor', 'Çok zor', 'Aşırı zor'];
 const tmc = (p, t) => ['TMC', 'https://tmcc.dev/designs/' + p + '/', t], abf = (n, t) => ['Litematica', 'https://www.abfielder.com/Products/ProductDetails.php?id=' + n, t];
 export const DESIGNS = [
-  { id: 'mega-bambu', name: 'Mega bambu farmı', ico: 'bamboo', kat: 'Bitki', zor: 5, tip: 'oto', out: [['bamboo', 1e7]],
-    ne: 'Dev bambu tarlalarını uçan makinelerle biçen endüstriyel bir tasarım. ilmango\'nun farmı saatte 10 milyon bambuya çıkabiliyor. Normal bir survival sunucusu için çok yüksek bir rakam.',
-    adim: ['Bambu toprakta kendi kendine uzar, kemik tozu istemez.', 'Uçan makineler tarlayı süpürüp gövdeleri kırar. Dipte kalan parça yeniden büyür.', 'Toplanan bambu bloğa çevrilip depolanır.'],
-    arti: ['Çok yüksek üretim.', 'Sürekli hammadde harcamaz.', 'Bambu bloğuna çevirince depo dokuz kat geç dolar.'], eksi: ['Çok büyük alan ister.', 'Bol slime ve redstone malzemesi gerekir.', 'Sunucuyu ciddi şekilde yorabilir.', 'Ham bırakırsan saatte yaklaşık 2.894 çift sandık doldurur.'],
-    v: [['xlEnKWqXOdI', 'Farm tanıtımı', 'ilmango'], ['mgbghDMfNMo', 'Survival\'da adım adım yapımı', 'Uchinanchuu58']], r: [] },
   { id: 'uc-kat-hibrit', name: 'Üç katlı kabak-karpuz hibrit', ico: 'pumpkin', kat: 'Bitki', zor: 4, tip: 'oto', teorik: true, boy: '100×100, 3 kat', out: [['pumpkin', 91619], ['melon_slice', 458094]],
     ne: 'Kabak ve karpuz saplarının dönüşümlü ekildiği, gözlemci ve pistonla kendi kendine hasat yapan katlı tarla. Farklı bitkiler yan yana olunca daha hızlı büyür.',
     adim: ['Saplar ve boş topraklar dama düzeninde dizilir.', 'Meyve çıkınca gözlemci pistonu tetikler, piston meyveyi kırar.', 'Alttaki hunili vagonlar ürünü toplar.', 'Karpuzu dilim olarak sat: 9 dilim 3,60$, bir karpuz bloğu 2$.'],
@@ -127,7 +122,7 @@ export const DESIGNS = [
     arti: ['Tamamen otomatik.', 'Peteğin tanesi 3$, demirle aynı.'], eksi: ['1.320 arı üretmek uzun sürer.', 'Makas masrafı net kazancı düşürür.', 'Arılar gece ve yağmurda çalışmaz.'],
     v: [], r: [['Planet Minecraft', 'https://www.planetminecraft.com/project/self-refilling-honeycomb-farm/', 'Dünya ve şema dosyası']] },
   { id: 'vagon-bambu', name: 'Hunili vagonlu bambu farmı', ico: 'bamboo', kat: 'Bitki', zor: 2, tip: 'oto', boy: '96×100', out: [['bamboo', 150000]],
-    ne: 'Mega bambunun kurulabilir hali. ilmango\'nun bu tasarımı uçan makine ve hunili vagonla saatte 150.000 bambu veriyor.',
+    ne: 'ilmango\'nun bu tasarımı uçan makine ve hunili vagonla saatte 150.000 bambu veriyor.',
     adim: ['Bambu kendi kendine uzar.', 'Uçan makine tarlayı biçer.', 'Hunili vagonlar bambuyu toplar.', 'Üretici 9 bambuyu 1 bloğa çevirir, depo dokuz kat geç dolar.'],
     arti: ['Gücüne göre kurması kolay.', 'Hammadde harcamaz.'], eksi: ['96×100 düz alan ister.', 'Slime ve bal bloğu gerekir.', 'Bölge yüklü kalmazsa durur.'],
     v: [['lVCE3qTVBSQ', 'Yapım videosu', 'ilmango']], r: [] },
