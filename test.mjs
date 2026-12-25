@@ -12,7 +12,7 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
-assert.equal(DESIGNS.length, 69); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 69);
+assert.equal(DESIGNS.length, 68); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 68);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
 for (const d of DESIGNS) {
   assert(gross(d, P) > 0 && Number.isFinite(net(d, P)), `${d.id}: fiyat yok`); assert(['Bitki', 'Yaratık', 'Hayvan', 'Demir ve altın', 'Taş ve maden'].includes(d.kat), `${d.id}: tür`); assert([undefined, 'oto', 'yari', 'el'].includes(d.tip), d.id); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);
@@ -24,7 +24,7 @@ const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = aw
 assert.deepEqual(fs.readdirSync(new URL('./3d/m/', import.meta.url)).sort(), DESIGNS.map((d) => d.id + '.bin').sort());
 for (const { id } of DESIGNS) {
   const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), [w, h, d] = m.b, B = [undefined, ...m.p.map((s) => blok(s))];
-  assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'karma', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
+  assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
   for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
   const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
 }

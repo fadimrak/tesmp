@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 69 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 68 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="TeSMP Farm Rehberi">
 <meta property="og:image" content="https://tesmp.fadimrak.xyz/logo.png">
@@ -393,7 +393,7 @@ dlg.addEventListener('click', (e) => {
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
-const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', karma: 'Tasarımcının dosyasından kuruldu, deposu bu sitede yeniden çizildi. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
+const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
 async function model3d(id) {
   const s = ++sira3d; kapat3d?.(); kapat3d = null; if (!id) return;
   const kutu = $('design').querySelector('#model'), sahne = kutu.firstElementChild;
@@ -433,7 +433,7 @@ let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');
 $('dcats').innerHTML = ['', ...Object.keys(KAT)].map((k) => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k || 'Hepsi'} <span class="num">${DESIGNS.filter((d) => !k || d.kat === k).length}</span></button>`).join('');
 $('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; dcat = b.dataset.cat; dmax = 24; for (const x of $('dcats').children) x.setAttribute('aria-pressed', x === b); drawCards(); };
-const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? '<span class="warn">Kemik tozu ister</span>' : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${d.iki ? '<span class="warn">İki hesap ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
+const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? '<span class="warn">Kemik tozu ister</span>' : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
 function drawFor(p) {
   const s = suit(p, P), int = (n) => nf(0).format(n);
   const why = [s.likes.yaratik && 'Çok yaratık kesiyor, yaratık farmları öne alındı.', s.likes.kazi && 'Çok blok kırıyor, taş ve maden farmları öne alındı.', s.likes.sakin && 'Az blok kırıp az yaratık kesiyor, kendi kendine çalışan farmlar öne alındı.'].filter(Boolean).join(' ');
