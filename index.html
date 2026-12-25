@@ -401,7 +401,7 @@ async function model3d(id) {
     const { ac } = await import('./3d/goster.js'); if (s !== sira3d) return;
     const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
     kapat3d = a.kapat; const { t, y, n } = a.m;
-    const not = KAYNAK[t] + (y ?? '') + (n ? '. ' + n : '');
+    const not = [KAYNAK[t] + (y ?? ''), n, END_CLOSED && a.m.p.some((s) => s.includes('shulker_box')) && 'End açılmadığı için sunucuda shulker kutusu yok, modelde kutunun durduğu yere varil koy ya da ürünü hunilerle sandıklara akıt'].filter(Boolean).join('. ');
     sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p><button type="button">Şemayı indir (.litematic)</button><p class="mute">Litematica moduyla açılır. İçinde yalnızca bloklar var, filtre eşyalarını, köylüleri ve vagonları sen koyarsın.${t === 'sema' ? '' : ' Bu şemayı oyunda denemedik, malzeme toplamadan önce yaratıcı modda kurup dene.'}</p><details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`);
     kutu.querySelector(':scope>button').onclick = async () => (await import('./3d/sema.js')).indir(a.m, id, DESIGNS.find((q) => q.id === id).name, `${not}\nhttps://tesmp.fadimrak.xyz/#t-${id}`);
   } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
