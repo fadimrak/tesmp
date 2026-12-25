@@ -413,7 +413,7 @@ export const DESIGNS = [
     ne: 'Nether portalı saniyede bir kurulup bozulur, çerçevesindeki obsidyeni witherlar kırar. Başında durman ya da sunucuda olman gerekmez.',
     adim: ['Kar golemleri iki withera kar topu atar. Vurulan wither çevresindeki obsidyeni kırar.', 'Düşen obsidyeni su ve huniler toplar.', 'Nether tarafındaki bırakıcı portaldan eşya atıp bir sonraki portalı açtırır. Başlatmadan önce içine 20 obsidyen koy.', 'Witherları çağırırken 40 blok yakınında kimse olmasın.', 'Durdurmak için Nether tarafındaki vagonu raydan al.'],
     mal: [['Kırık taş', 349], ['Cam', 64], ['Kırık taş basamak', 46], ['Huni', 28], ['Obsidyen', 20], ['Gözlemci', 20], ['Bırakıcı', 11], ['Ruh kumu', 10], ['Wither iskeleti kafatası', 6], ['Kar golemi', 2]],
-    arti: ['Bir kez başlatınca sunucu yeniden başlayana kadar çalışır.', 'Eşya kopyalama yok, kurallara uygun.', 'Tasarımcı 26.4.1\'de denemiş.', 'Nether çatısı gerekmez.'],
+    arti: ['Bir kez başlatınca sunucu yeniden başlayana kadar çalışır.', 'Eşya kopyalama yok.', 'Tasarımcı 26.4.1\'de denemiş.', 'Nether çatısı gerekmez.'],
     eksi: ['Sıcak biyomda bozulur. Karlı biyomda da suyu donar, üstünü kapat.', 'Sunucu her açıldığında çevrede oluşan fazla portalları kırıp yeniden başlatman gerekir.', 'Saatte 10-11 çift sandık dolar. Şemadaki depo shulker kutusuyla çalışır, onun yerine huni ve sandık diz.'],
     not: 'Farm kendi bölgesini sürekli yüklü tutar ve wither kullanır. Kurmadan önce ikisini de yetkiliye sor.',
     v: [['o3_anIeHjyM', 'Yapım anlatımı', 'Mag Plum']], r: [tmc('7t/36k-snow-golem-obsidian-farm', 'Şema ve anlatım')] },
