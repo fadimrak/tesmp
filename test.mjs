@@ -39,6 +39,14 @@ for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
   const oku = async (id) => Buffer.from(await litematic(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), id, 'ş').arrayBuffer()).toString('latin1'), say = (s, k) => s.split(k).length - 1, s = await oku('kar-obsidyen');
   assert.deepEqual(['Passengers', 'minecraft:snow_golem', 'minecraft:iron_golem', 'minecraft:minecart', 'minecraft:hopper_minecart'].map((k) => say(s, k)), [2, 2, 1, 3, 2]); assert(!(await oku('buz')).includes('minecraft:snow_golem'));
 }
+// Witherlar odayı temizleyip iskelelere ağ konunca portal yalnızca kırık taş sırasında açılabilmeli (oyunun PortalForcer kuralı)
+{
+  const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL('./3d/m/kar-obsidyen.bin', import.meta.url))))), [w, , d] = m.b, yer = [];
+  const at = (x, y, z) => { if (x < 0 || x > 7 || y < 0 || z < 0 || z >= d) return ''; if (y === 8 && z === 14 && x > 1 && x < 6) return 'cobweb'; if (y > 8 && y < 13 && z > 12 && z < 16 && x > 0 && x < 7) return ''; return (m.p[m.h[(y * d + z) * w + x] - 1] ?? '').split('[')[0].replace('nether_portal', ''); };
+  const sig = (x, y, z) => [-1, 0, 1, 2].every((i) => /^(cobble|soul_sand|obsidian|crafting|oak_wall_sign|chest|hopper|cobweb)/.test(at(x + i, y - 1, z)) && [0, 1, 2, 3].every((j) => !at(x + i, y + j, z)));
+  for (let y = 1; y < 17; y++) for (let z = 0; z < d; z++) for (let x = 0; x < 8; x++) if ([-1, 0, 1].every((k) => sig(x, y, z + k))) yer.push([x, y, z]);
+  assert.deepEqual(yer, [[3, 9, 15]]);
+}
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
