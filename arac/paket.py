@@ -1,6 +1,6 @@
 # hücreler + varlıklar -> 3d/m/<id>.bin (gzip: JSON başlık, satır sonu, hücre baytları y,z,x)
 import json,gzip,re,array
-TUT={'facing','half','type','axis','open','shape','north','east','south','west','up','down','hinge','part','face','rotation','delay','mode','lit','extended','level','layers','thickness','vertical_direction','pickles','eggs','candles','orientation','leaves','bottom','waterlogged','hanging'}
+TUT={'facing','half','type','axis','open','shape','north','east','south','west','up','down','hinge','part','face','rotation','delay','mode','lit','extended','level','layers','thickness','vertical_direction','pickles','eggs','candles','orientation','leaves','bottom','waterlogged','hanging','distance'}
 VAR={'villager','pillager','zombie','drowned','zombified_piglin','player','skeleton','creeper','spider','iron_golem','snow_golem','guardian','squid','glow_squid','slime','chicken','sheep','bee','fox','armadillo','minecart','hopper_minecart','chest_minecart','oak_boat','oak_chest_boat','bamboo_raft','armor_stand'}
 def sade(v):
     m=re.match(r'(\w+)(?:\[(.*)\])?$',v); ad=m[1]; q=[]
