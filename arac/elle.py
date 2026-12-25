@@ -202,68 +202,105 @@ def _(m):
     m.k(3,0,4,FC('hopper','south')); m.k(3,0,5,FC('chest','south',type='single')); zemin(m,-1,-1,5,6,0,{(3,6)}); m.d(-1,-1,-1,5,-1,6,'dirt')
     m.e('armadillo',1,1,1,0); m.e('armadillo',3,1,2,1); m.e('armadillo',2,1,3,3)
 
-# --- temsili ---
-@f('mikro-kakao',t='temsili',y='ihatefallingblocks')
-def _(m):
-    for x in range(1,6): # basamaklı fırlatıcı sıraları, pistonla itilen kütük, üstünde kakao
-        m.k(x,2,5,FC('sticky_piston','up')); m.k(x,3,5,'jungle_log[axis=y]'); m.k(x,4,5,'jungle_log[axis=y]'); m.k(x,5,5,'jungle_log[axis=x]'); m.k(x,6,5,FC('sticky_piston','down'))
-        for y in (3,4): m.k(x,y,4,FC('cocoa','south',age=(x+y)%3)); m.k(x,y,3,FC('dispenser','south')); m.k(x,y,2,FC('hopper','south'))
-        m.k(x,5,4,FC('dispenser','down')); m.k(x,6,4,FC('observer','north')); m.k(x,5,3,FC('observer','up')); m.k(x,6,3,'cherry_leaves'); m.k(x,7,4,'cherry_leaves'); m.k(x,1,5,'cherry_leaves'); m.k(x,2,4,FC('observer','west')); m.k(x,5,2,FC('hopper','down')); m.k(x,7,5,'white_concrete')
-        m.k(x,3,6,FC('observer','south')); m.k(x,4,6,'black_concrete'); m.k(x,5,6,'black_concrete'); m.k(x,6,6,'black_concrete')
-    m.d(0,0,0,7,0,6,'white_concrete'); m.d(2,0,2,5,0,4,'white_stained_glass')
-    for x in range(1,6): m.k(x,1,0,'powered_rail[shape=east_west,powered=true]')
-    for z in range(1,4): m.k(0,1,z,'powered_rail[shape=north_south,powered=true]'); m.k(6,1,z,'powered_rail[shape=north_south,powered=true]')
-    for x in range(1,6): m.k(x,1,4,'powered_rail[shape=east_west,powered=true]')
-    for x,z,s in ((0,0,'south_east'),(6,0,'south_west'),(0,4,'north_east'),(6,4,'north_west')): m.k(x,1,z,f'rail[shape={s}]')
-    for x,z in ((2,0),(6,2),(0,2)): m.e('hopper_minecart',x,1,z)
-    for y in (2,3,4): m.k(6,y,5,'white_concrete'); m.k(0,y,5,FC('observer','down'))
-    m.k(7,1,3,'white_concrete'); m.k(7,1,4,FC('barrel','up')); m.k(7,2,4,FC('barrel','up')); m.k(6,5,3,FC('crafter','west') if 0 else FC('barrel','west')); m.k(6,6,3,FC('barrel','up')); m.k(6,2,6,'cake'); m.k(6,1,6,'white_concrete'); m.k(6,5,5,'redstone_lamp[lit=true]'); m.k(0,5,4,'redstone_block'); m.k(0,6,5,'cherry_leaves'); m.k(0,7,5,'cherry_leaves')
-    m.d(1,1,2,1,1,3,'white_stained_glass'); m.d(5,1,2,5,1,3,'white_stained_glass')
-@f('orman-meyvesi',t='temsili',y='ihatefallingblocks')
-def _(m):
-    O=lambda y:FC('observer',y); T='white_concrete'
-    on={(2,8):'redstone_block',(3,8):O('west'),(4,8):FC('dropper','down'),(5,8):'redstone_block',(2,7):FC('sticky_piston','east'),(4,7):FC('sticky_piston','down'),(5,7):T,(1,6):'cherry_leaves',(0,5):FC('barrel','up'),(1,5):FC('hopper','down'),(2,5):FC('hopper','west'),(3,5):FC('hopper','west'),(4,5):FC('hopper','west'),(5,5):FC('barrel','up'),(1,4):O('up'),(2,4):FC('sticky_piston','west'),(3,4):T,(4,4):T,(5,4):'redstone_lamp[lit=true]',(0,3):FC('sticky_piston','up'),(1,3):T,(2,3):O('west'),(3,3):O('down'),(4,3):O('up'),(1,2):O('up'),(2,2):O('up'),(3,2):O('up'),(4,2):O('up'),(5,2):FC('sticky_piston','west'),(1,1):'note_block',(2,1):FC('piston','north'),(4,1):'azalea_leaves'}
-    for (x,y),v in on.items(): m.k(x,y,3,v)
-    for x,y in ((3,5),(4,5)): m.k(x,y-0,2,FC('hopper','south'))
-    m.k(3,2,1,'grass_block'); m.k(3,3,1,'sweet_berry_bush[age=3]'); m.k(2,3,1,FC('dispenser','east')); m.k(4,3,1,FC('dispenser','west')); m.k(3,4,1,'glass'); m.e('fox',3,5,1,0); m.k(3,3,2,O('south')); m.k(2,3,2,'white_concrete'); m.k(3,2,2,T)
-    m.d(2,5,0,4,6,0,'glass'); m.d(2,5,1,2,6,1,'glass'); m.d(4,5,1,4,6,1,'glass'); m.k(3,7,1,'smooth_stone_slab[type=bottom]'); m.e('armor_stand',3,7.5,1,0); m.k(2,4,1,FC('hopper','down')); m.k(4,4,1,FC('hopper','down')); m.k(5,4,1,FC('hopper','west')); m.k(5,5,1,FC('crafter','west') if 0 else FC('barrel','west')); m.k(5,6,1,'cherry_leaves')
-    m.k(5,2,1,'iron_door[facing=east,half=lower,hinge=left,open=false]'); m.k(5,3,1,'iron_door[facing=east,half=upper,hinge=left,open=false]'); m.k(5,1,1,O('up')); m.k(5,0,1,T); m.k(3,1,1,FC('sticky_piston','up')); m.k(3,0,1,'redstone_block'); m.k(2,1,1,T); m.k(2,2,1,O('west')); m.k(4,1,1,O('north')); m.k(4,2,1,T); m.k(1,0,3,'lever[face=ceiling,facing=north]'); m.k(1,3,2,'redstone_wall_torch[facing=west]'); m.k(1,2,1,'cherry_leaves')
-@f('damla-yapragi',t='temsili',y='ihatefallingblocks')
-def _(m):
-    T='white_concrete'
-    for i,b in enumerate(('mud','farmland[moisture=0]','dirt')):
-        x=3+i; m.k(x,2,4,'slime_block'); m.k(x,3,4,b); h=(6,7,5)[i]; m.d(x,4,4,x,h-1,4,FC('big_dripleaf_stem','north')); m.k(x,h,4,FC('big_dripleaf','north'))
-        for z,y,o in ((3,'south',2),(5,'north',6)):
-            m.d(x,4,z,x,5,z,FC('dispenser',y)); m.d(x,4,o,x,5,o,FC('hopper',y)); m.k(x,3,z,FC('observer','up')); m.k(x,2,z,FC('bell','north',attachment='ceiling')); m.k(x,2,o,T); m.k(x,3,o,'cherry_leaves')
-    m.k(2,2,4,FC('sticky_piston','east')); m.k(6,2,4,FC('sticky_piston','west')); m.k(1,2,4,'redstone_block'); m.k(7,2,4,T); toz(m,(7,3,4)); m.k(6,3,4,FC('observer','east')); m.k(2,3,4,'cherry_leaves')
-    m.d(2,4,3,2,5,3,T); m.d(2,4,5,2,5,5,T); m.k(2,4,4,'glass'); m.k(6,4,4,'glass'); m.d(6,4,3,6,5,3,FC('observer','down')); m.d(6,4,5,6,5,5,FC('observer','down')); m.k(6,6,3,'redstone_lamp[lit=true]'); m.k(6,6,5,'redstone_lamp[lit=true]')
-    m.e('oak_chest_boat',3,6,2,3); m.k(4,7,2,FC('crafter','down') if 0 else FC('barrel','down')); m.k(5,6,2,FC('hopper','west')); m.k(5,7,2,FC('barrel','up')); m.k(5,6,6,FC('hopper','west')); m.k(4,6,6,FC('hopper','west')); m.k(3,6,6,FC('hopper','down')); m.k(5,7,6,FC('barrel','up'))
-    m.d(1,1,2,1,1,6,T); m.k(1,2,3,FC('repeater','south')); m.k(1,2,2,'redstone_torch'); toz(m,(1,2,5),(1,2,6)); m.k(3,1,4,FC('hopper','west')); m.k(4,1,4,FC('hopper','west')); m.k(5,1,4,FC('hopper','west')); m.k(2,1,4,FC('hopper','down')); m.k(2,0,4,FC('barrel','up')); m.e('player',7,4,4,1)
-@f('ametist',t='temsili')
-def _(m):
-    r=random.Random(8); R=lambda x,y,z: math.dist((x,y,z),(8,8,8)); ic=set()
-    for x in range(17):
-        for y in range(17):
-            for z in range(17):
-                q=R(x,y,z)+r.random()*.3
-                if z>11 and x>3: continue  # jeot önden açık
-                if 7.2<q<=8.2: m.k(x,y,z,'smooth_basalt')
-                elif 6.2<q<=7.2: m.k(x,y,z,'calcite')
-                elif 5.2<q<=6.2: m.k(x,y,z,'budding_amethyst' if r.random()<.18 else 'amethyst_block')
-                elif q<=5.2: ic.add((x,y,z))
-    for x,y,z in sorted(ic):
-        for a,b,c,n in ((0,-1,0,'up'),(0,1,0,'down'),(-1,0,0,'east'),(1,0,0,'west'),(0,0,-1,'south')):
-            if m.c.get((x+a,y+b,z+c))=='budding_amethyst' and r.random()<.8: m.k(x,y,z,FC(r.choice(['amethyst_cluster','amethyst_cluster','large_amethyst_bud','medium_amethyst_bud']),n)); break
-    for y in range(3,14,3): # kristalleri kıran slime piston kolları
-        for z in (5,8,11):
-            m.k(-2,y,z,FC('sticky_piston','east')); m.k(-1,y,z,'slime_block'); m.k(-3,y,z,FC('observer','west')); m.k(-2,y+1,z,FC('observer','up'))
-        m.d(-4,y-1,5,-2,y-1,11,'smooth_stone'); toz(m,*[(-4,y,z) for z in range(5,12)])
-    for x in range(3,14):
-        for z in range(12,16): m.k(x,1,z,f'water[level={min(7,15-z)*2}]' if z<15 else 'water')
-    m.d(2,0,11,14,0,16,'smooth_stone')
-    for x in range(4,14): m.k(x,0,12,FC('hopper','west'))
-    m.k(3,0,12,FC('hopper','south')); sandik(m,3,0,13,2,13,'south'); m.cev(2,1,11,14,1,16,'glass')
-@f('yumurta',t='temsili')
+# --- kuraldan, benzerinden ya da kendi çizimimizden ---
+@f('ametist',t='benzer',y='ilmango',n='Örnek bir jeot için, ilmango tasarımını otomatik yerleştiren Geodesy modunun kurallarıyla kuruldu. Makinelerin yeri her jeotta değişir, karttaki rakam 24 jeotun toplamıdır')
+def _(m):  # yerleşim kuralları: github.com/kosmolot-mods/geodesy (MIT)
+    r=random.Random(11); D=dict(east=(1,0,0),west=(-1,0,0),up=(0,1,0),down=(0,-1,0),south=(0,0,1),north=(0,0,-1)); T=dict(east='west',west='east',up='down',down='up',south='north',north='south')
+    git=lambda p,d,k=1: tuple(a+b*k for a,b in zip(p,d)); I='iron_block'; R=range(-6,7)
+    bud=[(x,y,z) for x in R for y in R for z in R if 4.5<math.dist((x,y,z),(0,0,0))<=5.5 and r.random()<.09]
+    lo=[min(b[i] for b in bud)-1 for i in (0,1,2)]; hi=[max(b[i] for b in bud)+1 for i in (0,1,2)]; kris={}
+    for b in bud:
+        m.k(*b,'budding_amethyst')
+        for n,d in D.items():
+            p=git(b,d)
+            if p not in bud: kris.setdefault(p,n)
+    for p,n in kris.items(): m.k(*p,FC('amethyst_cluster',n))
+    kalan=set(kris); tetik={}; toplam=0
+    for yon in ('east','south','up'):
+        ax=[abs(v) for v in D[yon]].index(1); iz=lambda p: tuple(hi[ax]+2 if i==ax else v for i,v in enumerate(p)); yan=[d for d in D.values() if not d[ax]]
+        engel={iz(b) for b in bud}; hedef={iz(p) for p in kalan}-engel; kalan={p for p in kalan if iz(p) in engel}
+        ic=lambda p: p not in engel and all(lo[i]<=p[i]<=hi[i] for i in (0,1,2) if i!=ax); kom=lambda p: [git(p,d) for d in yan]
+        alan=[p for p in {iz((x,y,z)) for x in range(lo[0],hi[0]+1) for y in range(lo[1],hi[1]+1) for z in range(lo[2],hi[2]+1)} if ic(p)]; alan.sort()
+        def coz():
+            renk={}; kok=set(); sol=set(hedef); L=[]
+            while 1:
+                en=(1,)
+                for _ in range(900):
+                    a=r.choice(alan); u=r.choice(yan); q=r.choice([d for d in yan if d!=u]); govde=[a,git(a,u),git(a,u,2)]; e=git(a,q); s={*govde,e}; c=r.randrange(2)
+                    uy=lambda p: ic(p) and p not in renk and all(renk.get(k)!=c for k in kom(p))
+                    if not all(map(uy,s)) or any(k in kok for g in govde for k in kom(g)): continue
+                    while len(s)<12:
+                        ad=sorted({k for p in s for k in kom(p) if k not in s and uy(k)}); w=[k for k in ad if k in sol] or [k for k in ad if any(j in sol and j not in s for j in kom(k))]
+                        if not w: break
+                        s.add(r.choice(w))
+                    if len(s&sol)>en[0]: en=(len(s&sol),s,a,u,e,c,govde)
+                if len(en)<2: return len(sol),L
+                _,s,a,u,e,c,govde=en; renk|={p:c for p in s}; kok|=set(govde); sol-=s; L.append(en)
+        kac,L=min((coz() for _ in range(8)),key=lambda q:(q[0],len(q[1]))); toplam+=kac; A=D[yon]; tetik[yon]=[]
+        for _,s,a,u,e,c,_g in L:
+            y1,y2=('slime_block','honey_block') if c else ('honey_block','slime_block'); un=next(n for n,d in D.items() if d==u)
+            for p in s: m.k(*p,y1)
+            m.k(*git(e,A),'obsidian'); m.k(*(lo[ax]-2 if i==ax else v for i,v in enumerate(e)),'obsidian'); o=lambda k,h,v: m.k(*git(git(a,A,k),u,h),v)
+            for k,h in ((2,1),(2,2),(3,2),(4,1),(4,2),(5,1)): o(k,h,y2)
+            o(2,0,FC('sticky_piston',T[yon])); o(3,0,'redstone_lamp[lit=false]'); o(3,1,FC('observer',un)); o(4,0,FC('observer',T[yon])); o(5,0,FC('sticky_piston',yon)); o(6,1,FC('sticky_piston',T[yon])); o(7,1,FC('observer',yon)); o(8,1,'note_block'); o(9,0,'obsidian')
+            for k in (6,7,8): o(k,0,'slime_block')
+            tetik[yon].append(git(git(a,A,9),u))
+    X,Y,Z=(v+2 for v in hi); x0,y0,z0=(v-2 for v in lo)  # duvar kutusu
+    for x in range(x0,X+1):
+        for y in range(y0,Y+1):
+            for z in range(z0,Z+1):
+                if (x in (x0,X) or z in (z0,Z) or y==y0) and (x,y,z) not in m.c: m.k(x,y,z,'moss_block')
+    # suyla toplama: köşelerden ortadaki gidere
+    a,b,c,d=x0+1,X-1,z0+1,Z-1; w=b-a+1; h=d-c+1; gx=[a+w//2-(w%2==0),a+w//2]; gz=[c+h//2-(h%2==0),c+h//2]; dol=max(1,(w+h-len(set(gx))-len(set(gz)))//2-8); su={}
+    for (x,z),(i,j),(k,l) in (((a,c),(1,0),(0,1)),((b,c),(0,1),(-1,0)),((b,d),(-1,0),(0,-1)),((a,d),(0,-1),(1,0))):
+        m.k(x,y0+1,z,'moss_block'); m.k(x,y0+2,z,'water')
+        for n in range(1,dol+1): su[x+i*n,z+j*n]=su[x+k*n,z+l*n]=0
+    Q=list(su)
+    for p in Q:
+        for i,j in ((1,0),(-1,0),(0,1),(0,-1)):
+            q=(p[0]+i,p[1]+j)
+            if a<=q[0]<=b and c<=q[1]<=d and (q[0] in (a,b))+(q[1] in (c,d))<2 and q not in su and su[p]<7: su[q]=su[p]+1; Q.append(q)
+    for (x,z),l in su.items(): m.k(x,y0+1,z,f'water[level={l}]' if l else 'water')
+    for x in set(gx):
+        for z in set(gz): m.k(x,y0,z,'spruce_wall_sign[facing=south]'); m.k(x,y0-1,z,FC('hopper','south'))
+        for z in range(max(gz)+1,Z+1): m.k(x,y0-1,z,FC('hopper','south'))
+    if len(set(gx))==2: sandik(m,gx[0],y0-1,Z+1,gx[1],Z+1,'south')
+    else: sandik(m,gx[0],y0-1,Z+1,gx[0]+1,Z+1,'south')
+    # saat: iki huni, 41+305 çubuk
+    sx,sy,sz=(lo[0]+hi[0])//2+3,hi[1]+13,(lo[2]+hi[2])//2+1; P=lambda i,j,k,v: m.k(sx-i,sy+k,sz-j,v)
+    for i in range(6):
+        for j in range(3): P(i,j,0,I)
+    for i in (0,5): P(i,1,1,I); P(i,2,1,I); P(i,0,1,'redstone_wire[east=side,west=side,north=side,south=side]'); P(i,2,2,'redstone_wire[east=side,west=side,north=side,south=side]')
+    P(-1,2,1,'lever[face=wall,facing=east,powered=true]'); P(3,0,1,'redstone_block'); P(3,2,2,'redstone_block'); P(2,1,1,FC('dropper','west')); P(3,2,1,FC('hopper','east')); P(3,1,1,FC('hopper','east')); P(2,2,1,FC('hopper','west')); P(2,1,2,'note_block')
+    for i,j,k in ((1,0,1),(1,2,2)): P(i,j,k,FC('sticky_piston','west')); P(5-i,j,k,FC('sticky_piston','east'))
+    for j in (1,2): P(1,j,1,FC('comparator','west')); P(4,j,1,FC('comparator','east'))
+    P(-1,0,0,'redstone_wall_torch[facing=east,lit=false]')
+    # tetik hatları
+    tx=sx+1; ty=sy-1; tel=set(); tekrar={}
+    for x,y,z in tetik['up']: tel|={(x,ty,k) for k in range(min(z,sz),max(z,sz)+1)}
+    ux=[p[0] for p in tetik['up']]+[tx]; tel|={(x,ty,sz) for x in range(min(ux),max(ux)+1)}
+    ey=min(p[1] for y in ('east','south') for p in tetik[y])-1; ex=X+12; ez=Z+12
+    def hat(p,yn,n,sayac,in_=lambda i:0,bos=lambda p:1):  # n adım gider, 12 tozda bir tekrarlayıcı koyar
+        for i in range(n):
+            if sayac>=11 and bos(git(p,D[yn])): p=git(p,D[yn]); tekrar[p]=FC('repeater',T[yn],delay=1); sayac=0; continue
+            p=git(p,D[yn]); p=(p[0],p[1]-(1 if p[1]>ey and in_(p) and git(p,D[T[yn]]) not in tekrar else 0),p[2]); tel.add(p); sayac+=1
+        return p,sayac
+    p,s=hat((tx,ty,sz),'east',ex+2-tx,0,lambda p:p[0]>X+1); p,s=hat(p,'south',ez-sz,s,lambda p:1); m_=p
+    dolu={('east',q[2]) for q in tetik['east']}|{('south',q[0]) for q in tetik['south']}
+    q,s1=hat(p,'west',2,s); hat(q,'north',ez-min(t[2] for t in tetik['east']),s1,bos=lambda p:('east',p[2]) not in dolu); hat(q,'west',ex-min(t[0] for t in tetik['south']),s1,bos=lambda p:('south',p[0]) not in dolu)
+    assert m_[1]==ey,(m_,ey)
+    toz(m,*tel)
+    for q,v in tekrar.items(): m.k(*q,v)
+    for x,y,z in tel|set(tekrar):
+        if (x,y-1,z) not in m.c: m.k(x,y-1,z,I)
+    for yon in ('east','south'):
+        A=D[yon]
+        for q in tetik[yon]:
+            m.k(*q,FC('observer',yon)); alt=(q[0],ey+1,q[2])
+            for y in range(ey+1,q[1]+1): g=git((q[0],y,q[2]),A); m.k(*g,'scaffolding[bottom=false,distance=0]')
+            m.k(*git(alt,A,2),'scaffolding[bottom=false,distance=0]'); m.k(*git(git(alt,A),D['down']),FC('iron_trapdoor',yon,half='top',open='false')); m.k(*git(git(alt,A,2),D['down']),'target')
+    m.kacan=(toplam,len(kris),len(kalan),{k:len(v) for k,v in tetik.items()})
+@f('yumurta',t='kendi')
 def _(m):
     for i in range(4): # dört bölme, her birinde 25 tavuk
         x0=i*5
@@ -274,199 +311,175 @@ def _(m):
         for a in range(5):
             for b in range(5): m.E.append(('chicken',x0+1.3+a*.6,1,1.3+b*.6,((a*3+b*5)%4)*90))
     zemin(m,-1,-1,20,7)
-def govde(m,kat=5):  # endüstri demir modülü: lav havuzu, cam kule, katlarda dört kol
-    T='tuff_bricks'; m.d(0,3,0,7,3,7,FC('hopper','north')); m.cev(0,3,0,7,3,7,T); m.cev(0,4,0,7,4,7,'glass'); m.cev(0,5,0,7,5,7,T)
-    for x in (0,7):
-        for z in (0,7): m.d(x,0,z,x,5,z,T)
-    m.d(1,4,1,6,4,6,'warped_fence_gate[facing=north,open=true]'); m.d(1,5,1,6,5,6,'lava'); m.cev(0,6,0,7,6+kat*9,7,'glass'); m.k(3,2,3,FC('hopper','down')); m.k(3,1,3,FC('hopper','north')); sandik(m,3,1,2,4,2,'north'); m.k(3,0,3,T)
-    for k in range(kat):
-        y=12+k*9
-        for x in range(1,7):
-            for z in (0,7): m.k(x,y+1,z,None); m.k(x,y+2,z,None); m.k(x,y+3,z,None)
-            for x2 in (0,7):
-                for h in (1,2,3): m.k(x2,y+h,x,None)
-        def kol(don):
-            def q(a,yy,b,v): # a: gövdeden uzaklık, b: kol genişliği
-                x,z=[(7+a,b),(b,7+a),(-a,7-b),(7-b,-a)][don]; m.k(x,yy,z,v)
-            yn=['west','north','east','south'][don]; YE='east_west' if don%2==0 else 'north_south'
-            for a in range(1,16):
-                for b in range(0,8):
-                    q(a,y,b,'packed_ice' if a in (4,7) and 0<b<7 else T)
-                    if b in (0,7) or a==15: q(a,y+1,b,T)
-                    elif a in (4,7): q(a,y+1,b,FC('warped_fence_gate',yn,open='true'))
-            for a in range(10,15):
-                for b in range(1,7):
-                    for h in (1,2,3): q(a,y-h,b,T if a in(10,14) or b in(1,6) or h==3 else None)
-            for b in (2,3,4): q(12,y-2,b,FC('white_bed',yn,part='foot')); q(11,y-2,b,FC('white_bed',yn,part='head'))
-            for i,b in enumerate((2,3,4)): x,z=[(7+13,b),(b,7+13),(-13,7-b),(7-b,-13)][don]; m.e('villager',x,y-2,z,(don+1)%4)
-            q(12,y,4,'oak_trapdoor[facing=north,half=top,open=true]'); x,z=[(20,5),(5,20),(-13,2),(2,-13)][don]; q(13,y,5,None); m.e('zombie',x,y-1,z,(don+1)%4)
-        for d in range(4): kol(d)
-@f('endustri-demir',t='temsili',y='KelpMC')
-def _(m):
-    for i,(dx,dz) in enumerate(((0,0),(44,0),(0,44),(44,44))):
-        g=M(); govde(g); m.ekle(g,dx,0,dz)
-    for z in range(8,44): m.k(3,0,z,'blue_ice'); m.k(47,0,z,'blue_ice')
-    for x in range(8,44): m.k(x,0,25,'blue_ice')
-    for i in range(6):
-        for y in range(4): sandik(m,20+i*2,y,28,21+i*2,28,'south')
-@f('bogulmus',t='temsili',y='Fortun8diamond')
-def _(m):
-    T='smooth_stone'; H=26
-    for x0 in (0,22): # iki kabarcık sütunu ve üstündeki iskeleli havuz
-        m.d(x0,0,0,x0+16,0,34,'dirt'); m.d(x0+1,0,1,x0+15,0,33,'soul_sand'); m.d(x0+4,1,8,x0+12,H,26,'bubble_column[drag=false]')
-        m.d(x0,H+1,0,x0+16,H+1,34,'scaffolding[bottom=false]'); m.d(x0+(0 if x0 else 6),H+2,1,x0+(10 if x0 else 16),H+2,33,'water[level=2]'); g=x0+(11 if x0 else 5); m.d(g,H+2,1,g,H+2,33,'oak_fence_gate[facing=east,open=true]'); m.d(g,H+3,1,g,H+3,33,'oak_leaves')
-        a,b=(x0+12,x0+16) if x0 else (x0,x0+4); m.d(a,H+2,1,b,H+2,33,'water')
-    m.cev(-1,H+1,-1,39,H+4,35,T); m.d(17,H,0,21,H,34,T); m.d(17,H+1,0,17,H+2,34,T); m.d(21,H+1,0,21,H+2,34,T)
-    for z in range(0,35):
-        for x in (18,19,20): m.k(x,H+1,z,'water' if z in (0,34) else f'water[level={min(7,abs(17-z)and (17-abs(17-z))//2)}]'); 
-    m.d(18,H-8,16,20,H+1,17,None); m.cev(16,H-9,12,22,H,20,T); m.d(17,H-9,13,21,H-9,19,T); m.d(18,H-7,16,20,H,17,'water[level=8]')
-    for x in (18,19,20):
-        m.k(x,H-8,16,'campfire[facing=south,lit=true]'); m.k(x,H-8,17,'campfire[facing=south,lit=true]'); m.k(x,H-9,16,FC('hopper','south')); m.k(x,H-9,17,FC('hopper','down')); m.k(x,H-10,17,FC('chest','south',type='single')); m.k(x,H-11,17,FC('hopper','north')); m.k(x,H-11,16,FC('dropper','down'))
-    m.d(17,H-8,18,21,H-5,18,'glass'); m.d(18,H-8,18,20,H-8,18,'smooth_stone_slab[type=bottom]'); m.e('player',19,H-8,19,2); m.e('drowned',18,H-6,16); m.e('drowned',20,H-6,17); m.e('drowned',5,H+2,12); m.e('drowned',34,H+2,22)
-    m.d(-2,H+5,-2,40,H+5,36,'smooth_stone_slab[type=bottom]')
+@f('bogulmus',t='video',y='Fortun8diamond')
+def _(m):  # y=0: videodaki y=184; x doğu, z güney, öldürme odası 0..2 x 0..1
+    T='smooth_stone'; Y=(0,1,2); SL='smooth_stone_slab[type=bottom]'
+    m.d(-1,0,-1,3,0,4,T)
+    for x in (-1,3): m.d(x,0,-2,x,10,6,T)
+    for x in Y:  # alt kat: çürük eti lava atan ayıklayıcı
+        for z in (-1,1,3,5): m.k(x,1,z,T)
+        m.k(x,1,0,'lava' if x==1 else 'lava[level=2]'); m.k(x,1,2,'redstone_wall_torch[facing=north,lit=true]'); m.k(x,1,4,FC('repeater','south',delay=1))
+        m.k(x,2,-1,T); m.k(x,2,0,FC('dropper','down')); m.k(x,2,1,FC('hopper','north')); m.d(x,2,2,x,2,4,T)
+        m.k(x,3,1,FC('hopper','south')); m.k(x,3,2,FC('comparator','north'));
+        m.k(x,4,0,FC('chest','east',type='left')); m.k(x,4,1,FC('chest','east',type='right')); m.d(x,4,2,x,4,6,T)
+        for z in (0,1): m.k(x,5,z,FC('hopper','down')); m.k(x,6,z,'campfire[facing=south,lit=false]')
+        m.d(x,6,-1,x,10,-1,T); m.d(x,7,2,x,8,2,'glass'); m.d(x,9,2,x,10,2,T); m.d(x,7,6,x,10,6,T)
+    toz(m,*[(x,3,z) for x in Y for z in (3,4)],*[(x,2,5) for x in Y]); toz(m,*[(x,3,-1) for x in Y]); toz(m,(1,5,-1))
+    m.k(1,4,-1,T); m.k(0,5,-1,T); m.k(2,5,-1,T); m.k(0,4,-1,'redstone_wall_torch[facing=west,lit=true]'); m.k(2,4,-1,'redstone_wall_torch[facing=east,lit=true]')
+    for x,yn in ((0,'west'),(2,'east')): m.k(x,6,2,FC('stone_stairs',yn,half='top',shape='straight'))
+    m.k(1,6,2,'smooth_stone_slab[type=top]'); m.k(1,5,2,'spruce_trapdoor[facing=south,half=bottom,open=true]'); m.k(1,9,3,'wall_torch[facing=south]'); m.d(0,5,6,0,6,6,T)
+    for x,h in ((1,'left'),(2,'right')):
+        for y,q in ((5,'lower'),(6,'upper')): m.k(x,y,6,FC('oak_door','north',half=q,hinge=h,open='true'))
+    m.d(-1,11,-8,3,11,9,T); m.d(-1,12,-17,3,12,-9,T); m.d(-1,12,10,3,12,18,T)  # toplama oluğu
+    for x in (-1,3): m.d(x,12,-17,x,14,18,T); m.d(x,15,-16,x,15,17,FC('stone_stairs','east' if x==3 else 'west',half='bottom',shape='straight'))
+    for z in (-17,18): m.d(-1,13,z,3,14,z,T)
+    m.d(0,7,0,2,12,1,'water[level=8]')
+    for x in Y:
+        m.k(x,11,0,'water[level=8]'); m.k(x,11,1,'water[level=8]')
+        for i in range(8):  # i: oluğun ucundan uzaklık
+            a=0 if i==0 or (i==1 and x==2) else i-(x==2)
+            for z in (17-i,-16+i): m.k(x,13,z,f'water[level={a}]' if a else 'water')
+            b=i+2-x
+            if b<8:
+                for z in (9-i,-8+i): m.k(x,12,z,f'water[level={b or 8}]')
+    m.k(2,13,9,'water[level=7]'); m.k(2,13,-8,'water[level=7]')
+    for y in range(14,18): m.cev(-18,y,-17,20,y,18,T)
+    for s in (0,1):  # iki kabarcık havuzu
+        X=(lambda x:x) if not s else (lambda x:2-x); a,b=X(4),X(19)
+        m.d(a,-122,-16,b,-122,17,'soul_sand'); m.d(a,-121,-16,b,15,17,'bubble_column[drag=false]')
+        for z in range(-16,18):
+            for x in range(3,20):
+                if x!=11: l=19-x if x>11 else 8 if x==10 else 10-x; m.k(X(x),16,z,f'water[level={l}]' if l else 'water')
+            G=lambda yn: f'oak_fence_gate[facing={yn},open=true]'; yn='west' if not s else 'east'
+            m.k(X(11),16,z,G(yn)); m.k(X(12),17,z,G(yn)); m.k(X(11),17,z,'water'); m.k(X(10),17,z,'water[level=1]')
+    m.d(-18,18,-17,20,18,18,SL)
+    for x in range(-32,35):  # doğmayı engelleyen 14 blokluk saçak, köşeleri çapraz
+        for z in range(-31,33):
+            dx=max(-18-x,x-20,0); dz=max(-17-z,z-18,0)
+            if (dx or dz) and dx+dz<=(15 if dx and dz else 14): m.k(x,16,z,SL)
+    m.e('player',1,5,3,2); m.e('drowned',0,7,0); m.e('drowned',2,7,1,1); m.e('drowned',8,14,3); m.e('drowned',-8,14,-6)
 
-# --- senin indireceğin 10 farm: dosya gelene kadar temsili ---
-def yosun(m,x0,y0,z0): # taş jeneratörü + yosun + gübre varili modülü, 7x9x9
-    T='smooth_stone'; m.d(x0,y0,z0,x0+6,y0,z0+8,T)
-    for z in range(1,8): m.k(x0,y0+1,z0+z,FC('sticky_piston','east')); m.k(x0-0,y0+2,z0+z,FC('observer','up'))
-    m.d(x0+1,y0+1,z0+2,x0+5,y0+1,z0+6,'moss_block'); m.k(x0+3,y0+1,z0+1,'water'); m.k(x0+3,y0+1,z0+7,'lava'); m.k(x0+3,y0+1,z0+4,'stone'); m.d(x0+2,y0+1,z0+6,x0+4,y0+1,z0+6,'stone')
-    r=random.Random(x0*7+y0*13+z0)
-    for x in range(1,6):
-        for z in range(2,7): m.k(x0+x,y0+2,z0+z,r.choice(['moss_carpet','azalea','short_grass','short_grass','flowering_azalea',None]))
-    m.k(x0+3,y0,z0+4,FC('dispenser','up'))
-    for z in range(1,8): m.k(x0+6,y0+1,z0+z,FC('hopper','south' if z<7 else 'down')); m.k(x0+6,y0+2,z0+z,'water[level=%d]'%min(7,z) if z>1 else 'water')
-    m.d(x0+6,y0+3,z0+1,x0+6,y0+3,z0+7,'glass'); m.k(x0+6,y0,z0+7,'composter[level=6]'); m.k(x0+6,y0-1,z0+7,FC('hopper','north')); m.k(x0+6,y0-1,z0+6,FC('dropper','up')); m.k(x0+5,y0-1,z0+7,FC('barrel','up'))
-    m.d(x0+1,y0+4,z0+2,x0+5,y0+4,z0+6,'white_stained_glass'); m.cev(x0+1,y0+3,z0+1,x0+5,y0+3,z0+7,'white_stained_glass'); toz(m,*[(x0-0,y0+3,z0+z) for z in range(1,8)])
-@f('kemik-tozu',t='temsili')
+@f('seker-kamisi',t='benzer',y='RBLXPumpkin',n='Tasarımcının tek kamışlık modülünden 10.240 tane, karttaki gibi 160 bölüm hâlinde dizildi. Dizilişi ve toplama hattını biz ekledik')
+def _(m):  # 10 kat x 8 sıra x 2 yan; her bölümde karşılıklı iki sıra, 64 kamış
+    r=random.Random(4); O='oak_leaves[distance=7,persistent=true,waterlogged=true]'; B='stone_bricks'
+    for x in range(68):
+        orta=32<=x<=35
+        for s in range(8):
+            for z,a,yn in ((s*10+3,-1,'south'),(s*10+4,1,'north')):  # z: kamış, a: makinenin yönü
+                if orta:
+                    if x in (32,35):
+                        m.d(x,2,z,x,67,z,FC('hopper','down'))
+                    continue
+                for k in range(10):
+                    y=k*7+4; m.k(x,y,z,FC('hopper','east' if x<32 else 'west')); m.k(x,y+1,z,'mud'); m.k(x,y+2,z,'sugar_cane')
+                    if r.random()<.5: m.k(x,y+3,z,'sugar_cane')
+                    m.k(x,y+1,z+a,O); m.k(x,y+2,z+a,B); m.k(x,y+3,z+a,FC('piston',yn)); m.k(x,y+4,z+a,FC('observer',yn)); m.k(x,y+3,z+2*a,'note_block'); m.k(x,y+4,z+2*a,B)
+    for s in range(8):
+        for x,q in ((32,'west'),(35,'east')): sandik(m,x,1,s*10+3,x,s*10+4,q)
+    m.d(31,0,0,36,0,76,'smooth_stone')
+    for k in range(10): m.d(33,k*7+3,0,34,k*7+3,76,'smooth_stone_slab[type=top]')
+    for y in range(1,71): m.k(33,y,76,'ladder[facing=north]'); m.k(33,y,77,'smooth_stone')
+@f('bazalt',t='video',y='SciSyf')
 def _(m):
-    for i in range(6): yosun(m,(i%2)*8,1+(i//2)*9,0); yosun if 0 else None
-    for i in range(6): m.d((i%2)*8+1,(i//2)*9+1,9,(i%2)*8+5,(i//2)*9+1,9,'smooth_stone')
-    for x in (6,14):
-        for y in range(0,27): (x,y,9) in m.c or m.k(x,y,9,'scaffolding[bottom=false]') if y else m.k(x,0,9,'smooth_stone')
-    for i in range(3): sandik(m,2+i*4,0,10,3+i*4,10,'south')
-def pirozom(m,x0,y0,z0,n=9):
-    m.d(x0,y0,z0,x0+n+1,y0,z0+n+1,'prismarine_bricks'); m.cev(x0,y0+1,z0,x0+n+1,y0+4,z0+n+1,'glass'); C=['tube','brain','bubble','fire','horn']
-    for x in range(1,n+1):
-        for z in range(1,n+1): m.k(x0+x,y0+1,z0+z,C[(x//3+z//3)%5]+'_coral_block'); m.k(x0+x,y0+2,z0+z,f'sea_pickle[pickles={1+(x*3+z*5)%4},waterlogged=true]'); m.k(x0+x,y0+3,z0+z,'water')
-    o=(n+1)//2; m.k(x0+o,y0+1,z0+o,FC('dispenser','up')); m.k(x0+o,y0+2,z0+o,'water')
-    for z in range(1,n+1): m.k(x0-1,y0+2,z0+z,FC('sticky_piston','east')); m.k(x0-1,y0+3,z0+z,FC('observer','up')); m.k(x0+n+2,y0+1,z0+z,FC('hopper','south'))
-    sandik(m,x0+n+2,y0+1,z0+n+1,x0+n+1+0,z0+n+1,'south') if 0 else m.k(x0+n+2,y0+1,z0+n+1,FC('chest','south',type='single')); toz(m,*[(x0-1,y0+4,z0+z) for z in range(1,n+1)])
-@f('pirozom-toz',t='temsili')
-def _(m):
-    for i in range(5): yosun(m,i*9,1,0)
-    m.d(0,-1,10,45,-1,11,'smooth_stone')
-    for x in range(0,45): m.k(x,0,10,FC('hopper','east')); m.k(x,0,9,'smooth_stone')
-    for i in range(2): pirozom(m,4+i*22,0,14,13)
-    for x in (12,34): m.d(x,0,11,x,0,13,FC('hopper','south'))
-@f('seker-kamisi',t='temsili')
-def _(m):
-    T='smooth_stone'
-    for k in range(10):
-        y=k*7+2
-        for r in range(8):
-            z=r*9+3
-            for x0,x1 in ((0,32),(35,67)):
-                m.d(x0,y-1,z-2,x1,y-1,z+2,T); m.d(x0,y,z,x1,y,z,'mud'); m.d(x0,y,z+1,x1,y,z+1,'water'); m.d(x0,y,z+2,x1,y+3,z+2,'glass'); m.d(x0,y+1,z,x1,y+2,z,'sugar_cane'); m.d(x0,y,z-1,x1,y+1,z-1,T)
-                m.d(x0,y+2,z-1,x1,y+2,z-1,FC('piston','south')); m.d(x0,y+3,z-1,x1,y+3,z-1,FC('observer','south')); m.d(x0,y+2,z-2,x1,y+2,z-2,T); m.d(x0,y+3,z-2,x1,y+3,z-2,'redstone_wire[east=side,west=side]')
-                m.d(x0,y-2,z,x1,y-2,z,'powered_rail[shape=east_west,powered=true]'); m.e('hopper_minecart',x0+9+r,y-2,z)
-            m.d(33,y-2,z,34,y-2,z,FC('hopper','down'))
-    m.d(33,0,0,34,0,73,'packed_ice'); m.d(33,1,0,34,72,0,'glass'); m.d(32,0,74,35,3,76,FC('barrel','south')); m.d(30,1,74,31,2,76,FC('crafter','up') if 0 else FC('barrel','up'))
-    for x in (0,67):
-        for z in (0,73): m.d(x,0,z,x,72,z,T)
-@f('mega-kaktus',t='temsili')
-def _(m):
-    X,Z=48,42
-    for k in range(5):
-        y=5+k*7
-        for x in range(0,X,4):
-            for z in range(0,Z,2):
-                x2=x+(z//2%2)*2; m.k(x2,y,z,'sand'); m.k(x2,y+1,z,'cactus'); m.k(x2,y+2,z,'cactus') if z%4 else None; m.k(x2+1,y+2,z,'glass'); m.k(x2,y-1,z,'smooth_stone_slab[type=top]')
-        for x in range(1,X+1,8): m.d(x,y+3,0,x,y+3,Z,'glass')
-        for x in (-1,X+3): m.d(x,y-1,-1,x,y+5,Z+1,'glass')
-    for x in (-1,X+3):
-        for z in (-1,Z+1): m.d(x,0,z,x,40,z,'smooth_stone')
-    m.d(0,0,0,X+2,0,Z,'smooth_stone')
-    for x in range(0,X+3): m.d(x,1,0,x,1,Z,'water'+(f'[level={min(7,abs(24-x)//4)}]' if abs(24-x)<20 else '')) if x not in(24,) else m.d(x,0,0,x,0,Z,FC('hopper','south'))
-    m.cev(-1,0,-1,X+3,2,Z+1,'glass'); sandik(m,24,0,Z+2,25,Z+2,'south')
-    for y in range(4): sandik(m,20,y,Z+3,21,Z+3,'south'); sandik(m,27,y,Z+3,28,Z+3,'south')
-@f('kar-topu',t='temsili')
-def _(m):
-    T='smooth_stone'
-    for k in range(4):
-        y=k*6+1
-        for s in range(3):
-            x0=s*9
-            for j in range(11):
-                z=j*6; m.d(x0,y,z,x0+4,y,z+4,T)
-                for q in ((1,2),(3,2),(2,1),(2,3)): m.k(x0+q[0],y+1,z+q[1],'snow[layers=1]')
-                m.k(x0+2,y,z+2,'snow_block'); m.k(x0,y+1,z+2,FC('sticky_piston','east')); m.k(x0,y+2,z+2,FC('observer','up')); m.e('snow_golem',x0+2,y+1,z+2,j%4)
-                m.k(x0+2,y+1,z,'glass'); m.k(x0+2,y+1,z+4,'glass'); m.k(x0+2,y+2,z,'glass'); m.k(x0+2,y+2,z+4,'glass'); m.k(x0+4,y+1,z+2,'glass')
-            m.d(x0+3,y-1,0,x0+3,y-1,64,FC('hopper','south')); toz(m,*[(x0,y+1,z) for z in range(0,65) if z%6!=2]) if 0 else None
-    for s in range(3): sandik(m,s*9+3,0,65,s*9+2,65,'south'); m.d(s*9+3,1,65,s*9+3,18,65,FC('hopper','down'))
-@f('koylu-bugday',t='temsili')
-def _(m):
-    P='oak_planks'; m.d(0,0,0,10,0,10,P); m.d(1,1,1,9,1,9,'farmland[moisture=7]'); m.d(1,2,1,9,2,9,'wheat[age=7]'); m.k(5,1,5,'water'); m.k(5,2,5,'composter[level=0]'); m.k(5,3,5,'lantern'); m.cev(0,1,0,10,1,10,P); m.cev(0,2,0,10,4,10,'glass')
-    for x in (0,10):
-        for z in (0,10): m.d(x,1,z,x,4,z,'stripped_oak_log[axis=y]')
-    m.d(0,5,0,10,5,10,'oak_slab[type=bottom]'); m.d(2,5,2,8,5,8,'glass'); m.k(4,1,9,FC('hopper','south')); m.k(4,1,10,FC('hopper','south')); m.k(6,1,9,FC('hopper','south')); m.k(6,1,10,FC('hopper','south')); m.d(4,2,9,6,2,9,None)
-    m.d(2,0,11,8,0,14,P); sandik(m,4,1,11,5,11,'south'); m.k(6,1,11,FC('chest','south',type='single')); m.k(2,1,11,'white_bed[facing=west,part=foot]'); m.k(1,1,11,'white_bed[facing=west,part=head]'); m.k(1,0,11,P); m.k(8,1,11,'lantern'); m.e('villager',5,2,8,0); m.e('villager',5,2,3,2) if 0 else None
-@f('bal-petegi',t='temsili')
-def _(m):
-    T='smooth_stone'
-    for k in range(4):  # 4 kat x 2 sıra x 55 kovan = 440
-        y=k*6
-        for z0,ic,yon,a in ((0,1,'south','north'),(9,-1,'north','south')):
-            z=lambda n:z0+n*ic
-            m.d(0,y,z(0),54,y,z(4),T); m.d(0,y+1,z(1),54,y+1,z(1),FC('beehive',yon,honey_level=5)); m.d(0,y+1,z(0),54,y+1,z(0),FC('observer',yon)) if 0 else None
-            m.d(0,y+2,z(1),54,y+2,z(1),FC('dispenser','down')); m.d(0,y+1,z(0),54,y+1,z(0),FC('comparator',yon)); m.d(0,y+2,z(0),54,y+2,z(0),T); m.d(0,y+3,z(0),54,y+3,z(0),'redstone_wire[east=side,west=side]'); m.d(0,y+3,z(1),54,y+3,z(1),FC('hopper','east'))
-            m.d(0,y,z(2),54,y,z(2),FC('hopper','east')); m.d(0,y,z(3),54,y,z(3),'grass_block')
-            for x in range(55): m.k(x,y+1,z(3),['cornflower','poppy','dandelion','allium'][x%4])
-            m.d(0,y+1,z(4),54,y+3,z(4),'glass'); m.d(0,y+4,z(1),54,y+4,z(4),'glass')
-            for x in range(3,55,6): m.e('bee',x,y+2,z(2),(x//6)%4)
-        for x in (-1,55): m.d(x,y,0,x,y+4,9,'glass')
-        sandik(m,56,y,2,56,3,'east'); sandik(m,56,y,7,56,6,'east')
-@f('bazalt',t='temsili',y='SciSyf')
-def _(m):
-    L=10
+    T='cyan_concrete'; L='lime_concrete'; O='orange_concrete'; G='white_stained_glass'; Z=lambda d:12-d; B='basalt[axis=x]'  # d: önden arkaya derinlik
     for s in (0,1):
-        X=(lambda x:x) if not s else (lambda x:20-x); ic,di=('east','west') if not s else ('west','east')
-        for k in range(3):
-            y=4+k*3; o=2-k
-            for z in range(L):
-                m.k(X(o+1),y+1,z,FC('sticky_piston',ic)); m.k(X(o),y+1,z,FC('observer',di)); m.k(X(o+2),y,z,'soul_soil'); m.k(X(o+2),y+1,z,'basalt[axis=x]'); m.k(X(o+2),y+2,z,'blue_ice'); m.k(X(o+1),y+2,z,'lava'); m.k(X(o),y+2,z,'cyan_stained_glass'); m.k(X(o+1),y,z,'cyan_stained_glass'); m.k(X(o+3),y,z,'obsidian'); m.k(X(o+3),y+2,z,'obsidian')
-                for q in range(o+3,8): m.k(X(q),y+1,z,'basalt[axis=x]') if (z+q)%7 else None
-        for k in range(3): m.d(X(4-k),4+k*3,-1,X(4-k),6+k*3,-1,'obsidian')
-        m.d(X(3),13,-1,X(9),13,-1,'lime_concrete'); toz(m,*[(X(x),14,-1) for x in range(3,10)])
-    m.d(4,0,-1,16,0,10,'smooth_stone'); m.d(5,1,0,15,1,9,'water'); m.cev(4,1,-1,16,1,10,'light_blue_stained_glass'); m.k(10,0,9,FC('hopper','south')); sandik(m,10,0,11,11,11,'south')
-    m.k(10,13,-1,'lime_concrete'); toz(m,*[(x,14,-1) for x in range(3,18)]); m.d(10,14,-2,10,16,-2,'lime_concrete'); m.k(9,14,-2,FC('repeater','west')); m.k(11,14,-2,FC('repeater','east'))
-    m.d(9,17,-2,11,17,-2,'orange_concrete'); m.k(10,18,-1,FC('dispenser','south')); m.k(10,18,-2,FC('hopper','south')); m.k(10,19,-2,FC('chest','south',type='single')); m.d(9,17,0,11,19,0,'white_stained_glass'); m.k(10,17,0,'water[level=8]'); m.k(10,18,0,'water'); m.k(10,17,-1,'orange_concrete'); m.k(10,15,0,'tnt')
-@f('kirik-tas',t='temsili',y='SciSyf')
+        X=(lambda x:3+x) if not s else (lambda x:17-x); ic='east' if not s else 'west'
+        def p(x,r,d,v): m.k(X(x),r+6,Z(d),v)
+        for r,x0,a,b in ((7,0,1,7),(5,-1,0,8),(3,-2,-1,9-1),(1,-1,1,7)):  # piston satırı, piston sütunu, üretim aralığı
+            a=max(a,0)
+            for d in range(a,b+1):
+                if d==4 and r!=1: p(x0+2,r,d,'obsidian'); continue
+                p(x0,r,d,FC('sticky_piston',ic)); p(x0+1,r,d,'blue_ice')
+                for x in range(x0+2,{7:6,5:6,3:6,1:6}[r]-((d*3+r)%4==0)): p(x,r,d,B)
+            for d in range(a,b+1): p(x0+2,r-1,d,'soul_soil'); p(x0+3,r-1,d,'obsidian'); p(x0+2,r+1,d,'lava' if d in (a,4,b) else f'lava[level={2*min(abs(4-d),d-a,b-d)}]')
+        for d in range(9): p(0,8,d,T); p(1,8,d,G); p(3,8,d,'obsidian'); p(-1,6,d,T); p(0,6,d,G); p(3,6,d,'obsidian'); p(-2,4,d,T); p(-1,4,d,G); p(0,2,d,'soul_soil' if d!=4 else G)
+        for d in range(1,8): p(-2,1,d,T)
+        for d in (0,8): p(2,8,d,G); p(2,7,d,'obsidian'); p(1,2,d,G); p(2,2,d,'obsidian'); p(2,6,d,'soul_soil')
+        for d in (-1,9): p(1,6,d,G); p(0,4,d,G)
+        for x,r,d in ((0,8,9),(-1,7,9),(-2,6,9),(-3,5,9),(-3,5,8),(-3,3,7),(-3,2,6)): p(x,r,d,T)
+        toz(m,*[(X(0),15,Z(d)) for d in range(10)],(X(-1),14,Z(9)),*[(X(-1),13,Z(d)) for d in range(9)],(X(-2),13,Z(9)),(X(-3),12,Z(9)),(X(-3),12,Z(8)),*[(X(-2),11,Z(d)) for d in range(9)],(X(-3),10,Z(7)),(X(-3),9,Z(6)),*[(X(-2),8,Z(d)) for d in range(1,8)])
+        m.k(X(0),14,Z(10),L); m.k(X(0),15,Z(10),FC('repeater','north',delay=2))
+    for x in range(3,18):  # yeşil ana hat, ortası bir blok yüksek
+        if x not in (8,9): m.k(x,14,Z(11),L)
+        if 8<=x<=10: m.k(x,15,Z(11),L)
+    toz(m,*[(x,16 if 8<=x<=10 else 15,Z(11)) for x in range(3,18)])
+    for x,d,yn in ((8,11,'west'),(9,11,'west'),(10,12,'south'),(9,13,'east'),(8,13,'east'),(7,12,'north')): m.k(x,13,Z(d),L); m.k(x,14,Z(d),FC('repeater',yn,delay=4))  # tekrarlayıcı saati
+    m.k(7,14,Z(13),L); m.k(10,14,Z(13),L); m.k(10,14,Z(14),FC('observer','north')); m.k(10,15,Z(13),'slime_block'); m.k(10,15,Z(14),'slime_block'); m.k(10,16,Z(13),FC('sticky_piston','down')); m.k(10,17,Z(13),'lever[face=floor,facing=east,powered=false]')
+    m.k(12,15,Z(12),'target'); m.k(12,16,Z(12),FC('dropper','up')); m.k(12,17,Z(12),FC('hopper','east')); m.k(13,17,Z(12),FC('hopper','down')); m.k(13,16,Z(12),FC('hopper','west'))  # TNT sayacı
+    m.k(12,15,Z(13),O); m.k(12,16,Z(13),FC('comparator','south')); m.k(12,16,Z(14),O); m.k(12,17,Z(14),'redstone_torch[lit=true]'); m.k(12,18,Z(14),O); m.k(12,19,Z(14),'redstone_torch[lit=false]')
+    m.d(13,16,Z(14),16,16,Z(15),O); toz(m,(13,17,Z(14)),(13,17,Z(15)),(16,17,Z(14)),(16,17,Z(15)))
+    for x in (14,15): m.k(x,17,Z(14),FC('comparator','west')); m.k(x,17,Z(15),FC('comparator','east'))
+    m.k(12,20,Z(14),FC('sticky_piston','south')); m.k(12,20,Z(13),FC('observer','north')); m.d(12,21,Z(4),12,21,Z(13),O); toz(m,*[(12,22,Z(d)) for d in (4,5,6,7,8,12,13)])
+    for d in (9,10,11): m.k(12,22,Z(d),FC('repeater','north',delay=4))
+    m.k(11,21,Z(4),FC('dispenser','west')); m.d(10,19,Z(4),10,21,Z(4),'powder_snow'); m.d(9,19,Z(4),9,21,Z(4),G); m.d(10,19,Z(3),10,21,Z(3),G); m.d(10,19,Z(5),10,21,Z(5),G)
+    g='light_blue_stained_glass'; m.d(4,0,Z(10),16,0,Z(-2),g); m.cev(4,1,Z(10),16,1,Z(-2),g); m.d(5,1,Z(9),15,1,Z(-1),'water')
+    for x in (4,16):
+        for d in (-2,10): m.k(x,2,Z(d),g)
+    for x in (9,10,11): m.k(x,0,Z(4),FC('hopper','east' if x<10 else 'west' if x>10 else 'down'))
+    m.k(10,-1,Z(4),FC('hopper','south')); sandik(m,10,-1,Z(3),11,Z(3),'south')
+@f('kirik-tas',t='video',y='SciSyf')
 def _(m):
-    H=14; C=4.5
-    for x in range(-1,11):
-        for z in range(-1,11):
-            q=math.hypot(x-C,z-C)
-            if q<6.3: m.k(x,0,z,'smooth_stone')
-            if 4.1<q<5.3:
-                a=int((math.atan2(z-C,x-C)+math.pi)/(math.pi/8))%2; m.d(x,3,z,x,3+H,z,'obsidian' if a else 'quartz_block')
-            elif 3.1<q<=4.1: 
-                for y in range(3,3+H): m.k(x,y,z,['water[level=2]','lava[level=2]','cobblestone','cobblestone'][(y+x)%4])
-            elif q<=3.1 and q>1.2: m.d(x,4,z,x,2+H,z,'cobblestone')
-    m.d(-1,1,-1,10,1,10,'water'); m.cev(-2,0,-2,11,2,11,'light_blue_stained_glass'); m.cev(0,18,0,9,18,9,'pink_concrete'); toz(m,*[(x,19,z) for x in range(10) for z in (0,9)],*[(x,19,z) for x in (0,9) for z in range(10)])
-    for i in range(1,9): m.k(i,18,1,FC('sticky_piston','down')); m.k(i,18,8,FC('sticky_piston','down')); m.k(1,18,i,FC('sticky_piston','down')); m.k(8,18,i,FC('sticky_piston','down'))
-    m.d(9,20,4,9,25,4,'pink_concrete'); m.d(5,26,4,9,26,4,'lime_concrete'); m.k(4,26,4,FC('dispenser','down')); m.k(4,27,4,FC('hopper','down')); m.k(4,28,4,FC('chest','south',type='single')); toz(m,*[(x,27,4) for x in range(5,10)]); m.k(4,23,4,'tnt'); m.k(4,0,10,FC('hopper','south')); sandik(m,4,0,12,5,12,'south')
-@f('koyu-mese',t='temsili',y='SciSyf')
+    O='obsidian'; G='white_stained_glass'; T='cyan_concrete'; S='quartz_stairs'
+    for y in range(9):  # 9 eş kat: 8 su merdiveni, 12 obsidyen, 4 lav, 8 kırık taş
+        for i in range(1,6):
+            for x,z,yn,gx,gz in ((i,0,'south',i,-1),(i,6,'north',i,7),(0,i,'east',-1,i),(6,i,'west',7,i)):
+                if i%2: m.k(x,y,z,O)
+                else: m.k(x,y,z,FC(S,yn,half='bottom',shape='straight',waterlogged='true')); m.k(gx,y,gz,G)
+        for x in (1,5):
+            for z in (1,5): m.k(x,y,z,'lava' if y==8 else 'lava[level=8]')
+        for a in (2,4):
+            for b in (1,5): m.k(a,y,b,'cobblestone'); m.k(b,y,a,'cobblestone')
+    for x in (1,5):
+        for z in (1,5): m.k(x,-1,z,O)
+    for a in (2,4):
+        for b in (1,5): m.k(a,9,b,FC('piston','down')); m.k(b,9,a,FC('piston','down'))
+    m.cev(1,10,1,5,10,5,T); toz(m,*[(x,11,z) for x in range(1,6) for z in range(1,6) if x in(1,5) or z in(1,5)],*[(x,12,1) for x in range(6,10)])
+    m.d(6,11,1,9,11,1,T); m.k(10,12,1,T); m.k(10,13,1,FC('observer','up')); m.k(10,14,1,FC('piston','down'))  # kuleye inen hat
+    m.d(3,12,3,3,14,3,'powder_snow'); m.k(2,14,3,G); m.k(3,14,2,G); m.k(3,14,4,G); m.k(4,14,3,FC('dispenser','west')); m.k(5,14,3,T)
+    m.k(6,14,2,FC('observer','east')); m.k(7,14,2,FC('sticky_piston','west'))
+    for x,z in ((8,2),(8,5),(10,5),(10,2)): m.k(x,14,z,T)
+    for x,z,yn in ((8,4,'north'),(8,3,'north'),(9,5,'west'),(10,3,'south'),(10,4,'south'),(9,2,'east')): m.k(x,13,z,T); m.k(x,14,z,FC('repeater',yn,delay=4))
+    m.k(9,14,1,FC('sticky_piston','east')); m.k(13,14,1,FC('sticky_piston','west')); m.k(9,14,-1,T); m.k(13,14,-1,T)
+    for x,z,yn in ((9,0,'north'),(10,-1,'west'),(11,-1,'west'),(12,-1,'west'),(13,0,'north')): m.k(x,13,z,T); m.k(x,14,z,FC('repeater',yn,delay=4))
+    m.k(8,16,5,FC('piston','down')); m.k(9,16,5,FC('observer','east')); m.k(10,16,5,'note_block'); m.k(10,15,5,FC('observer','up')); m.k(10,16,4,FC('observer','south'))
+    for x,y,z in ((10,16,3),(10,16,2),(9,16,2),(9,15,1)): m.k(x,y,z,'light_gray_concrete')
+    toz(m,(10,17,3),(10,17,2),(9,17,2),(9,16,1))
+    P='polished_andesite'; m.d(-2,-6,-2,8,-6,8,P); m.cev(-2,-5,-2,8,-5,8,P); m.d(-1,-5,-1,7,-5,7,'water'); m.k(3,-6,3,FC('hopper','south')); m.k(3,-6,4,FC('hopper','south'))
+    for z in range(5,9): m.k(3,-6,z,FC('hopper','south'))
+    sandik(m,3,-6,9,4,9,'south')
+    for x in (-2,8):
+        for z in (-2,8): m.k(x,-4,z,P); m.k(x+(1 if x<0 else -1),-4,z,P); m.k(x,-4,z+(1 if z<0 else -1),P); m.k(x+(1 if x<0 else -1),-4,z+(1 if z<0 else -1),'water')
+@f('koyu-mese',t='video',y='SciSyf')
 def _(m):
-    G='light_blue_stained_glass'; m.d(0,0,0,16,0,16,G); m.cev(0,1,0,16,2,16,G); m.d(1,1,1,15,1,15,'water[level=1]'); r=random.Random(2)
-    m.d(8,2,8,9,2,9,'dirt'); m.d(8,1,8,9,1,9,'stone'); m.d(8,3,8,9,9,9,'dark_oak_log[axis=y]')
-    for y,q0 in ((8,4.3),(9,5.2),(10,4.2),(11,2.3)):
-        for x in range(2,16):
-            for z in range(2,16):
-                q=math.hypot(x-8.5,z-8.5)
-                if q<q0 and (q<q0-.8 or r.random()<.75) and (x,y,z) not in m.c: m.k(x,y,z,'dark_oak_leaves')
-    m.d(4,3,8,5,3,9,'obsidian'); m.d(3,4,7,5,5,10,'obsidian'); m.d(5,5,8,5,5,9,None); m.k(5,5,8,'tnt'); m.d(4,2,8,6,2,9,'light_blue_concrete'); m.k(7,2,8,FC('observer','east')); m.k(7,2,9,FC('dispenser','east')); m.k(3,3,8,'target'); m.d(2,2,5,2,2,11,'lime_concrete'); toz(m,*[(2,3,z) for z in range(5,12)]); m.k(3,2,8,FC('repeater','west'))
-    m.cev(1,3,6,3,16,8,'pink_stained_glass') if 0 else m.cev(0,3,3,2,16,5,'pink_stained_glass'); m.d(1,3,4,1,15,4,'water[level=8]'); m.k(1,16,4,'water'); m.k(1,17,4,FC('dropper','down')); m.k(1,18,4,FC('hopper','down')); m.k(1,19,4,FC('chest','south',type='single')); m.k(2,17,4,'lime_concrete')
-    m.k(8,0,15,FC('hopper','south')); m.k(8,0,16,FC('hopper','south'))
-    for i,x in enumerate((5,8,11)): sandik(m,x,0,17,x+1,17,'south')
+    F0=4; g='light_blue_stained_glass'; B='light_blue_concrete'; L='lime_concrete'; I='iron_block'; O='obsidian'; R='red_stained_glass'
+    m.d(6,F0,-4,15,F0,5,g); m.cev(6,F0+1,-4,15,F0+1,5,g)
+    for x in (10,11):
+        for z in (0,1): m.k(x,F0,z,'dirt'); m.k(x,F0-1,z,FC('sticky_piston','up')); m.d(x,F0+1,z,x,F0+8,z,'dark_oak_log[axis=y]')
+    r=random.Random(2)
+    for y,q0 in ((7,4.4),(8,5.1),(9,4.3),(10,2.4)):  # ağacın tepesi her büyümede değişir
+        for x in range(5,17):
+            for z in range(-5,7):
+                q=math.hypot(x-10.5,z-.5)
+                if q<q0 and (q<q0-.8 or r.random()<.7) and (x,F0+y,z) not in m.c: m.k(x,F0+y,z,'dark_oak_leaves')
+    m.k(9,F0+7,1,'dark_oak_log[axis=y]')
+    m.k(9,F0+1,1,'oak_leaves'); m.k(8,F0+1,1,FC('observer','east')); m.k(7,F0+1,1,B); m.k(10,F0+1,-1,FC('dispenser','south')); m.k(10,F0+1,-2,FC('observer','north'))
+    m.d(4,F0,2,7,F0,2,B); toz(m,*[(x,F0+1,2) for x in range(4,8)]); m.k(3,F0,2,FC('sticky_piston','up')); m.k(3,F0+1,2,FC('observer','up'))
+    # huni saati
+    m.k(4,F0-1,2,FC('sticky_piston','east')); m.k(5,F0-1,2,'redstone_block'); m.k(7,F0-1,2,FC('sticky_piston','west')); m.k(5,F0-2,2,FC('hopper','east')); m.k(6,F0-2,2,FC('hopper','west'))
+    for x,i,yn in ((4,3,'east'),(7,8,'west')): m.k(x,F0-3,2,I); m.k(x,F0-2,2,FC('comparator',yn)); m.k(i,F0-2,2,I); m.k(i,F0-1,2,'redstone_wire')
+    m.k(5,F0-1,3,FC('sticky_piston','south',extended='true')); m.k(5,F0-1,4,FC('piston_head','south',type='sticky')); m.k(5,F0-1,5,FC('observer','west')); m.k(6,F0-1,5,L)
+    m.d(7,F0-2,5,11,F0-2,5,L); m.d(11,F0-3,1,11,F0-3,4,L); m.k(12,F0-2,0,L); m.k(12,F0-2,1,L); m.k(10,F0-2,1,'target'); m.k(10,F0-2,0,'target')
+    toz(m,*[(x,F0-1,5) for x in range(7,12)],*[(11,F0-2,z) for z in range(1,5)],(12,F0-1,0),(12,F0-1,1))
+    # TNT oluğu ve obsidyen yuva
+    m.d(1,F0+3,1,4,F0+3,1,'glass'); m.d(1,F0+5,1,5,F0+5,1,'glass'); m.d(1,F0+4,0,5,F0+4,0,'glass'); m.d(1,F0+4,2,5,F0+4,2,'glass'); m.k(0,F0+4,1,'glass'); m.k(5,F0+3,1,FC('dispenser','up'))
+    for x in range(1,8): m.k(x,F0+4,1,'water' if x==1 else f'water[level={x-1}]')
+    m.d(6,F0+3,1,8,F0+3,1,O); m.d(6,F0+5,1,7,F0+5,1,O); m.d(6,F0+4,2,7,F0+4,2,O); m.d(6,F0+4,0,8,F0+4,0,O); m.k(8,F0+4,1,'tnt'); m.k(5,F0+2,1,'target'); m.k(4,F0+2,0,'target'); m.k(4,F0+2,-1,FC('dropper','north'))
+    # kabarcıklı bekletme kulesi
+    m.k(4,F0,-2,'soul_sand'); m.d(4,F0+1,-2,4,F0+12,-2,'bubble_column[drag=false]')
+    for x,z in ((3,-2),(5,-2),(4,-3),(4,-1)):
+        for y in range(F0+1,F0+13):
+            if (x,y,z) not in m.c: m.k(x,y,z,R)
+    T=F0+13; m.k(4,T,-2,'tripwire[east=true,west=true,attached=true]'); m.k(3,T,-2,FC('tripwire_hook','east',attached='true')); m.k(5,T,-2,FC('tripwire_hook','west',attached='true')); m.k(6,T,-2,I); m.k(2,T,-2,I); m.k(1,T,-2,I)
+    m.k(1,T+1,-2,FC('repeater','east',delay=2)); m.k(0,T+1,-2,I); m.k(0,T+2,-2,'redstone_wire'); m.k(1,T+2,-2,I); m.k(2,T+2,-2,FC('sticky_piston','east')); m.k(3,T+2,-2,'slime_block'); m.k(3,T+2,-3,'slime_block')
 def kur(ad):
     m=M(); fn,k=F[ad]; fn(m); return m.c,m.E,k

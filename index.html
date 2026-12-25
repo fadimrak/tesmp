@@ -393,7 +393,7 @@ dlg.addEventListener('click', (e) => {
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
-const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', temsili: 'Temsili model: düzenini gösterir, birebir aynısı değildir.', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
+const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
 async function model3d(id) {
   const s = ++sira3d; kapat3d?.(); kapat3d = null; if (!id) return;
   const kutu = $('design').querySelector('#model'), sahne = kutu.firstElementChild;
@@ -401,7 +401,7 @@ async function model3d(id) {
     const { ac } = await import('./3d/goster.js'); if (s !== sira3d) return;
     const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
     kapat3d = a.kapat; const { t, y, n } = a.m;
-    sahne.insertAdjacentHTML('afterend', `<p class="mute">${KAYNAK[t]}${y ? esc(t === 'temsili' ? ` Asıl tasarım: ${y}` : y) : ''}${n ? `. ${esc(n)}` : ''}</p>${t === 'temsili' ? '' : `<details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`}`);
+    sahne.insertAdjacentHTML('afterend', `<p class="mute">${KAYNAK[t]}${y ? esc(y) : ''}${n ? `. ${esc(n)}` : ''}</p><details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`);
   } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
 }
 addEventListener('hashchange', route); route();
