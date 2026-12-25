@@ -58,7 +58,7 @@ export const SPAWNERS = [
 // ---- Farm kartları ----
 // out: saatlik üretim [eşya, adet]. Gelir her zaman data.json fiyatlarından hesaplanır, buraya para yazma.
 // zor: 0 çok kolay … 5 aşırı zor. tip: oto | yari | el (oyuncu başında), kaynak yazmıyorsa boş. gider: miktarı bilinmeyen masraf, cost: saatlik bilinen masraf [eşya, adet]. teorik: üretim ölçülmedi, hesaplandı.
-// v: [YouTube kimliği, yazı, kanal]. r: [kaynak, adres, yazı]
+// v: [YouTube kimliği, yazı, kanal, başlangıç saniyesi (isteğe bağlı)]. r: [kaynak, adres, yazı]
 export const ZOR = ['Çok kolay', 'Kolay', 'Orta', 'Zor', 'Çok zor', 'Aşırı zor'];
 const tmc = (p, t) => ['TMC', 'https://tmcc.dev/designs/' + p + '/', t], abf = (n, t) => ['Litematica', 'https://www.abfielder.com/Products/ProductDetails.php?id=' + n, t];
 export const DESIGNS = [
@@ -73,7 +73,7 @@ export const DESIGNS = [
     mal: [['Gözlemci', 15000], ['Piston', 14133], ['Redstone tozu', 30000], ['Kabak tohumu', 7500], ['Karpuz tohumu', 7500], ['Normal ray', 26100], ['Elektrikli ray', 3900], ['Hunili vagon', 150], ['Toprak', 29133], ['Işık taşı', 867]],
     arti: ['Yaratık sınırına takılmaz.', 'Kemik tozu harcamaz.', 'Üstüne kat ekleyerek büyütülür.', 'Durmadan kendi kendine çalışır.'], eksi: ['Çok demir, kuvars ve redstone ister.', 'Vagon trafiği yoğundur.', 'Kurması uzun sürer.'],
     not: 'Bu gelir ölçülmedi, oyunun büyüme kurallarından hesaplandı. Malzeme listesi de yaklaşık.',
-    v: [], r: [['Wiki', 'https://minecraft.wiki/w/Tutorial:Pumpkin_and_melon_farming', 'Kabak ve karpuzun büyüme kuralları']] },
+    v: [['Cr-b-9L27Po', 'Hibrit farm, Türkçe video (4:14\'ten itibaren)', 'DrewSnow', 254]], r: [['Wiki', 'https://minecraft.wiki/w/Tutorial:Pumpkin_and_melon_farming', 'Kabak ve karpuzun büyüme kuralları']] },
   { id: 'mega-demir', name: 'Mega demir farmı', ico: 'iron', kat: 'Demir ve altın', zor: 4, tip: 'oto', boy: '36 modül', out: [['iron_ingot', 83000]],
     ne: 'Köylülerin demir golem çağırmasından yararlanan 36 modüllü farm. Portal istemez. Saatte çıkan 100.000 eşyanın 83.000 kadarı demir külçesidir.',
     adim: ['Her modülde köylüler bir zombiden korkar ve golem çağırır.', 'Golemler platformdan alınıp otomatik öldürülür.', 'Demir depoda birikir. Blok yapmak değerini değiştirmez, yer kazandırır.'],

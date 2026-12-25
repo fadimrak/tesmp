@@ -302,7 +302,7 @@ import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, END_CLOSED, END_ITE
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
-const video = ([id, text, ch]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" ${ext}><span class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span><span><b>${esc(text)}</b><span class="mute">YouTube, ${esc(ch)}</span></span></a>`;
+const video = ([id, text, ch, t]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}${t ? `&t=${t}s` : ''}" ${ext}><span class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span><span><b>${esc(text)}</b><span class="mute">YouTube, ${esc(ch)}</span></span></a>`;
 const examples = ({ v, r }) => `<h3>Örnek yapımlar</h3>${v.length ? `<div class="vids">${v.map(video).join('')}</div>` : ''}${r.length ? `<ul class="refs">${r.map(([k, u, t]) => `<li><a href="${u}" ${ext}>${esc(t)}</a> <span class="mute">${k}</span></li>`).join('')}</ul>` : ''}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nf = (d) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d });
