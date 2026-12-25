@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 72 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 69 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="TeSMP Farm Rehberi">
 <meta property="og:image" content="https://tesmp.fadimrak.xyz/logo.png">
@@ -402,7 +402,7 @@ async function model3d(id) {
     const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
     kapat3d = a.kapat; const { t, y, n } = a.m;
     const not = [KAYNAK[t] + (y ?? ''), n, END_CLOSED && a.m.p.some((s) => s.includes('shulker_box')) && 'End açılmadığı için sunucuda shulker kutusu yok, modelde kutunun durduğu yere varil koy ya da ürünü hunilerle sandıklara akıt'].filter(Boolean).join('. ');
-    sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p><button type="button">Şemayı indir (.litematic)</button><p class="mute">Litematica moduyla açılır. ${a.m.e ? 'İçinde bloklar, vagonlar ve golemler var. Yaratıcı modda yapıştırınca hepsi yerine gelir, hayatta kalma modunda golemleri ve vagonları sen koyarsın.' : 'İçinde yalnızca bloklar var, filtre eşyalarını, köylüleri ve vagonları sen koyarsın.'}${t === 'sema' ? '' : ' Bu şemayı oyunda denemedik, malzeme toplamadan önce yaratıcı modda kurup dene.'}</p><details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`);
+    sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p><button type="button">Şemayı indir (.litematic)</button><p class="mute">Litematica moduyla açılır. İçinde yalnızca bloklar var, filtre eşyalarını, köylüleri ve vagonları sen koyarsın.${t === 'sema' ? '' : ' Bu şemayı oyunda denemedik, malzeme toplamadan önce yaratıcı modda kurup dene.'}</p><details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`);
     kutu.querySelector(':scope>button').onclick = async () => (await import('./3d/sema.js')).indir(a.m, id, DESIGNS.find((q) => q.id === id).name, `${not}\nhttps://tesmp.fadimrak.xyz/#t-${id}`);
   } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
 }
