@@ -150,6 +150,11 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 #design article{padding:26px}#design header{display:flex;gap:16px;align-items:center}#design h2{margin:0;font-size:clamp(23px,4vw,32px)}#design header button{width:auto;margin-left:auto;align-self:start}
 #design .big{font-size:clamp(28px,5vw,40px);color:var(--xp);text-shadow:3px 3px 0 #203f08;margin:18px 0 2px}#design h3{margin:22px 0 8px}
 #design dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}#design dl div{padding:10px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b}#design dt{color:var(--mute);font-size:16px}#design dd{margin:0}
+.sahne{position:relative;height:min(460px,60dvh);margin-top:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#34414d,#171b21);box-shadow:0 0 0 2px #000,0 0 0 4px #444956}.sahne:fullscreen{height:100%;margin:0}
+.sahne canvas{display:block;touch-action:none;cursor:grab;image-rendering:auto}.sahne canvas:active{cursor:grabbing}.sahne canvas:focus-visible{outline-offset:-4px}
+.sahne .ust,.sahne .yan{position:absolute;top:10px;left:10px;display:flex;gap:8px}.sahne .yan{left:auto;right:10px;flex-direction:column}#design .sahne button{width:auto;min-width:44px;padding:4px 12px;font-size:16px}.sahne button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
+.sahne output{position:absolute;left:10px;right:10px;bottom:66px;pointer-events:none;font-size:15px;line-height:1.35;text-shadow:2px 2px 0 #000}.sahne .kat{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:8px 10px;background:#0e0f12}.sahne .kat label{display:flex;flex:1;align-items:center;gap:12px;min-width:0;white-space:nowrap}.sahne .kat b{color:#fff}.sahne .kat input{flex:1;min-width:0;padding:0;background:none;box-shadow:none;accent-color:#6cc51f}
+.sahne .bos{display:grid;place-items:center;height:100%;margin:0;padding:16px;text-align:center}#model>.mute{margin:10px 0 0}#design details{margin-top:10px}#design summary{width:fit-content;padding:10px 0;cursor:pointer}#design summary::marker{color:var(--xp)}#design details ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px}.cols ol,.cols ul{margin:0;padding-left:26px}.cols li{margin-bottom:8px}
 .sum{display:grid;gap:8px;margin:0;padding:0!important;list-style:none}.sum li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin:0;padding-bottom:8px;border-bottom:2px solid var(--lo)}.sum b{margin-left:auto}
 .pro li::marker{content:"+  ";color:var(--good)}.con li::marker{content:"-  ";color:var(--bad)}.near{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:12px;border-top:4px solid var(--lo)}.near a{display:inline-flex;align-items:center;min-height:44px}.near a:last-child{margin-left:auto;text-align:right}
@@ -172,6 +177,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
  nav{width:calc(100vw - 20px)}.hotbar a{padding:8px 2px 6px;flex:auto}.hotbar span{font-size:13px}
  .pcard{grid-template-columns:minmax(0,1fr);padding:14px}.stage>img{height:264px;width:110px}.stage svg{max-width:190px;margin-top:-70px}
  .pinfo dl{gap:12px}.stat{padding:10px}.stat dt{font-size:14px}.stat dd{font-size:20px}.stat.top .ico{display:none}.stat.side{grid-column:1/-1}
+ .sahne{height:min(380px,56dvh)}.sahne .kat label{flex-wrap:wrap;gap:0 10px}.sahne .kat input{flex-basis:100%}.sahne output{bottom:88px}
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
  .title{padding-top:24px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
@@ -193,7 +199,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <div class="view">
 <section id="farmlar">
 <h2>En çok kazandıran farmlar</h2>
-<p class="mute">Karta dokun: nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
+<p class="mute">Karta dokun: 3D modeli, nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
 <h3 style="margin-top:22px">Ne arıyorsun?</h3>
 <div id="best"></div>
 <div class="form tight">
@@ -381,11 +387,23 @@ function route(e) {
 let fromPage = false; // pencere sayfadan açıldıysa kapanınca geri gidilir, böylece geri tuşu da çalışır
 const leave = () => { if (fromPage) { fromPage = false; history.back(); } else { history.replaceState(null, '', '#farmlar'); route(); } }; // pencereyi route kapatır: close olayı geç gelebiliyor
 dlg.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
-dlg.addEventListener('close', () => { if (!dlg.open && location.hash.startsWith('#t-')) history.replaceState(null, '', '#farmlar'); }); // tarayıcı cancel'ı dinlemezse
+dlg.addEventListener('close', () => { model3d(); if (!dlg.open && location.hash.startsWith('#t-')) history.replaceState(null, '', '#farmlar'); }); // tarayıcı cancel'ı dinlemezse
 dlg.addEventListener('click', (e) => {
   if (e.target === dlg || e.target.closest('[data-close]')) leave();
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
+let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
+const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, ufak farklar olabilir. Tasarım: ', tarif: 'Yapım tarifindeki ölçü ve malzemeye göre kuruldu. Tasarım: ', temsili: 'Temsili model: düzenini gösterir, birebir aynısı değildir.', kendi: 'Bu sitenin kendi çiziminden, blok blok aynısı.' };
+async function model3d(id) {
+  const s = ++sira3d; kapat3d?.(); kapat3d = null; if (!id) return;
+  const kutu = $('design').querySelector('#model'), sahne = kutu.firstElementChild;
+  try {
+    const { ac } = await import('./3d/goster.js'); if (s !== sira3d) return;
+    const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
+    kapat3d = a.kapat; const { t, y } = a.m;
+    sahne.insertAdjacentHTML('afterend', `<p class="mute">${KAYNAK[t]}${y ? esc(t === 'temsili' ? ` Asıl tasarım: ${y}` : y) : ''}</p>${t === 'temsili' ? '' : `<details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`}`);
+  } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
+}
 addEventListener('hashchange', route); route();
 
 try {
@@ -436,6 +454,7 @@ function drawDesign(d) {
   const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '';
   const line = (o, c) => `<li><span>${nf(0).format(o[1])} ${item(o)} <span class="mute num">× ${usd(P[o[0]])}</span></span><b class="num ${c}">${usd(P[o[0]] * o[1])}</b></li>`;
   dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
+<div id="model"><div><div class="sahne"><p class="bos">3D model yükleniyor…</p></div></div></div>
 <div class="big num">${usd(g)}<small class="mute"> /saat</small></div><p class="mute">Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
 ${d.not || d.teorik ? `<p class="warn">${esc(d.not ?? 'Bu gelir ölçülmedi, hesaplandı.')}</p>` : ''}
 <dl>${fact('Zorluk', zor(d))}${fact('Çalışma', TIP[d.tip] ?? 'Belirtilmemiş')}${fact('Boyut', d.boy && esc(d.boy))}${fact('1M$ süresi', million(net(d, P)))}</dl>
@@ -447,7 +466,7 @@ ${d.mal ? `<h3>Malzemeler</h3><ul class="sum">${d.mal.map(([t, q]) => `<li><span
 <h3>Artıları</h3><ul class="pro">${li(d.arti)}</ul><h3>Eksileri</h3><ul class="con">${li(d.eksi)}</ul></div></div>
 <div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
   if (!dlg.open) dlg.showModal();
-  dlg.scrollTop = 0;
+  dlg.scrollTop = 0; model3d(d.id);
 }
 
 const gain = (c, v) => `<td class="num ${v > c ? 'good' : 'bad'}">${v > c ? '+' : ''}${usd(v - c)}</td>`;

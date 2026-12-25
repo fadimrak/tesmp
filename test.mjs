@@ -19,6 +19,15 @@ for (const d of DESIGNS) {
   assert(d.ne && d.adim.length && d.arti.length && d.eksi.length && d.v.length + d.r.length, `${d.id}: eksik bilgi`);
   for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);
 }
+// 3D modeller: her farmın dosyası var, blokları tanınıyor, adları Türkçe, ağı kuruluyor
+const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = await import('./3d/bloklar.js'), { gunzipSync } = await import('node:zlib'), { names } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
+assert.deepEqual(fs.readdirSync(new URL('./3d/m/', import.meta.url)).sort(), DESIGNS.map((d) => d.id + '.bin').sort());
+for (const { id } of DESIGNS) {
+  const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), [w, h, d] = m.b, B = [undefined, ...m.p.map((s) => blok(s))];
+  assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'video', 'tarif', 'temsili', 'kendi'].includes(m.t) && (m.y || ['temsili', 'kendi'].includes(m.t)), `${id}: tasarımcı`);
+  for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
+  const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
+}
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
