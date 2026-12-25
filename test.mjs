@@ -27,8 +27,18 @@ assert.deepEqual(Object.values(CATS).flat().sort(), F.map((f) => f.id).sort(), '
 const ico = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8').match(/const ICO = \{([\s\S]*?)\};/)[1];
 for (const f of F) { const n = ico.match(new RegExp(`\\b${f.id}: '(\\w+)'`))?.[1]; assert(n && art.includes(`  ${n}: '`), `${f.id}: ikon yok`); }
 for (const [k, { v, r }] of Object.entries(LINKS)) { assert.ok(r.length, k); for (const x of v) assert.match(x[0], /^[\w-]{11}$/, k); for (const x of r) assert.equal(new URL(x[1]).protocol, 'https:', k); }
+// 30 büyük farm: fiyat, ikon, bağlantı ve kimlikler
+const { DESIGNS, BEST, ZOR, gross } = await import('./farms.js');
+assert.equal(DESIGNS.length, 30); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 30);
+for (const d of DESIGNS) {
+  assert(gross(d, P) > 0, `${d.id}: fiyat yok`); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);
+  assert(d.ne && d.adim.length && d.arti.length && d.eksi.length && d.v.length + d.r.length, `${d.id}: eksik bilgi`);
+  assert(!d.rel || F.some((f) => f.id === d.rel), `${d.id}: ${d.rel} yok`);
+  for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);
+}
+for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 if (process.argv.includes('--net')) {
-  const urls = Object.values(LINKS).flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);
+  const urls = [...Object.values(LINKS), ...DESIGNS].flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);
   // 401: video var ama gömmeye kapalı. Forumlar betiklere 403 döner, onları tarayıcıda aç
   await Promise.all(urls.map(async ([u, ch]) => { const r = await fetch(u); const a = ch && r.ok ? (await r.json()).author_name : ch; if ((!r.ok && r.status !== 401) || a !== ch) console.log(r.status, u, a ?? ''); }));
 }

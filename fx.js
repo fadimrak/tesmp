@@ -72,6 +72,15 @@ const ART = {
   fish: '..........bbb....bbbbb.BbkbbbbBBbbbbbbBB.bBbbb.B..bbb...........',
   glass: 'wwwwwwwww..w...ww.w....www.....ww.....www....w.ww...w..wwwwwwwww',
   furnace: 'dddddddddggggggddgkkkkgddggggggddddddddddkkooykddkoyyokddddddddd',
+  sword: '......bb.....bwb....bwb.y..bwb..yybwb....yyb....nYyy....N.......',
+  skull: '.wwwwww.wwwwwwwwwkkwwkkwwkkwwkkwwwwkkwww.wwwwww..wgwwgw..g.gg.g.',
+  clock: '..yyyy...yBBBBy.yBBwBBByyBBwBBByyBBwwwByyBBBBBBy.yBBBBy...yyyy..',
+  pick: '..bbbbb....bbbnb.....nbb....nNbb...nN.bb..nN..b..nN.....nN......',
+  grass: 'eeeeeeeeeEeeeEeeEnEEnEEnnnNnnnSnnSnnnNnnnnnSnnnnnNnnnnNnnnnnSnnn',
+  pickle: '..y......yey..y..eEe.yey.eEe.eEe.eEeyeEe.EEEeEEe..EEeEE.........',
+  kelp: '...e......eE.e.....EeE...e.E......eEe......EEe....eE.......E....',
+  snow: '..wwww...wwwwwg.wwwwwwggwwwwwwwgwwwwwwggwwwwwggg.wwgggg...gggg..',
+  ink: '...SS.....dSSd....dkkd...dkkkkd.dkgkkkkddkkkkkkddkkkkkkd.dddddd.',
 };
 const cache = {};
 export function icon(name) {
@@ -118,7 +127,7 @@ function drawParticles(t) {
 
 // ---- Soluk Bahçe sahnesi ----
 const hero = document.getElementById('hero'), hc = document.getElementById('scene'), h = hc.getContext('2d'), HS = 4;
-let W, H, back, trees, heroOn = true, over = false, par = 0;
+let W, H, back, trees, heroOn = false, over = false, par = 0;
 const leaves = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), v: rnd(.0009, .0024), p: rnd(0, 6.3), z: rnd(.5, 1.4) }));
 const creak = { x: .1, to: .62, step: 0 };
 function buildScene() {
@@ -167,31 +176,30 @@ function drawScene(t) {
     h.fillStyle = l.z > 1 ? '#c9d0cb' : '#8f9995'; h.fillRect((l.x + Math.sin(t / 800 + l.p) * .012) * W | 0, l.y * H | 0, Math.sin(t / 300 + l.p) > 0 ? 2 : 1, 1);
   }
 }
-buildScene();
-let bw = hero.clientWidth; addEventListener('resize', () => { if (hero.clientWidth !== bw) { bw = hero.clientWidth; buildScene(); } });
+if (hero.clientWidth) buildScene();
+let bw = hero.clientWidth; const refit = () => { if (hero.clientWidth && hero.clientWidth !== bw) { bw = hero.clientWidth; buildScene(); } }; addEventListener('resize', refit); // gizliyken genişlik 0
 hero.addEventListener('pointerenter', () => (over = true)); hero.addEventListener('pointerleave', () => (over = false));
-new IntersectionObserver(([e]) => (heroOn = e.isIntersecting)).observe(hero);
+new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; if (heroOn) refit(); }).observe(hero);
 
 // ---- Meşale ışığı, kaydırma çubuğu, hotbar ----
 const torch = document.getElementById('torch'), bar = document.getElementById('xpbar'), lvl = document.getElementById('level');
-const slots = [...document.querySelectorAll('.hotbar a')], secs = slots.map((a) => document.querySelector(a.hash)), sel = document.getElementById('selector'), itemName = document.getElementById('itemname');
-let tx = mx, ty = my, active = -1;
+const slots = [...document.querySelectorAll('.hotbar a')], sel = document.getElementById('selector'), itemName = document.getElementById('itemname');
+let tx = mx, ty = my, active = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-function onScroll() {
-  bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`;
-  let n = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) n = i; });
-  if (n === active) return;
-  active = n; lvl.textContent = n + 1;
-  slots.forEach((a, i) => (i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-  sel.style.transform = `translateX(${slots[n].offsetLeft}px)`; sel.style.width = slots[n].offsetWidth + 'px';
-  itemName.textContent = slots[n].textContent.trim();
+const onScroll = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`; };
+const place = () => { sel.style.transform = `translateX(${slots[active].offsetLeft}px)`; sel.style.width = slots[active].offsetWidth + 'px'; };
+export function setSlot(view) {
+  active = Math.max(0, slots.findIndex((a) => view.querySelector(a.hash))); lvl.textContent = active + 1;
+  slots.forEach((a, i) => (i === active ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  place(); onScroll();
+  itemName.textContent = slots[active].textContent.trim();
   itemName.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 2200, fill: 'forwards' });
   lvl.animate([{ transform: `translateX(-50%) scale(1.7)`, opacity: .3 }, { transform: 'translateX(-50%)', opacity: 1 }], { duration: 300, easing: 'steps(5)' });
 }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { active = -1; onScroll(); });
-document.fonts.ready.then(() => { active = -1; onScroll(); });
-addEventListener('keydown', (e) => { // Minecraft gibi 1-8 tuşları
+addEventListener('resize', () => { place(); onScroll(); });
+document.fonts.ready.then(place);
+addEventListener('keydown', (e) => { // Minecraft gibi 1-6 tuşları
   if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,select,textarea') || !slots[e.key - 1]) return;
   slots[e.key - 1].click();
 });
@@ -236,20 +244,20 @@ const io = new IntersectionObserver((es) => {
   });
 }, { rootMargin: '0px 0px -6% 0px' });
 export function reveal() {
-  for (const el of document.querySelectorAll('h2,.panel,.scroll,.list>div,details.farm,#nerftakip li')) { el.classList.add('wait'); io.observe(el); }
+  for (const el of document.querySelectorAll('h2,.panel:not(.card),.scroll,.list>div,details.farm,#nerftakip li')) { el.classList.add('wait'); io.observe(el); }
 }
 
 // ---- Liste yeniden çizilince satırlar yeni yerine kayar, çubuklar eski değerinden büyür ----
 export function flip(box, render) {
-  const old = new Map([...box.children].map((e) => [e.id, [e.getBoundingClientRect().top, e.querySelector('.bar i')?.style.getPropertyValue('--v') || 0]]));
+  const old = new Map([...box.children].map((e) => [e.id, [e.getBoundingClientRect(), e.querySelector('.bar i')?.style.getPropertyValue('--v') || 0]]));
   render();
   for (const e of box.children) {
-    const [top, v] = old.get(e.id) ?? [null, 0], b = e.querySelector('.bar i');
+    const [was, v] = old.get(e.id) ?? [null, 0], b = e.querySelector('.bar i');
     b?.animate([{ transform: `scaleX(${v})` }, { transform: `scaleX(${b.style.getPropertyValue('--v')})` }], { duration: old.size ? 350 : 900, easing: 'steps(14)' });
     if (!old.size) continue;
-    const dy = top == null ? 0 : top - e.getBoundingClientRect().top;
-    if (top == null) e.animate([{ opacity: 0 }, { opacity: 1 }], 250);
-    else if (dy) e.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    const now = e.getBoundingClientRect(), dx = was ? was.left - now.left : 0, dy = was ? was.top - now.top : 0;
+    if (!was) e.animate([{ opacity: 0 }, { opacity: 1 }], 250);
+    else if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' });
   }
 }
 const last = {};
