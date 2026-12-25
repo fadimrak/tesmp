@@ -27,11 +27,12 @@ assert.deepEqual(Object.values(CATS).flat().sort(), F.map((f) => f.id).sort(), '
 const ico = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8').match(/const ICO = \{([\s\S]*?)\};/)[1];
 for (const f of F) { const n = ico.match(new RegExp(`\\b${f.id}: '(\\w+)'`))?.[1]; assert(n && art.includes(`  ${n}: '`), `${f.id}: ikon yok`); }
 for (const [k, { v, r }] of Object.entries(LINKS)) { assert.ok(r.length, k); for (const x of v) assert.match(x[0], /^[\w-]{11}$/, k); for (const x of r) assert.equal(new URL(x[1]).protocol, 'https:', k); }
-// 30 büyük farm: fiyat, ikon, bağlantı ve kimlikler
-const { DESIGNS, BEST, ZOR, gross } = await import('./farms.js');
-assert.equal(DESIGNS.length, 30); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 30);
+// Farm kartları: fiyat, ikon, bağlantı ve kimlikler
+const { DESIGNS, BEST, ZOR, gross, net } = await import('./farms.js');
+assert.equal(DESIGNS.length, 60); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 60);
+assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, prices), -10);
 for (const d of DESIGNS) {
-  assert(gross(d, P) > 0, `${d.id}: fiyat yok`); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);
+  assert(gross(d, P) > 0 && Number.isFinite(net(d, P)), `${d.id}: fiyat yok`); assert(['Bitki', 'Yaratık', 'Hayvan', 'Demir ve altın', 'Taş ve maden'].includes(d.kat), `${d.id}: tür`); assert([undefined, 'oto', 'yari', 'el'].includes(d.tip), d.id); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);
   assert(d.ne && d.adim.length && d.arti.length && d.eksi.length && d.v.length + d.r.length, `${d.id}: eksik bilgi`);
   assert(!d.rel || F.some((f) => f.id === d.rel), `${d.id}: ${d.rel} yok`);
   for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);

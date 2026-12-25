@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" content="TeSMP'de en çok kazandıran 30 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" content="TeSMP'de en çok kazandıran 60 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23ff8a2b' d='M1 1h6v6H1z'/><path fill='%23ffd08a' d='M2 2h2v2H2z'/></svg>">
 <link rel="preload" href="minecraft.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -165,7 +165,7 @@ footer{padding-top:24px;color:var(--mute)}
 #best{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:10px 0 28px;padding:4px}
 #best a{padding:9px 12px;font-size:16px;line-height:1.4;color:#fff;text-decoration:none;background:#1c1f29;box-shadow:inset 0 0 0 2px #444956;transition:background .12s steps(2)}#best a:hover{background:#2c3040;box-shadow:inset 0 0 0 2px #fff}#best span{display:block;color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.chips button{width:auto}.chips button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
-.tight{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+.tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
 .card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
 .card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}
 .card p{color:#d5d7de}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tags span{padding:3px 10px;background:#17181c;box-shadow:inset 0 0 0 2px #454955}
@@ -199,7 +199,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
  nav{width:calc(100vw - 20px)}.hotbar a{padding:8px 2px 6px;flex:1}.hotbar span{font-size:13px}
  .pcard{grid-template-columns:minmax(0,1fr);padding:14px}.stage>img{height:264px;width:110px}.stage svg{max-width:190px;margin-top:-70px}
  .pinfo dl{gap:12px}.stat{padding:10px}.stat dt{font-size:14px}.stat dd{font-size:20px}.stat.top .ico{display:none}.stat.side{grid-column:1/-1}
- .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child,.tight>:last-child{grid-column:1/-1}
+ .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
  .title{padding-top:24px}.body .vid{grid-template-columns:112px minmax(0,1fr);gap:10px}.body{padding:16px}
 }
@@ -218,26 +218,28 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 
 <div class="view">
 <section id="farmlar">
-<h2>En çok kazandıran 30 farm</h2>
+<h2>En çok kazandıran farmlar</h2>
 <p class="mute">Karta dokun: nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
 <h3 style="margin-top:22px">Ne arıyorsun?</h3>
 <div id="best"></div>
 <div class="form tight">
-<label>Farm ya da eşya ara<input id="dq" type="search" placeholder="örn. slime, demir, bambu"></label>
+<label>Farm ara<input id="dq" type="search" placeholder="ad ya da eşya"></label>
 <label>Zorluk<select id="dzor"><option value="5">Fark etmez</option><option value="1">Kolay olsun</option><option value="2">En fazla orta</option></select></label>
-<label>Çalışma<select id="dtip"><option value="">Fark etmez</option><option value="oto">Otomatik</option><option value="el">Başında durulan</option></select></label>
-<label>Sırala<select id="dsort"><option value="g">En çok kazandıran</option><option value="z">En kolay</option></select></label>
+<label>Çalışma<select id="dtip"><option value="">Fark etmez</option><option value="oto">Otomatik</option><option value="yari">Yarı otomatik</option><option value="el">Başında durulan</option></select></label>
+<label>Özellik<select id="dozl"><option value="">Fark etmez</option><option value="bedava">Masrafsız çalışan</option><option value="kemik">Kemik tozu tüketen</option><option value="tnt">TNT tüketen</option><option value="sema">Şeması hazır</option></select></label>
+<label>Sırala<select id="dsort"><option value="g">Gelire göre</option><option value="z">Kolaya göre</option></select></label>
 </div>
 <div id="dcats" class="chips" role="group" aria-label="Farm türü"></div>
 <div class="picks" id="cards"></div>
-<p id="noCard" hidden>Bu aramaya uyan farm yok. Zorluk ya da çalışma seçimini genişlet.</p>
+<p id="noCard" hidden>Bu aramaya uyan farm yok. Seçimlerinden birini genişlet.</p>
+<button id="moreCards" type="button" class="wide"></button>
 </section>
 
 <section id="bilgi">
 <h2>Gelirler nasıl hesaplandı?</h2>
 <div class="panel">
 <p>Farm gelirleri TeSMP'nin güncel eşya satış fiyatları ve tasarımcıların yayımladığı üretim kapasiteleri üzerinden hesaplanmaktadır. Gerçek kazançlar sunucu performansı, aktif oyuncu sayısı, mob limitleri, büyüme hızı, toplama verimliliği ve satış fiyatlarındaki değişikliklere bağlı olarak farklılık gösterebilir. Belirtilen gelirler garanti edilmez. Farm kurmadan önce sunucu kurallarını ve tasarımın sürüm uyumluluğunu kontrol ediniz.</p>
-<p>Kurulum masrafı ve harcanan malzeme gelirden düşülmedi. Tasarımların hepsi TeSMP'de denenmedi.</p>
+<p>Sıralama brüt gelire göre. Kurulum masrafı ve kemik tozu gibi harcanan malzeme gelirden düşülmedi. Miktarı bilinen TNT, toprak ve deniz otu masrafı kartın içinde ayrıca yazıyor. Tasarımların hepsi TeSMP'de denenmedi.</p>
 <p>TeSMP'de makro, dupe ve Nether çatısına çıkmak yasaktır. Ayrıca <code>/sell</code> komutu önce oyuncuların açık siparişlerini doldurduğu için gerçekleşen satış geliri listedeki değerlerden farklı olabilir.</p>
 <p style="margin:0">Resmî sayfalar: <a href="https://tesmp.net/blog/satis-fiyatlari">satış fiyatları</a>, <a href="https://tesmp.net/s/oyun-kurallari">oyun kuralları</a>, <a href="https://tesmp.net/s/komutlar">komutlar</a>.</p>
 </div>
@@ -358,7 +360,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a> ve <a href="https://tesmp.net/oyuncu">oyuncu profilleri</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a> ve oyunun kendi tarif ve ganimet dosyaları. Oyuncular tarafından hazırlanmıştır, TeSMP ile resmi bir bağı yoktur.</p>
 </footer>
 <script type="module">
-import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, LINKS, CATS, DESIGNS, ZOR, BEST, END_CLOSED, END_ITEMS, profit, expected, gross } from './farms.js';
+import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, LINKS, CATS, DESIGNS, ZOR, BEST, END_CLOSED, END_ITEMS, profit, expected, gross, net } from './farms.js';
 import { img, xp, reveal, flip, count, advance, shake, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ICO = { wither: 'star', elytra: 'elytra', obsidian: 'block', lava: 'block', shulker: 'shulker', armorer: 'helmet', potato: 'potato', wheat: 'wheat', turtle: 'egg', crystal: 'crystal', enderman: 'pearl', warped: 'pearl', gold: 'gold', resin: 'resin', brush: 'brush', moss: 'moss', kelp: 'bone', blaze: 'rod', drowned: 'trident', raid: 'totem', netherite: 'debris', diamond: 'diamond', monument: 'sponge', treasure: 'heart', bamboo: 'bamboo', cane: 'bamboo', armadillo: 'scute', chicken: 'egg', iron: 'iron', cobweb: 'web', disc: 'disc',
@@ -471,35 +473,41 @@ const rate = (f) => rates[f.id] ?? f.rate;
 const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h < 10 ? nf(1).format(h) + ' saat' : nf(0).format(h) + ' saat'; };
 const risk = (n) => `<span class="${n >= 4 ? 'bad' : n === 3 ? 'warn' : 'good'} num">${n}/5</span>`;
 
-// ---- 30 büyük farm ----
-const KAT = { Bitki: '#5fbf3f', 'Yaratık': '#e8503f', Demir: '#c4c4c4', Hayvan: '#ffd84a', Maden: '#b06bea' }, TIP = { oto: 'Otomatik', el: 'Başında durulur' };
+// ---- Farm kartları ----
+const KAT = { Bitki: '#5fbf3f', 'Yaratık': '#e8503f', Hayvan: '#ffd84a', 'Demir ve altın': '#c4c4c4', 'Taş ve maden': '#b06bea' }, TIP = { oto: 'Otomatik', yari: 'Yarı otomatik', el: 'Başında durulur' };
 const income = new Map(DESIGNS.map((d) => [d, gross(d, P)])), ranked = [...DESIGNS].sort((a, b) => income.get(b) - income.get(a));
 const zor = (d) => `<span class="${d.zor < 2 ? 'good' : d.zor < 4 ? 'warn' : 'bad'}">${ZOR[d.zor]}</span>`;
-let dcat = '';
+const OZL = { kemik: (d) => /kemik/.test(d.gider), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => /şema/i.test([...d.v, ...d.r].map((x) => x.join(' ')).join(' ')) };
+const item = ([i, , t]) => t ? esc(t) : nm(i); // karışık ürünlerin kendi adı var
+let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');
 $('dcats').innerHTML = ['', ...Object.keys(KAT)].map((k) => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k || 'Hepsi'} <span class="num">${DESIGNS.filter((d) => !k || d.kat === k).length}</span></button>`).join('');
-$('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; dcat = b.dataset.cat; for (const x of $('dcats').children) x.setAttribute('aria-pressed', x === b); drawCards(); };
+$('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; dcat = b.dataset.cat; dmax = 24; for (const x of $('dcats').children) x.setAttribute('aria-pressed', x === b); drawCards(); };
 function drawCards() {
-  const q = fold($('dq').value.trim()), max = +$('dzor').value, tip = $('dtip').value;
-  const hit = ranked.filter((d) => (!q || fold([d.name, d.kat, ...d.out.map(([i]) => names[i] ?? i)].join(' ')).includes(q)) && (!dcat || d.kat === dcat) && d.zor <= max && (!tip || d.tip === tip));
+  const q = fold($('dq').value.trim()), max = +$('dzor').value, tip = $('dtip').value, ozl = OZL[$('dozl').value];
+  const hit = ranked.filter((d) => (!q || fold([d.name, d.kat, ...d.out.map(([i, , t]) => (names[i] ?? i) + ' ' + (t ?? ''))].join(' ')).includes(q)) && (!dcat || d.kat === dcat) && d.zor <= max && (!tip || d.tip === tip) && (!ozl || ozl(d)));
   if ($('dsort').value === 'z') hit.sort((a, b) => a.zor - b.zor);
   $('noCard').hidden = hit.length > 0;
-  flip($('cards'), () => { $('cards').innerHTML = hit.map((d) => `<a class="panel pick card" id="k-${d.id}" href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map(([i, n]) => `${nf(0).format(n)} ${nm(i)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}</div></a>`).join(''); });
+  $('moreCards').hidden = hit.length <= dmax; $('moreCards').textContent = `Kalan ${hit.length - dmax} farmı göster`;
+  flip($('cards'), () => { $('cards').innerHTML = hit.slice(0, dmax).map((d) => `<a class="panel pick card" id="k-${d.id}" href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? '<span class="warn">Kemik tozu ister</span>' : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`).join(''); });
 }
-for (const id of ['dq', 'dzor', 'dtip', 'dsort']) $(id).addEventListener('input', drawCards);
+for (const id of ['dq', 'dzor', 'dtip', 'dozl', 'dsort']) $(id).addEventListener('input', () => { dmax = 24; drawCards(); });
+$('moreCards').onclick = () => { const next = $('cards').children.length; dmax = 99; drawCards(); $('cards').children[next].focus({ preventScroll: true }); };
 function drawDesign(d) {
   const g = income.get(d), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
   const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '', small = FARMS.find((f) => f.id === d.rel);
-  dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))} farmı</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
+  const line = (o, c) => `<li><span>${nf(0).format(o[1])} ${item(o)} <span class="mute num">× ${usd(P[o[0]])}</span></span><b class="num ${c}">${usd(P[o[0]] * o[1])}</b></li>`;
+  dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
 <div class="big num">${usd(g)}<small class="mute"> /saat</small></div><p class="mute">Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
-${d.teorik ? '<p class="warn">Bu gelir ölçülmedi, hesaplandı.</p>' : ''}
-<dl>${fact('Zorluk', zor(d))}${fact('Çalışma', TIP[d.tip] ?? 'Belirtilmemiş')}${fact('Boyut', d.boy && esc(d.boy))}${fact('1M$ süresi', million(g))}</dl>
+${d.not || d.teorik ? `<p class="warn">${esc(d.not ?? 'Bu gelir ölçülmedi, hesaplandı.')}</p>` : ''}
+<dl>${fact('Zorluk', zor(d))}${fact('Çalışma', TIP[d.tip] ?? 'Belirtilmemiş')}${fact('Boyut', d.boy && esc(d.boy))}${fact('1M$ süresi', million(net(d, P)))}</dl>
 <p>${esc(d.ne)}</p>
 <div class="cols"><div><h3>Nasıl çalışır?</h3><ol>${li(d.adim)}</ol>${examples(d)}</div>
-<div><h3>Saatlik ürün</h3><ul class="sum">${d.out.map(([i, q]) => `<li><span>${nf(0).format(q)} ${nm(i)} <span class="mute num">× ${usd(P[i])}</span></span><b class="num good">${usd(P[i] * q)}</b></li>`).join('')}</ul>
+<div><h3>Saatlik ürün</h3><ul class="sum">${d.out.map((o) => line(o, 'good')).join('')}</ul>
+${d.cost ? `<h3>Saatlik gider</h3><ul class="sum">${d.cost.map((o) => line(o, 'bad')).join('')}<li><span>Kalan</span><b class="num ${net(d, P) < 0 ? 'bad' : 'good'}">${usd(net(d, P))}</b></li></ul><p class="mute" style="margin-top:8px">Gider, sunucunun satış fiyatından sayıldı. Daha pahalıya alırsan kalan azalır.</p>` : ''}
 ${d.mal ? `<h3>Malzemeler</h3><ul class="sum">${d.mal.map(([t, q]) => `<li><span>${esc(t)}</span><b class="num">${nf(0).format(q)}</b></li>`).join('')}</ul>` : ''}
 <h3>Artıları</h3><ul class="pro">${li(d.arti)}</ul><h3>Eksileri</h3><ul class="con">${li(d.eksi)}</ul></div></div>
-${d.not ? `<p class="warn" style="margin-top:18px">${esc(d.not)}</p>` : ''}${small ? `<p style="margin:18px 0 0">Daha küçüğü için: <a href="#f-${small.id}">${esc(small.name)}</a></p>` : ''}
+${small ? `<p style="margin:18px 0 0">Küçük farmlar listesindeki karşılığı: <a href="#f-${small.id}">${esc(small.name)}</a></p>` : ''}
 <div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
@@ -531,7 +539,7 @@ function drawFarms() {
   const max = Math.max(...rows.filter((r) => !closed(r[0])).map((r) => r[1]), 1);
   $('noFarm').hidden = rows.length > 0;
   flip($('farms'), () => { $('farms').innerHTML = rows.map(([f, p]) => `<details class="farm" id="f-${f.id}" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><div class="row"><span class="name">${slot(f)}<span><b>${esc(f.name)}</b> <span class="mute">${f.afk ? 'AFK' : 'aktif'}</span>${closed(f) ? ' <b class="bad">End kapalı</b>' : ''}</span></span><b class="num ${p > 0 ? 'good' : 'bad'}">${usd(p)}</b><span class="num">${million(p)}</span>${risk(f.risk)}</div><div class="bar"><i style="--v:${closed(f) ? 0 : Math.max(0, p / max).toFixed(3)}"></i></div></summary>
-<div class="body"><div><p>${esc(f.why)}</p><h3>Nasıl yapılır</h3><ol>${f.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><p class="warn">${esc(f.warn)}</p>${DESIGNS.filter((d) => d.rel === f.id).map((d) => `<p>Büyük sürümü: <a href="#t-${d.id}">${esc(d.name)}</a></p>`).join('')}${examples(LINKS[f.id])}</div>
+<div class="body"><div><p>${esc(f.why)}</p><h3>Nasıl yapılır</h3><ol>${f.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><p class="warn">${esc(f.warn)}</p>${DESIGNS.filter((d) => d.rel === f.id).map((d) => `<p>Hazır tasarımı: <a href="#t-${d.id}">${esc(d.name)}</a></p>`).join('')}${examples(LINKS[f.id])}</div>
 <div><label>Saatte kaç ${esc(f.unit)}?<input type="number" min="0" step="any" data-rate="${f.id}" value="${rate(f)}"></label>
 <p style="margin-top:12px"><span class="mute">Birim başına gelir:</span><br>${f.out.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>${f.cost ? `<p><span class="mute">Gider:</span><br>${f.cost.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>` : ''}
 <p class="mute">1M$ süresi: ${million(p)}<br>Nerf riski: ${f.risk}/5<br>Kurulum: yaklaşık ${nf(1).format(f.setup)} saat<br>Veri: ${CONF[f.conf]}</p></div></div></details>`).join(''); });

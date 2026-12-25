@@ -81,6 +81,21 @@ const ART = {
   kelp: '...e......eE.e.....EeE...e.E......eEe......EEe....eE.......E....',
   snow: '..wwww...wwwwwg.wwwwwwggwwwwwwwgwwwwwwggwwwwwggg.wwgggg...gggg..',
   ink: '...SS.....dSSd....dkkd...dkkkkd.dkgkkkkddkkkkkkddkkkkkkd.dddddd.',
+  spider: 'n......n.n.nn.n...nNNn..nnNNNNnn..rNNr..nnNrrNnn.n.NN.n.n......n',
+  turtle: '..........EeeE...EeEEeE..eEeeEe..EeEEeEssEeeeeEss.EEEE.s.s....s.',
+  leaf: '.........eeeeee.eeEeeEeeeEeeeeEe.eeeEee.....E......E.......E....',
+  basalt: 'dgdkdgdddgdkdgkdddgkdgkdkdgddgkdkdgddddgkddgkddgddkgkdgdgdkgddgd',
+  cobble: 'ggdgggdggdddgddddgggdgggdgggdggggdddgdgdgggdgggdgggdgggddddgdddg',
+  drip: 'nnnnnnnn.nSSnSn..nSn.n....Sn.n....nn......n.......n.............',
+  ice: 'bbbwbbbbbwbbbbwbbbbbbbbbwbbbwbbbbbbbbbbwbbwbbbbbbbbbbwbbbwbbbbbb',
+  glowink: '...SS.....BSSB....BbbB...BbwbbB.BbwbbbbBBbbbbbwBBbbbwbbB.BBBBBB.',
+  log: 'NNNNNNNNNnSSSSnNNSnnnnSNNSnSSnSNNSnSSnSNNSnnnnSNNnSSSSnNNNNNNNNN',
+  stone: 'ggggggggggdggggggggggdgggggggggggdggggggggggdggggggggggdgggdgggg',
+  hang: 'gwggwgwg.g.gw.g..w.wg.w..g.g..g....w..g....g.......g............',
+  glowberry: '...E......EEe......E......oyo....oyyyo...oyyyo....oyo...........',
+  fungus: '..bBBb...BBoBBB.BoBBBoBBBBBoBBBB...nn......nN......nn.....bnnb..',
+  flower: '..r.r....rrrrr....ryr....rrrrr....rEr......E.e....eEe......E....',
+  mud: 'NNnNNNNNNkNNNnNNNNNNNNNkNnNNkNNNNNNNNNNNNNkNNnNNnNNNNNNNNNNkNNNN',
 };
 const cache = {};
 export function icon(name) {
