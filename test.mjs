@@ -34,6 +34,11 @@ for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
   const L = Array.from({ length: u.readInt32BE(o) }, (_, i) => u.readBigUInt64BE(o + 4 + i * 8)); assert.equal(L.length, Math.ceil(m.h.length * Number(bit) / 64), id);
   assert(m.h.every((v, i) => { const k = BigInt(i) * bit, j = Number(k >> 6n); return Number(((L[j + 1] ?? 0n) << 64n | L[j]) >> (k & 63n) & (1n << bit) - 1n) === v; }), id + ': şema modelden farklı');
 }
+// Varlıklı şemada iki kar golemi vagona binmiş olmalı, ötekilerde varlık yazılmaz
+{
+  const oku = async (id) => Buffer.from(await litematic(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), id, 'ş').arrayBuffer()).toString('latin1'), say = (s, k) => s.split(k).length - 1, s = await oku('kar-obsidyen');
+  assert.deepEqual(['Passengers', 'minecraft:snow_golem', 'minecraft:iron_golem', 'minecraft:minecart', 'minecraft:hopper_minecart'].map((k) => say(s, k)), [2, 2, 1, 3, 2]); assert(!(await oku('buz')).includes('minecraft:snow_golem'));
+}
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);

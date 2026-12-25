@@ -16,7 +16,7 @@ def paketle(yol,c,E=(),**ek):
     H={}; pal={}; buf=[0]*(w*h*d)
     for (x,y,z),v in c.items():
         s=H.get(v) or H.setdefault(v,sade(v)); i=pal.setdefault(s,len(pal)+1); buf[(y-lo[1])*w*d+(z-lo[2])*w+x-lo[0]]=i
-    V=[[n,*(round(p-l,2) for p,l in zip((x,y,z),lo)),round(r/90)%4] for n,x,y,z,r in E if n in VAR]
+    V=[[n,*(round(p-l,4) for p,l in zip((x,y,z),lo)),round(r/90)%4] for n,x,y,z,r in E if n in VAR]
     b=array.array('H' if len(pal)>255 else 'B',buf).tobytes()
     o=gzip.compress(json.dumps({'b':[w,h,d],'p':list(pal),**({'v':V} if V else {}),**ek},ensure_ascii=False,separators=(',',':')).encode()+b'\n'+b,9,mtime=0)
     open(yol,'wb').write(o); return (w,h,d),len(c),len(pal),len(o)
