@@ -20,13 +20,19 @@ for (const d of DESIGNS) {
   for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);
 }
 // 3D modeller: her farmın dosyası var, blokları tanınıyor, adları Türkçe, ağı kuruluyor
-const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = await import('./3d/bloklar.js'), { gunzipSync } = await import('node:zlib'), { names } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
+const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = await import('./3d/bloklar.js'), { litematic } = await import('./3d/sema.js'), { gunzipSync } = await import('node:zlib'), { names } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 assert.deepEqual(fs.readdirSync(new URL('./3d/m/', import.meta.url)).sort(), DESIGNS.map((d) => d.id + '.bin').sort());
 for (const { id } of DESIGNS) {
   const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), [w, h, d] = m.b, B = [undefined, ...m.p.map((s) => blok(s))];
   assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
   for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
   const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
+}
+// Şema dosyası: bloklar Litematica'nın okuduğu sırayla geri okununca modelle aynı çıkmalı
+for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
+  const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), u = Buffer.from(await litematic(m, id, 'ş').arrayBuffer()), bit = BigInt(Math.max(2, m.p.length.toString(2).length)), o = u.indexOf('BlockStates') + 11;
+  const L = Array.from({ length: u.readInt32BE(o) }, (_, i) => u.readBigUInt64BE(o + 4 + i * 8)); assert.equal(L.length, Math.ceil(m.h.length * Number(bit) / 64), id);
+  assert(m.h.every((v, i) => { const k = BigInt(i) * bit, j = Number(k >> 6n); return Number(((L[j + 1] ?? 0n) << 64n | L[j]) >> (k & 63n) & (1n << bit) - 1n) === v; }), id + ': şema modelden farklı');
 }
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
