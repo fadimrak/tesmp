@@ -1020,3 +1020,24 @@ export const BEST = [
 const worth = (l, P) => l.reduce((a, [id, n]) => a + (P[id] ?? NaN) * n, 0);
 export const gross = (d, P) => worth(d.out, P);
 export const net = (d, P) => gross(d, P) - worth(d.cost ?? [], P);
+
+// ---- Oyuncuya göre öneri ----
+// Sınırlar tahmin: öneriler oyunculara kolay ya da zor kalıyorsa bu üç satırı değiştir.
+export const SEVIYE = ['Yeni başlayan', 'Alışmış', 'Deneyimli', 'Usta'];
+const SAAT = [10, 40, 120], BLOK = [1000, 10000, 50000], EN_ZOR = [1, 2, 3, 4]; // seviye başına en yüksek zorluk
+const SAATLIK = { yaratik: 60, kazi: 250, sakin: 120 }; // saatte bu kadar yaratık / kırılan blok; toplamı 120'nin altındaysa sakin
+const passed = (l, n) => l.filter((x) => n >= x).length;
+const best3 = (l) => l.filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+export function suit(p, P) {
+  const hours = p.playtime_seconds / 3600, per = (n) => n / hours, known = hours >= 3; // daha azından oyun tarzı çıkmaz
+  const level = (passed(SAAT, hours) + passed(BLOK, p.blocks_placed)) >> 1;
+  const daily = Math.min(24, Math.max(0.5, hours / Math.max(1, (new Date(p.last_seen_at) - new Date(p.first_seen_at)) / 864e5) || 0));
+  const likes = { yaratik: known && per(p.mobs_killed) >= SAATLIK.yaratik, kazi: known && per(p.blocks_broken) >= SAATLIK.kazi, sakin: known && per(p.mobs_killed + p.blocks_broken + p.blocks_placed) < SAATLIK.sakin };
+  const fit = (mob, dig, auto) => (likes.yaratik && mob || likes.kazi && dig || likes.sakin && auto ? 2.5 : 1);
+  const small = best3(FARMS.filter((f) => !(END_CLOSED && f.end) && f.stage <= level)
+    .map((f) => [f, expected(f, P, { hours: daily, days: 14, caution: 1 }) * fit(CATS['Yaratık'].includes(f.id), CATS['Maden ve kazı'].includes(f.id), f.afk)]));
+  // Masrafı bilinmeyen ya da geliri ölçülmemiş farm yarı değerden sayılır
+  const big = best3(DESIGNS.filter((d) => d.zor <= EN_ZOR[level] && !(likes.sakin && d.tip === 'el'))
+    .map((d) => [d, net(d, P) * (d.gider || d.not || d.teorik ? 0.5 : 1) * fit(d.kat === 'Yaratık', d.kat === 'Taş ve maden', d.tip === 'oto')]));
+  return { level, hours, daily, likes, small, big };
+}

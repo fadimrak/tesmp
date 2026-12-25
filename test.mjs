@@ -38,6 +38,14 @@ for (const d of DESIGNS) {
   for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);
 }
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
+// Oyuncuya göre öneri
+const { suit } = await import('./farms.js');
+const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
+const yeni = who(2, 100, 400, 20), usta = who(300, 2e5, 1e5, 9000), sakin = who(50, 1500, 1000, 100), sifir = who(0, 0, 0, 0, 0);
+assert.deepEqual([yeni.level, usta.level, sakin.level, sifir.level], [0, 3, 1, 0]);
+for (const s of [yeni, usta, sakin, sifir]) { assert.equal(s.big.length, 3); assert(s.big.every((d) => net(d, P) > 0 && d.zor <= s.level + 1)); assert(s.small.every((f) => f.stage <= s.level && !f.end)); }
+assert.equal(yeni.small.length, 3); assert(sakin.likes.sakin && !usta.likes.sakin && !yeni.likes.sakin);
+assert(sakin.big.every((d) => d.tip === 'oto') && who(60, 3000, 5000, 9000).big.filter((d) => d.kat === 'Yaratık').length > 1 && who(60, 4000, 4e4, 1500).big.some((d) => d.kat === 'Taş ve maden')); // tarz sonucu değiştirir
 if (process.argv.includes('--net')) {
   const urls = [...Object.values(LINKS), ...DESIGNS].flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);
   // 401: video var ama gömmeye kapalı. Forumlar betiklere 403 döner, onları tarayıcıda aç
