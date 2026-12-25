@@ -214,7 +214,7 @@ export function setSlot(view) {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { place(); onScroll(); });
 document.fonts.ready.then(place);
-addEventListener('keydown', (e) => { // Minecraft gibi 1-6 tuşları
+addEventListener('keydown', (e) => { // Minecraft gibi rakam tuşları
   if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,select,textarea') || !slots[e.key - 1]) return;
   slots[e.key - 1].click();
 });
@@ -259,33 +259,24 @@ const io = new IntersectionObserver((es) => {
   });
 }, { rootMargin: '0px 0px -6% 0px' });
 export function reveal() {
-  for (const el of document.querySelectorAll('h2,.panel:not(.card),.scroll,.list>div,details.farm,#nerftakip li')) { el.classList.add('wait'); io.observe(el); }
+  for (const el of document.querySelectorAll('h2,.panel:not(.card),.scroll,.list>div,#nerftakip li')) { el.classList.add('wait'); io.observe(el); }
 }
 
-// ---- Liste yeniden çizilince satırlar yeni yerine kayar, çubuklar eski değerinden büyür ----
+// ---- Liste yeniden çizilince kartlar yeni yerine kayar ----
 export function flip(box, render) {
-  const old = new Map([...box.children].map((e) => [e.id, [e.getBoundingClientRect(), e.querySelector('.bar i')?.style.getPropertyValue('--v') || 0]]));
+  const old = new Map([...box.children].map((e) => [e.id, e.getBoundingClientRect()]));
   render();
   for (const e of box.children) {
-    const [was, v] = old.get(e.id) ?? [null, 0], b = e.querySelector('.bar i');
-    b?.animate([{ transform: `scaleX(${v})` }, { transform: `scaleX(${b.style.getPropertyValue('--v')})` }], { duration: old.size ? 350 : 900, easing: 'steps(14)' });
     if (!old.size) continue;
-    const now = e.getBoundingClientRect(), dx = was ? was.left - now.left : 0, dy = was ? was.top - now.top : 0;
+    const was = old.get(e.id), now = e.getBoundingClientRect(), dx = was ? was.left - now.left : 0, dy = was ? was.top - now.top : 0;
     if (!was) e.animate([{ opacity: 0 }, { opacity: 1 }], 250);
     else if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1)' });
   }
 }
-const last = {};
-export function count(el, key, to, fmt) {
-  const from = last[key] ?? 0, start = performance.now(); last[key] = to;
-  if (from === to) return;
-  const step = (t) => { const k = Math.min(1, (t - start) / 700), e = 1 - (1 - k) ** 3; el.textContent = fmt(from + (to - from) * e); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
-  el.textContent = fmt(from); requestAnimationFrame(step);
-}
 
 // ---- İlerleme bildirimi ----
 const toast = document.getElementById('toast'), got = new Set();
-export function advance(key, name, ico) {
+function advance(key, name, ico) {
   if (got.has(key)) return; got.add(key);
   toast.innerHTML = img(ico) + '<div><b>İlerleme Kaydedildi!</b><span></span></div>';
   toast.querySelector('span').textContent = name;
@@ -293,7 +284,6 @@ export function advance(key, name, ico) {
   toast.getAnimations().forEach((a) => a.cancel());
   toast.animate([{ transform: off, opacity: 0 }, { transform: 'none', opacity: 1, offset: .1 }, { transform: 'none', opacity: 1, offset: .9 }, { transform: off, opacity: 0 }], { duration: 3400, easing: 'ease-out' });
 }
-export const shake = (el) => { if (!calm) el.animate([0, -4, 4, -3, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 260, easing: 'steps(6)' }); };
 
 document.getElementById('chicken').innerHTML = img('chicken');
 document.getElementById('chicken').addEventListener('click', (e) => { burst(e.clientX, e.clientY, ['#ffffff', '#efe3c6'], 24); advance('chicken', 'Tavuğu rahatsız ettin', 'egg'); });

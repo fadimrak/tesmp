@@ -26,7 +26,6 @@ b{}
 a{color:var(--resin);text-underline-offset:4px}
 :focus-visible{outline:4px solid #fff;outline-offset:4px}
 .ico{image-rendering:pixelated;display:block;width:32px;height:32px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #particles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;image-rendering:pixelated}
 #torch{position:fixed;left:-450px;top:-450px;width:900px;height:900px;pointer-events:none;transform:translate(50vw,30vh);background:radial-gradient(#ffa04026,#ffa0400d 40%,transparent 68%);will-change:transform;animation:flicker 2.2s steps(5) infinite alternate}
 
@@ -41,7 +40,7 @@ a{color:var(--resin);text-underline-offset:4px}
 .view>section:first-of-type>h2:first-child{margin-top:26px}html:has(dialog[open]){overflow:hidden}
 body.inner #hero{display:none}
 
-.panel,.scroll,details.farm{background:var(--card);box-shadow:var(--bevel)}
+.panel,.scroll{background:var(--card);box-shadow:var(--bevel)}
 .panel{padding:20px}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 label{display:grid;gap:8px;color:var(--mute);align-content:start}
@@ -55,11 +54,6 @@ select:hover,button:hover{background-color:#6b74a8;box-shadow:inset 2px 2px 0 #b
 button:active{translate:0 2px;box-shadow:inset 2px 4px 0 #3d4047,0 0 0 2px #fff}
 select:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 option{background:#222;color:#fff}
-#reset{width:auto;margin-top:16px}
-input[type=range]{appearance:none;padding:0;height:44px;background:#000;cursor:grab}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:44px;background:#666a73;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #000}
-input[type=range]::-moz-range-thumb{width:18px;height:44px;border:0;border-radius:0;background:#666a73;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047}
-input[type=range]:hover::-webkit-slider-thumb{background:#6b74a8}
 
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin:24px 0 18px}
 .pick{position:relative;overflow:hidden;transition:translate .15s steps(3)}
@@ -71,25 +65,9 @@ input[type=range]:hover::-webkit-slider-thumb{background:#6b74a8}
 .pick:first-child::after{content:"";position:absolute;inset:-60%;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 60px,#a05bff2e 80px 110px,transparent 130px 190px);animation:glint 5s linear infinite}
 .slot{flex:none;width:52px;height:52px;display:grid;place-items:center;background:#1c1d22;box-shadow:inset 3px 3px 0 #08080a,inset -3px -3px 0 #565a66}
 .slot .ico{animation:bob 1.6s ease-in-out infinite alternate}
-.pick:hover .ico,summary:hover .ico{animation:spin .9s steps(8) infinite}
+.pick:hover .ico{animation:spin .9s steps(8) infinite}
 
-.row{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 120px;gap:14px;align-items:center}
-.row>:not(:first-child){text-align:right}
-.head{padding:10px 20px;color:var(--mute)}
-.name{display:flex;gap:14px;align-items:center;min-width:0}
-details.farm{margin-bottom:12px;transition:translate .1s steps(2);interpolate-size:allow-keywords}
-details.farm:not([open]):hover{translate:4px 0;background:#353844}
-details.farm summary{cursor:pointer;padding:12px 20px 14px;list-style:none}
-details.farm summary::-webkit-details-marker{display:none}
-details.farm summary:hover b:first-child{color:#ff5}
-details.farm::details-content{height:0;overflow:clip;transition:height .3s steps(12),content-visibility .3s allow-discrete}
-details.farm[open]::details-content{height:auto}
-.body{padding:18px 20px 22px;border-top:4px solid var(--lo);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
-details[open] .body>div>*{animation:rise .35s steps(7) backwards}
-details[open] .body>div>:nth-child(2){animation-delay:70ms}details[open] .body>div>:nth-child(n+3){animation-delay:140ms}
-.body ol{margin:0 0 14px;padding-left:28px}.body li,#nerftakip li{margin-bottom:8px}
-.bar{height:8px;background:#000;margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--xp) 0 14px,#3c7a10 14px 16px);transform:scaleX(var(--v));transform-origin:0 0}
+#nerftakip li{margin-bottom:8px}
 .scroll{overflow-x:auto;padding:4px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:10px 14px;text-align:left;border-bottom:2px solid var(--lo)}
@@ -125,14 +103,10 @@ nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-botto
 #toast{position:fixed;z-index:25;right:12px;top:12px;max-width:calc(100vw - 24px);display:flex;gap:14px;align-items:center;padding:14px 20px 14px 16px;background:#212226;box-shadow:inset 0 0 0 3px #6d717d,0 0 0 4px #000;opacity:0;pointer-events:none}
 #toast b{display:block;color:#ff5}
 
-.more{grid-column:1/-1}.more>summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--resin);text-decoration:underline;text-underline-offset:4px;list-style:none}
-.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:"+";margin-right:10px}.more[open]>summary::before{content:"-"}.more .form{padding:8px 0 12px}
-.btn{display:grid;place-items:center;min-height:44px;margin-top:14px;color:#fff;text-decoration:none;background:#3f7d2a;box-shadow:inset 2px 2px 0 #7cc45f,inset -2px -4px 0 #24501a,0 0 0 2px #000;text-shadow:2px 2px 0 #1d3b14}
-.btn:hover{background:#4c9633;box-shadow:inset 2px 2px 0 #9be47c,inset -2px -4px 0 #24501a,0 0 0 2px #fff}
 .vids{display:grid;gap:12px;margin:10px 0 14px}
 .vid{display:grid;grid-template-columns:144px minmax(0,1fr);gap:14px;align-items:center;padding:8px;color:#fff;text-decoration:none;background:#0e0f12;box-shadow:inset 0 0 0 2px #454955;position:relative;z-index:1}
 .vid:hover{box-shadow:inset 0 0 0 2px #fff}.vid b,.vid .mute{display:block}
-.pick .vid{grid-template-columns:minmax(0,1fr)}.vid>span{min-width:0;overflow-wrap:anywhere}
+.vid>span{min-width:0;overflow-wrap:anywhere}
 .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto;transition:scale .3s steps(6)}.vid:hover img{scale:1.08}
 .thumb::after{content:"";position:absolute;inset:0;margin:auto;width:40px;height:28px;background:#e02a1f url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 7' shape-rendering='crispEdges'><path fill='white' d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/></svg>") no-repeat center/10px 14px;box-shadow:0 0 0 2px #000}
@@ -167,7 +141,7 @@ footer{padding-top:24px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.chips button{width:auto}.chips button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
 .tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
 .card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
-.card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}#forPlayer h3+.picks{margin-top:12px}
+.card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}
 .card p{color:#d5d7de}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tags span{padding:3px 10px;background:#17181c;box-shadow:inset 0 0 0 2px #454955}
 dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#fff;background:var(--card);box-shadow:inset 0 0 0 4px var(--hi)}dialog[open]{animation:rise .25s steps(6)}dialog::backdrop{background:#000c}
 #design article{padding:26px}#design header{display:flex;gap:16px;align-items:center}#design h2{margin:0;font-size:clamp(23px,4vw,32px)}#design header button{width:auto;margin-left:auto;align-self:start}
@@ -179,7 +153,6 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 
 .wait{opacity:0}
 .show{animation:rise .45s steps(9) backwards;animation-delay:var(--d,0ms)}
-.hurt .good{animation:hurt .4s steps(3)}
 @keyframes drop{from{opacity:0;transform:translateY(-70px)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @keyframes fade{from{opacity:0}}
@@ -189,19 +162,16 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 @keyframes hop{50%{transform:translateY(-7px)}}
 @keyframes glint{to{transform:translateX(209.6px)}}
 @keyframes flicker{to{opacity:.72}}
-@keyframes hurt{50%{color:var(--bad)}}
 @keyframes walk{from{transform:translateX(-60px)}to{transform:translateX(100%)}}
 @media(max-width:720px){
  body{font-size:16px}h2{font-size:24px}
- .row{grid-template-columns:minmax(0,1fr) auto}.row>:nth-child(n+3){display:none}
- .body{grid-template-columns:minmax(0,1fr)}
  .list{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:minmax(0,1fr)}
  nav{width:calc(100vw - 20px)}.hotbar a{padding:8px 2px 6px;flex:auto}.hotbar span{font-size:13px}
  .pcard{grid-template-columns:minmax(0,1fr);padding:14px}.stage>img{height:264px;width:110px}.stage svg{max-width:190px;margin-top:-70px}
  .pinfo dl{gap:12px}.stat{padding:10px}.stat dt{font-size:14px}.stat dd{font-size:20px}.stat.top .ico{display:none}.stat.side{grid-column:1/-1}
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
- .title{padding-top:24px}.body .vid{grid-template-columns:112px minmax(0,1fr);gap:10px}.body{padding:16px}
+ .title{padding-top:24px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
 }
 </style>
 </head>
@@ -211,7 +181,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <div id="toast" role="status"></div>
 <header id="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="title"><h1>TeSMP'de şu an ne farmlamalısın?</h1><button id="splash" type="button">Reçine nerflendi!</button></div></header>
 <nav aria-label="Bölümler"><div id="itemname" aria-hidden="true"></div><div id="level" aria-hidden="true">1</div><div class="xp" aria-hidden="true"><div id="xpbar"></div></div><div class="hotbar">
-<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#plan" data-ico="book"><span>Öneri</span></a><a href="#kucuk" data-ico="brush"><span>Küçük</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a>
+<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a>
 <div id="selector"></div></div></nav>
 <main>
 <p class="mute" id="status">Fiyatlar yükleniyor…</p>
@@ -243,45 +213,6 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>TeSMP'de makro, dupe ve Nether çatısına çıkmak yasaktır. Ayrıca <code>/sell</code> komutu önce oyuncuların açık siparişlerini doldurduğu için gerçekleşen satış geliri listedeki değerlerden farklı olabilir.</p>
 <p style="margin:0">Resmî sayfalar: <a href="https://tesmp.net/blog/satis-fiyatlari">satış fiyatları</a>, <a href="https://tesmp.net/s/oyun-kurallari">oyun kuralları</a>, <a href="https://tesmp.net/s/komutlar">komutlar</a>.</p>
 </div>
-</section>
-</div>
-
-<div class="view" hidden>
-<section id="plan">
-<h2>Bana hangi farm uygun?</h2>
-<p class="mute">3 soruyu cevapla. Tek başına yapabileceğin işler arasından en kârlı üçünü sıralar.</p>
-<form class="panel form" id="planForm">
-<label>Hangi aşamadasın?<select name="stage"><option value="0">Yeni başladım</option><option value="1">Elmas ekipmanım var</option><option value="2">Zenginim, büyük kurarım</option></select></label>
-<label>Nasıl oynuyorsun?<select name="play"><option value="any">Fark etmez</option><option value="active">Başında oynarım</option><option value="afk">AFK bırakırım</option></select></label>
-<label>Günde kaç saat?<input name="hours" type="number" min="0.5" max="24" step="0.5" value="3"></label>
-<details class="more"><summary>Daha fazla ayar</summary><div class="form">
-<label>Kaç gün için plan?<input name="days" type="number" min="1" max="90" value="14"></label>
-<label>Nerf riskine bakışın<select name="caution"><option value="1">Dengeli</option><option value="2">Garantici</option><option value="0">Riski umursamam</option></select></label>
-</div></details>
-</form>
-<div class="picks" id="picks"></div><p class="sr" id="planLive" aria-live="polite"></p>
-<p class="mute">Sıralama; dönem sonu kazancı, kurulum süresi, nerf ihtimali ve tahminin güvenilirliğine göre yapılır. Servet III büyün yoksa patates gelirini %40, elmas gelirini yarı yarıya düşük düşün.</p>
-</section>
-</div>
-
-<div class="view" hidden>
-<section id="kucuk">
-<h2>Küçük farmlar ve para yolları</h2>
-<p class="mute">Tek başına ya da küçük ekiple yapabileceklerin. Birine dokun: videosu, yapılışı ve hesabı açılır. Hızlar tahmindir, kendi ölçtüğün hızı yazarsan sıralama güncellenir.</p>
-<div class="form" style="margin:16px 0">
-<label>Farm ara<input id="fq" type="search" placeholder="örn. reçine, miselyum, demir"></label>
-<label>Göster<select id="filter"><option value="all">Hepsi</option><option value="afk">Sadece AFK</option><option value="active">Sadece aktif</option><option value="safe">Düşük nerf riski</option><option value="start">Başlangıç seviyesi</option></select></label>
-</div>
-<div id="cats" class="chips" role="group" aria-label="Farm türü"></div>
-<details class="more"><summary>Sırala ve nerf dene</summary><div class="form">
-<label>Sırala<select id="sort"><option value="p">Saatlik net kazanç</option><option value="r">En düşük risk</option><option value="s">En hızlı kurulum</option></select></label>
-<label><span>Nerf gelirse? <b class="num" id="nerfOut">%0</b></span><input id="nerf" type="range" min="0" max="75" step="5" value="0"></label>
-</div></details>
-<p class="mute" id="nerfNote" hidden>Fiyat düşüşü riskle orantılı uygulanıyor: 5/5 riskli farm tam düşer, 1/5 riskli farm beşte biri kadar.</p>
-<div class="row head" aria-hidden="true"><span>Farm</span><span>Net $/saat</span><span>1M$ süresi</span><span>Nerf riski</span></div>
-<div id="farms"></div>
-<p id="noFarm" hidden>Bu aramaya uyan farm yok.</p>
-<button id="reset" type="button">Hızlarımı sıfırla</button>
 </section>
 </div>
 
@@ -361,22 +292,17 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a> ve <a href="https://tesmp.net/oyuncu">oyuncu profilleri</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a> ve oyunun kendi tarif ve ganimet dosyaları. Oyuncular tarafından hazırlanmıştır, TeSMP ile resmi bir bağı yoktur.</p>
 </footer>
 <script type="module">
-import { FARMS, TRICKS, TRAPS, RULES, SPAWNERS, LINKS, CATS, DESIGNS, ZOR, BEST, END_CLOSED, END_ITEMS, profit, expected, gross, net, suit, SEVIYE } from './farms.js';
-import { img, xp, reveal, flip, count, advance, shake, setSlot } from './fx.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, END_CLOSED, END_ITEMS, gross, net, suit, SEVIYE } from './farms.js';
+import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
-const ICO = { wither: 'star', elytra: 'elytra', obsidian: 'block', lava: 'block', shulker: 'shulker', armorer: 'helmet', potato: 'potato', wheat: 'wheat', turtle: 'egg', crystal: 'crystal', enderman: 'pearl', warped: 'pearl', gold: 'gold', resin: 'resin', brush: 'brush', moss: 'moss', kelp: 'bone', blaze: 'rod', drowned: 'trident', raid: 'totem', netherite: 'debris', diamond: 'diamond', monument: 'sponge', treasure: 'heart', bamboo: 'bamboo', cane: 'bamboo', armadillo: 'scute', chicken: 'egg', iron: 'iron', cobweb: 'web', disc: 'disc',
-  mycelium: 'mycelium', mushroom: 'shroom', coral: 'coral', goldcarrot: 'carrot', carrot: 'carrot', mason: 'quartz', quartz: 'quartz', stick: 'rod', wart: 'wart', beet: 'beet', rooted: 'dirt', clay: 'clay', pumpkin: 'pumpkin', cactus: 'cactus', cocoa: 'potato', berry: 'berry', glow: 'berry', honey: 'honey', sniffer: 'moss', wool: 'wool', rabbit: 'rabbit', mob: 'bone', spawner: 'bone', creeper: 'creeper', witch: 'potion', slime: 'slime', guardian: 'crystal', frog: 'frog', amethyst: 'amethyst', vein: 'iron', sulfur: 'sulfur', trial: 'key', ancient: 'sculk', arch: 'pot',
-  mushisland: 'mycelium', copper: 'copper', butcher: 'chicken', pie: 'pie', gift: 'helmet', temple: 'horse', fortress: 'horse', dungeon: 'horse', bastion: 'gold', portal: 'block', village: 'hay', ghastball: 'disc', head: 'creeper', fish: 'fish', mineshaft: 'web', podzol: 'dirt', glass: 'glass', strider: 'web', furnace: 'furnace' };
 const ext = 'target="_blank" rel="noopener noreferrer"';
 const video = ([id, text, ch]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" ${ext}><span class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer"></span><span><b>${esc(text)}</b><span class="mute">YouTube, ${esc(ch)}</span></span></a>`;
-const examples = ({ v, r, n }) => `<h3>Örnek yapımlar</h3>${n ? `<p class="mute">${esc(n)}</p>` : ''}${v.length ? `<div class="vids">${v.map(video).join('')}</div>` : ''}${r.length ? `<ul class="refs">${r.map(([k, u, t]) => `<li><a href="${u}" ${ext}>${esc(t)}</a> <span class="mute">${k}</span></li>`).join('')}</ul>` : ''}`;
-const slot = (f) => `<span class="slot">${img(ICO[f.id])}</span>`;
+const examples = ({ v, r }) => `<h3>Örnek yapımlar</h3>${v.length ? `<div class="vids">${v.map(video).join('')}</div>` : ''}${r.length ? `<ul class="refs">${r.map(([k, u, t]) => `<li><a href="${u}" ${ext}>${esc(t)}</a> <span class="mute">${k}</span></li>`).join('')}</ul>` : ''}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nf = (d) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d });
 const usd = (n) => nf(Math.abs(n) >= 100 ? 0 : 2).format(n) + '$';
 const fold = (s) => s.toLocaleLowerCase('tr');
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const CONF = { A: 'Verim oyun verisinden, hız tahmini', B: 'Kısmen tahmin', C: 'Deneysel: önce küçük dene' };
 const VILLAGER = { armorer: 'Zırhçı', toolsmith: 'Alet ustası', weaponsmith: 'Silahtar', librarian: 'Kütüphaneci', farmer: 'Çiftçi', mason: 'Taşçı', butcher: 'Kasap', leatherworker: 'Deri işçisi', cartographer: 'Haritacı', shepherd: 'Çoban', fisherman: 'Balıkçı', fletcher: 'Okçu', cleric: 'Rahip', smith: 'Demirci', wandering_trader: 'Seyyar tüccar' };
 
 const list = (rows) => rows.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
@@ -435,7 +361,7 @@ const dlg = $('design');
 function route(e) {
   const h = location.hash.slice(1) || (linked ? 'oyuncu' : 'farmlar'), d = h.startsWith('t-') && DESIGNS.find((x) => x.id === h.slice(2));
   if (!d && dlg.open) dlg.close();
-  const el = $(d ? 'farmlar' : h.startsWith('f-') ? 'kucuk' : h) ?? $('farmlar'), to = el.closest('.view') ?? $('farmlar').closest('.view');
+  const el = $(d ? 'farmlar' : h) ?? $('farmlar'), to = el.closest('.view') ?? $('farmlar').closest('.view');
   if (to !== view && !(d && view)) {
     view = to;
     for (const v of document.querySelectorAll('.view')) v.hidden = v !== view;
@@ -444,7 +370,7 @@ function route(e) {
     if (asked && view.contains($('oyuncu'))) { showPlayer(asked); asked = ''; }
   }
   if (!D) return; // fiyatlar gelince yeniden çağrılır
-  if (d) { fromPage = !!e; drawDesign(d); } else if (h.startsWith('f-')) openFarm(h.slice(2)); else if (el.matches('section~section,h2')) el.scrollIntoView();
+  if (d) { fromPage = !!e; drawDesign(d); } else if (el.matches('section~section,h2')) el.scrollIntoView();
 }
 let fromPage = false; // pencere sayfadan açıldıysa kapanınca geri gidilir, böylece geri tuşu da çalışır
 const leave = () => { if (fromPage) { fromPage = false; history.back(); } else { history.replaceState(null, '', '#farmlar'); route(); } }; // pencereyi route kapatır: close olayı geç gelebiliyor
@@ -469,11 +395,7 @@ const nm = (id) => esc(names[id] ?? id);
 const qty = ([id, n]) => `${nf(2).format(n)} ${nm(id)}`;
 $('status').textContent = `${nf(0).format(D.list.length)} eşyanın fiyatı, son değişiklik kaydı: ${new Date(D.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 
-const closed = (f) => END_CLOSED && f.end;
-let rates = store.get('rates', {});
-const rate = (f) => rates[f.id] ?? f.rate;
 const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h < 10 ? nf(1).format(h) + ' saat' : nf(0).format(h) + ' saat'; };
-const risk = (n) => `<span class="${n >= 4 ? 'bad' : n === 3 ? 'warn' : 'good'} num">${n}/5</span>`;
 
 // ---- Farm kartları ----
 const KAT = { Bitki: '#5fbf3f', 'Yaratık': '#e8503f', Hayvan: '#ffd84a', 'Demir ve altın': '#c4c4c4', 'Taş ve maden': '#b06bea' }, TIP = { oto: 'Otomatik', yari: 'Yarı otomatik', el: 'Başında durulur' };
@@ -488,11 +410,10 @@ $('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) retu
 const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? '<span class="warn">Kemik tozu ister</span>' : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
 function drawFor(p) {
   const s = suit(p, P), int = (n) => nf(0).format(n);
-  const why = [s.likes.yaratik && 'Çok yaratık kesiyor, yaratık farmları öne alındı.', s.likes.kazi && 'Çok blok kırıyor, kazma işleri öne alındı.', s.likes.sakin && 'Az blok kırıp az yaratık kesiyor, kendi kendine çalışan farmlar öne alındı.'].filter(Boolean).join(' ');
-  const small = (f) => `<a class="panel pick card" href="#f-${f.id}" style="--c:#58f0dd"><header>${slot(f)}<h3>${esc(f.name)}</h3></header><div class="big num">${usd(profit(f, P))}<small class="mute">/saat</small></div><p>${esc(f.why)}</p><div class="tags"><span>${f.afk ? 'AFK' : 'Aktif'}</span><span>Kurulum ${nf(1).format(f.setup)} saat</span></div></a>`;
-  $('forPlayer').innerHTML = `<h2>${esc(p.name)} için en uygun farmlar</h2><p>Seviye: <b class="good">${SEVIYE[s.level]}</b>. ${int(s.hours)} saat oynamış, ${int(p.blocks_placed)} blok koymuş, günde ortalama ${nf(1).format(s.daily)} saat oyunda. ${why}</p>
-<h3>Hemen başlayabileceği işler</h3><div class="picks">${s.small.map(small).join('')}</div><h3>Kurmayı hedefleyebileceği farmlar</h3><div class="picks">${s.big.map((d) => card(d)).join('')}</div>
-<p class="mute">Oyuncunun parası ve ekipmanı görünmüyor, öneri yalnızca yukarıdaki sayılara göre. Kendi durumunu seçmek için <a href="#plan">Öneri sekmesine</a> bak.</p>`;
+  const why = [s.likes.yaratik && 'Çok yaratık kesiyor, yaratık farmları öne alındı.', s.likes.kazi && 'Çok blok kırıyor, taş ve maden farmları öne alındı.', s.likes.sakin && 'Az blok kırıp az yaratık kesiyor, kendi kendine çalışan farmlar öne alındı.'].filter(Boolean).join(' ');
+  $('forPlayer').innerHTML = `<h2>${esc(p.name)} için en uygun farmlar</h2><p>Seviye: <b class="good">${SEVIYE[s.level]}</b>. ${int(s.hours)} saat oynamış, ${int(p.blocks_placed)} blok koymuş. ${why}</p>
+<div class="picks">${s.best.map((d) => card(d)).join('')}</div>
+<p class="mute">Oyuncunun parası ve ekipmanı görünmüyor, öneri yalnızca kartındaki sayılara göre.</p>`;
 }
 function drawCards() {
   const q = fold($('dq').value.trim()), max = +$('dzor').value, tip = $('dtip').value, ozl = OZL[$('dozl').value];
@@ -506,7 +427,7 @@ for (const id of ['dq', 'dzor', 'dtip', 'dozl', 'dsort']) $(id).addEventListener
 $('moreCards').onclick = () => { const next = $('cards').children.length; dmax = 99; drawCards(); $('cards').children[next].focus({ preventScroll: true }); };
 function drawDesign(d) {
   const g = income.get(d), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
-  const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '', small = FARMS.find((f) => f.id === d.rel);
+  const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '';
   const line = (o, c) => `<li><span>${nf(0).format(o[1])} ${item(o)} <span class="mute num">× ${usd(P[o[0]])}</span></span><b class="num ${c}">${usd(P[o[0]] * o[1])}</b></li>`;
   dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
 <div class="big num">${usd(g)}<small class="mute"> /saat</small></div><p class="mute">Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
@@ -518,62 +439,10 @@ ${d.not || d.teorik ? `<p class="warn">${esc(d.not ?? 'Bu gelir ölçülmedi, he
 ${d.cost ? `<h3>Saatlik gider</h3><ul class="sum">${d.cost.map((o) => line(o, 'bad')).join('')}<li><span>Kalan</span><b class="num ${net(d, P) < 0 ? 'bad' : 'good'}">${usd(net(d, P))}</b></li></ul><p class="mute" style="margin-top:8px">Gider, sunucunun satış fiyatından sayıldı. Daha pahalıya alırsan kalan azalır.</p>` : ''}
 ${d.mal ? `<h3>Malzemeler</h3><ul class="sum">${d.mal.map(([t, q]) => `<li><span>${esc(t)}</span><b class="num">${nf(0).format(q)}</b></li>`).join('')}</ul>` : ''}
 <h3>Artıları</h3><ul class="pro">${li(d.arti)}</ul><h3>Eksileri</h3><ul class="con">${li(d.eksi)}</ul></div></div>
-${small ? `<p style="margin:18px 0 0">Küçük farmlar listesindeki karşılığı: <a href="#f-${small.id}">${esc(small.name)}</a></p>` : ''}
 <div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
 }
-
-function drawPlan() {
-  const v = Object.fromEntries(new FormData($('planForm')));
-  store.set('plan', v);
-  const o = { hours: Math.min(24, +v.hours || 0), days: +v.days || 0, caution: +v.caution };
-  const top = FARMS.filter((f) => !closed(f) && f.stage <= +v.stage && (v.play === 'any' || f.afk === (v.play === 'afk')))
-    .map((f) => [f, expected(f, P, { ...o, rate: rate(f) })]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  $('picks').innerHTML = top.map(([f, e], i) => `<article class="panel pick"><header>${slot(f)}<div><span class="mute">${['İlk tercih', 'İkinci', 'Üçüncü'][i]}</span><h3>${esc(f.name)}</h3></div></header><div class="big num"><span data-n="${i}">${usd(profit(f, P, rate(f)))}</span><small class="mute">/saat</small></div><p>${esc(f.why)}</p>${LINKS[f.id].v[0] ? video(LINKS[f.id].v[0]) : ''}<p class="mute">${o.days} günde beklenen: <b class="num">${usd(e)}</b>. Kurulum ${nf(1).format(f.setup)} saat, nerf riski ${risk(f.risk)}.</p><a class="btn" href="#f-${f.id}">Nasıl yapılır?</a></article>`).join('') || '<p class="panel">Bu süreye sığan bir farm yok. Saati ya da gün sayısını artır.</p>';
-  top.forEach(([f], i) => count($('picks').querySelector(`[data-n="${i}"]`), i, profit(f, P, rate(f)), usd));
-  if (top[0]) $('planLive').textContent = `İlk tercih: ${top[0][0].name}, saatte ${usd(profit(top[0][0], P, rate(top[0][0])))}`;
-}
-
-let cat = '';
-$('cats').innerHTML = [['', 'Hepsi', FARMS.length], ...Object.entries(CATS).map(([k, l]) => [k, k, l.length])].map(([v, t, n]) => `<button type="button" data-cat="${v}" aria-pressed="${v === cat}">${t} <span class="num">${n}</span></button>`).join('');
-const setCat = (c) => { cat = c; for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.cat === c); drawFarms(); };
-$('cats').onclick = (e) => { const b = e.target.closest('button'); if (b) setCat(b.dataset.cat); };
-// Ad, birim ve satılan eşyalarda arar
-const hay = (f) => fold([f.name, f.unit, ...f.out.map(([i]) => names[i] ?? i)].join(' '));
-function drawFarms() {
-  const nerf = +$('nerf').value / 100, fl = $('filter').value, so = $('sort').value, q = fold($('fq').value.trim());
-  $('nerfOut').textContent = '%' + $('nerf').value; $('nerfNote').hidden = !nerf;
-  const open = new Set([...document.querySelectorAll('details.farm[open]')].map((d) => d.dataset.id));
-  const rows = FARMS.filter((f) => ({ all: true, afk: f.afk, active: !f.afk, safe: f.risk <= 2, start: f.stage === 0 })[fl] && (q ? hay(f).includes(q) : !cat || CATS[cat].includes(f.id))).map((f) => [f, profit(f, P, rate(f), nerf)]);
-  rows.sort((a, b) => !!closed(a[0]) - !!closed(b[0]) || (so === 'r' ? a[0].risk - b[0].risk : so === 's' ? a[0].setup - b[0].setup : 0) || b[1] - a[1]);
-  const max = Math.max(...rows.filter((r) => !closed(r[0])).map((r) => r[1]), 1);
-  $('noFarm').hidden = rows.length > 0;
-  flip($('farms'), () => { $('farms').innerHTML = rows.map(([f, p]) => `<details class="farm" id="f-${f.id}" data-id="${f.id}"${open.has(f.id) ? ' open' : ''}><summary><div class="row"><span class="name">${slot(f)}<span><b>${esc(f.name)}</b> <span class="mute">${f.afk ? 'AFK' : 'aktif'}</span>${closed(f) ? ' <b class="bad">End kapalı</b>' : ''}</span></span><b class="num ${p > 0 ? 'good' : 'bad'}">${usd(p)}</b><span class="num">${million(p)}</span>${risk(f.risk)}</div><div class="bar"><i style="--v:${closed(f) ? 0 : Math.max(0, p / max).toFixed(3)}"></i></div></summary>
-<div class="body"><div><p>${esc(f.why)}</p><h3>Nasıl yapılır</h3><ol>${f.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><p class="warn">${esc(f.warn)}</p>${DESIGNS.filter((d) => d.rel === f.id).map((d) => `<p>Hazır tasarımı: <a href="#t-${d.id}">${esc(d.name)}</a></p>`).join('')}${examples(LINKS[f.id])}</div>
-<div><label>Saatte kaç ${esc(f.unit)}?<input type="number" min="0" step="any" data-rate="${f.id}" value="${rate(f)}"></label>
-<p style="margin-top:12px"><span class="mute">Birim başına gelir:</span><br>${f.out.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>${f.cost ? `<p><span class="mute">Gider:</span><br>${f.cost.map((o) => `${qty(o)} × ${usd(P[o[0]])}`).join('<br>')}</p>` : ''}
-<p class="mute">1M$ süresi: ${million(p)}<br>Nerf riski: ${f.risk}/5<br>Kurulum: yaklaşık ${nf(1).format(f.setup)} saat<br>Veri: ${CONF[f.conf]}</p></div></div></details>`).join(''); });
-}
-function openFarm(id) {
-  if (!FARMS.some((f) => f.id === id)) return;
-  if (!$('f-' + id)) { $('filter').value = 'all'; $('fq').value = ''; setCat(''); }
-  $('f-' + id).open = true; $('f-' + id).scrollIntoView();
-}
-$('farms').addEventListener('change', (e) => {
-  const id = e.target.dataset.rate; if (!id) return;
-  const n = parseFloat(e.target.value);
-  if (n >= 0) rates[id] = n; else delete rates[id];
-  store.set('rates', rates); drawFarms(); drawPlan(); xp($('f-' + id)); advance('rate', 'Kendi hızını ölçtün', 'brush');
-});
-$('farms').addEventListener('toggle', (e) => { if (e.target.open && e.target.matches('.farm')) { const f = FARMS.find((x) => x.id === e.target.dataset.id); advance(f.id, f.name, ICO[f.id]); } }, true);
-$('nerf').addEventListener('change', () => { if (+$('nerf').value >= 25) { shake($('farms')); $('farms').classList.add('hurt'); setTimeout(() => $('farms').classList.remove('hurt'), 450); advance('nerf', 'Nerf yedin!', 'creeper'); } });
-$('reset').onclick = () => { rates = {}; store.set('rates', rates); drawFarms(); drawPlan(); };
-for (const id of ['fq', 'filter', 'sort', 'nerf']) $(id).addEventListener('input', drawFarms);
-
-const saved = store.get('plan', {});
-for (const [k, v] of Object.entries(saved)) if ($('planForm').elements[k]) $('planForm').elements[k].value = v;
-$('planForm').addEventListener('input', drawPlan); $('planForm').addEventListener('change', (e) => xp(e.target)); $('planForm').onsubmit = (e) => e.preventDefault();
 
 const gain = (c, v) => `<td class="num ${v > c ? 'good' : 'bad'}">${v > c ? '+' : ''}${usd(v - c)}</td>`;
 $('crafts').innerHTML = '<thead><tr><th>Malzeme<th>Ürün<th class="num">Maliyet<th class="num">Satış<th class="num">Kâr</thead><tbody>' + D.crafts.filter((c) => !END_CLOSED || !c.in.some(([i]) => END_ITEMS.includes(i))).map((c) => `<tr><td>${c.in.map(qty).join(' + ')} <span class="mute">${esc(c.t)}</span></td><td>${qty(c.out)}</td><td class="num">${usd(c.cost)}</td><td class="num">${usd(c.val)}</td>${gain(c.cost, c.val)}</tr>`).join('') + '</tbody>';
@@ -601,7 +470,7 @@ function drawCalc() {
 }
 $('calc').addEventListener('input', drawCalc); $('calc').onsubmit = (e) => e.preventDefault();
 
-drawCards(); drawPlan(); drawFarms(); drawPrices(); drawCalc(); reveal(); if (who) drawFor(who);
+drawCards(); drawPrices(); drawCalc(); reveal(); if (who) drawFor(who);
 route();
 </script>
 </body>
