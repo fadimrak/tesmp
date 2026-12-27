@@ -45,6 +45,8 @@ const mn = cevir([mt('1', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Par
 assert.deepEqual(mn, { t: '5', l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
 const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
 assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100 && !Number.isNaN(Date.parse(menu.t)), 'menü dosyası bozuk');
+// Oyunun kuralı: bu bitkilerde her ürün 1 kemik tozu yer
+for (const id of ['damla-yapragi', 'parlayan-meyve', 'sarkan-yosun']) { const d = DESIGNS.find((x) => x.id === id); assert.equal(d.cost.find(([i]) => i === 'bone_meal')[1], d.out[0][1], id); }
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
