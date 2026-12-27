@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "tesmp_siralama",
+  "version": "1.0.0",
+  "name": "TeSMP Sıralama Okuyucu",
+  "description": "/leaderboard menüsünü sen açtığında ekrandaki yazıları bilgisayarındaki siralama.jsonl dosyasına kaydeder. Tıklamaz, komut yazmaz, sunucuya veya internete bir şey göndermez.",
+  "authors": ["fadimrak"],
+  "environment": "client",
+  "entrypoints": { "client": ["xyz.fadimrak.siralama.Siralama"] },
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.4", "fabric-lifecycle-events-v1": "*" }
+}

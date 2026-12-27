@@ -24,7 +24,8 @@ export default {
     const name = new URL(req.url).pathname.slice(1);
     // ponytail: list() tek seferde en çok 1000 ad verir, liste oraya yaklaşırsa cursor ekle
     if (name === 'ilk-100') return send(200, (await env.ADLAR.list()).keys.map((k) => k.name));
-    if (!/^\w{2,16}$/.test(name)) return send(400, { error: 'name' });
+    if (!/^\.?\w{2,16}$/.test(name)) // Bedrock adları noktayla başlar
+      return send(400, { error: 'name' });
     try {
       // Kaynak dakikada bir yenileniyor, daha sık sormanın anlamı yok
       const r = await fetch(`https://tesmp.net/oyuncu/${name}`, { cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 60, 404: 60, '500-599': 0 } }, signal: AbortSignal.timeout(10000) });
