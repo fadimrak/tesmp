@@ -483,6 +483,8 @@ export const kemik = (d, P) => {
   const n = (d.cost ?? []).reduce((a, [i, q]) => a + (i === 'bone_block' ? q : i === 'bone_meal' ? q / 9 : 0), 0);
   return n && { n, sinir: net(d, P) / n + PAZAR.bone_block, az: net(d, P) < gross(d, P) / 4 };
 };
+// Adedi envanterde sayılacak biçime çevirir: çift sandık, yığın, tane. s: yığın boyu
+export const parca = (n, s = 64) => [[Math.floor(n / s / 54), 'çift sandık'], [Math.floor(n / s) % 54, 'yığın'], [n % s, 'tane']].filter(([k]) => k).map((x) => x.join(' ')).join(', ');
 // Saatlik ürünün doldurduğu çift sandık. yigin: eşya kimliğinden yığın boyu
 export const sandik = (d, yigin) => d.out.reduce((a, [i, q]) => a + q / yigin(i), 0) / 54;
 

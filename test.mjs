@@ -1,7 +1,7 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, PAZAR } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, PAZAR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
@@ -21,12 +21,12 @@ for (const d of DESIGNS) {
   for (const x of d.v) assert.match(x[0], /^[\w-]{11}$/, d.id); for (const x of d.r) assert.equal(new URL(x[1]).protocol, 'https:', d.id);
 }
 // 3D modeller: her farmın dosyası var, blokları tanınıyor, adları Türkçe, ağı kuruluyor
-const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik } = await import('./3d/bloklar.js'), { litematic } = await import('./3d/sema.js'), { gunzipSync } = await import('node:zlib'), { names } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
+const { coz, orgu } = await import('./3d/goster.js'), { blok, adi, varlik, sayilir } = await import('./3d/bloklar.js'), { litematic } = await import('./3d/sema.js'), { gunzipSync } = await import('node:zlib'), { names } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 assert.deepEqual(fs.readdirSync(new URL('./3d/m/', import.meta.url)).sort(), DESIGNS.map((d) => d.id + '.bin').sort());
 for (const { id } of DESIGNS) {
   const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), [w, h, d] = m.b, B = [undefined, ...m.p.map((s) => blok(s))];
   assert.equal(m.h.length, w * h * d, id); assert(m.h.every((i) => i <= m.p.length), id); assert(['sema', 'video', 'benzer', 'tarif', 'kendi'].includes(m.t) && (m.y || m.t === 'kendi'), `${id}: tasarımcı`);
-  for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
+  for (const s of m.p) { assert(!blok(s).bilinmiyor, `${id}: ${s}`); assert(!/_|undefined/.test(adi(s, names)), `${id}: ${s} adı ${adi(s, names)}`); assert(!sayilir(s) || !/^[a-z]+( [a-z]+)+$/.test(adi(s, names)), `${id}: ${s} adı Türkçe değil`); } for (const v of m.v ?? []) varlik(v[0], v[4]);
   const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
 }
 // Şema dosyası: bloklar Litematica'nın okuduğu sırayla geri okununca modelle aynı çıkmalı
@@ -52,6 +52,7 @@ assert.deepEqual([tk.n, tk.sinir, tk.az], [10, 9, true]); assert.equal(kemik({ o
 // Toz ayarı: kendi üretince (blok 0$) toz masrafı kalkar ama zarar sınırı değişmez, pahalı blokta farm zarara geçer
 const eski = { ...PAZAR }; Object.assign(PAZAR, { bone_block: 0, bone_meal: 0 }); assert.deepEqual([net(tz, tp), kemik(tz, tp).sinir, kemik(tz, tp).az], [90, 9, false]);
 Object.assign(PAZAR, { bone_block: 10, bone_meal: 10 / 9 }); assert.equal(Math.round(net(tz, tp)), -10); Object.assign(PAZAR, eski);
+assert.deepEqual([parca(6987), parca(64), parca(33, 16), parca(3456), parca(5)], ['2 çift sandık, 1 yığın, 11 tane', '1 yığın', '2 yığın, 1 tane', '1 çift sandık', '5 tane']);
 // Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
 for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
 for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);

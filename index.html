@@ -49,10 +49,10 @@ body.inner #hero{display:none}
 .panel{padding:20px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 3' shape-rendering='crispEdges'><path fill='%23eef5ff' d='M0 0h24v1H0zM1 1h5v1H1zM9 1h3v1H9zM15 1h7v1h-7zM2 2h2v1H2zM17 2h3v1h-3z'/></svg>") 0 4px/96px 12px repeat-x,var(--card)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 label{display:grid;gap:8px;color:var(--mute);align-content:start}
-input,select,button{font:inherit;color:#fff;border-radius:0;min-height:44px;width:100%;border:0}
-input{background:#000;padding:8px 12px;box-shadow:inset 0 0 0 2px #a0a0a0}
-input:focus{outline:0;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff}
-input::placeholder{color:#9a9a9a}
+input,select,button,textarea{font:inherit;color:#fff;border-radius:0;min-height:44px;width:100%;border:0}
+input,textarea{background:#000;padding:8px 12px;box-shadow:inset 0 0 0 2px #a0a0a0}
+input:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff}
+input::placeholder,textarea::placeholder{color:#9a9a9a}
 .dugme{display:inline-block;color:#fff;text-decoration:none;min-height:44px}
 select,button,.dugme{appearance:none;cursor:pointer;background:#666a73;padding:8px 14px;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #000;text-shadow:2px 2px 0 #333;transition:background .12s steps(2)}
 select{padding-right:36px;background:#666a73 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'><path fill='white' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/></svg>") no-repeat right 12px center/14px 8px}
@@ -161,6 +161,8 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 .sahne output{position:absolute;left:10px;right:10px;bottom:66px;pointer-events:none;font-size:15px;line-height:1.35;text-shadow:2px 2px 0 #000}.sahne .kat{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:8px 10px;background:#0e0f12}.sahne .kat label{display:flex;flex:1;align-items:center;gap:12px;min-width:0;white-space:nowrap}.sahne .kat b{color:#fff}.sahne .kat input{flex:1;min-width:0;padding:0;background:none;box-shadow:none;accent-color:#6cc51f}
 .sahne .bos{display:grid;place-items:center;height:100%;margin:0;padding:16px;text-align:center}#model>.mute,#model>.warn{margin:10px 0 0}#model>button,#model>.dugme{width:auto;margin:14px 0 2px}#design details{margin-top:10px}#design summary{width:fit-content;padding:10px 0;cursor:pointer}#design summary::marker{color:var(--xp)}#design details ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px}.cols ol,.cols ul{margin:0;padding-left:26px}.cols li{margin-bottom:8px}
+#yorum{margin:26px 0 0;padding:0}#yorum ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}#yorum li{margin:0;padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b;overflow-wrap:anywhere}#yorum li div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}#yorum li p{margin:6px 0 0;white-space:pre-line}#yorum li button{width:auto;min-height:32px;margin-left:auto;padding:2px 12px;font-size:16px}#yorum form{display:grid;gap:14px;max-width:560px;margin-top:18px}#yorum form p{margin:0}#yorum textarea{resize:vertical}#yorum button:disabled{opacity:.6}
+#design #takip ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#takip li{flex-wrap:nowrap;align-items:center}#takip li .num{flex:0 1 auto;max-width:52%;white-space:normal;text-align:right}#takip small{display:block;font-size:16px}#takip label{display:flex;flex:1;min-width:0;align-items:center;gap:10px;color:inherit;cursor:pointer}#takip input{flex:none;appearance:auto;width:20px;height:20px;min-height:0;margin:0;padding:0;box-shadow:none;accent-color:#5aa81e}#takip li:has(:checked){opacity:.55;text-decoration:line-through}#takip button{width:auto;margin-top:14px}#takip button[hidden]{display:none}
 .sum{display:grid;gap:8px;margin:0;padding:0!important;list-style:none}.sum li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin:0;padding-bottom:8px;border-bottom:2px solid var(--lo)}.sum b{margin-left:auto}
 .pro li::marker{content:"+  ";color:var(--good)}.con li::marker{content:"-  ";color:var(--bad)}.near{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:12px;border-top:4px solid var(--lo)}.near a{display:inline-flex;align-items:center;min-height:44px}.near a:last-child{margin-left:auto;text-align:right}
 
@@ -332,7 +334,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -451,6 +453,46 @@ dlg.addEventListener('click', (e) => {
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
 const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, hataları olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifine bakarak kuruldu, hataları olabilir. Tasarım: ', kendi: 'Bu sitenin kendi çizimi, oyunda denenmedi.' };
+// Yorumlar: yazan kendi yorumunu, ?yonetici ile şifresini giren site sahibi hepsini silebilir
+if (new URLSearchParams(location.search).has('yonetici')) store.set('yonetici', prompt('Yönetici şifresi (çıkmak için boş bırak)') ?? '');
+async function yorumlar(id) {
+  const kutu = $('design').querySelector('#yorum'), ul = kutu.querySelector('ul'), form = kutu.querySelector('form'), msg = form.querySelector('p'), dugme = form.querySelector('button');
+  const iste = async (yol, o) => { const r = await fetch(PLAYER_API + 'yorum/' + yol, { ...o, signal: AbortSignal.timeout(15000) }), v = await r.json().catch(() => ({})); if (!r.ok) throw Error(v.hata ?? 'Şu an bağlanılamıyor, sonra tekrar dene.'); return v; };
+  const de = (e) => { msg.className = 'warn'; msg.textContent = e.name === 'Error' ? e.message : 'Şu an bağlanılamıyor, sonra tekrar dene.'; };
+  let L = [];
+  const ciz = () => {
+    const benim = store.get('yorum', {}), yonetici = store.get('yonetici', '');
+    ul.innerHTML = L.map((y) => `<li><div><b>${esc(y.ad)}</b> <span class="mute">${new Date(y.t).toLocaleDateString('tr-TR')}</span>${benim[y.id] || yonetici ? `<button type="button" data-sil="${+y.id}">Sil</button>` : ''}</div><p>${esc(y.metin)}</p></li>`).join('') || '<li class="mute">Henüz yorum yok. İlk yazan sen ol.</li>';
+  };
+  ul.onclick = async (e) => {
+    const no = e.target.dataset.sil; if (!no || !confirm('Yorum silinsin mi?')) return;
+    try { await iste(no, { method: 'DELETE', headers: { 'X-Anahtar': store.get('yorum', {})[no] ?? store.get('yonetici', '') } }); L = L.filter((y) => y.id != no); ciz(); } catch (h) { de(h); }
+  };
+  form.onsubmit = async (e) => {
+    e.preventDefault(); dugme.disabled = true; msg.className = 'mute'; msg.textContent = 'Gönderiliyor…';
+    try {
+      const { anahtar, ...y } = await iste(id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      store.set('yorum', { ...store.get('yorum', {}), [y.id]: anahtar }); L.unshift(y); ciz(); form.metin.value = ''; msg.className = 'good'; msg.textContent = 'Yorumun yayınlandı.';
+    } catch (h) { de(h); }
+    dugme.disabled = false;
+  };
+  ul.innerHTML = '<li class="mute">Yorumlar yükleniyor…</li>';
+  try { L = await iste(id); ciz(); } catch { ul.innerHTML = '<li class="mute">Yorumlar şu an yüklenemiyor.</li>'; }
+}
+// Malzeme takibi: işaretler farm başına tarayıcıda saklanır
+function takip(id, L) {
+  const kutu = $('design').querySelector('#takip'), liste = kutu.querySelector('ul'), var_ = new Set(store.get('malzeme', {})[id]);
+  const ozet = () => {
+    const kalan = L.filter(([ad]) => !var_.has(ad)), yer = kalan.reduce((a, [ad, n, can]) => a + (can ? 0 : n / (yigin.get(ad) ?? 64) / 54), 0);
+    kutu.querySelector('summary').textContent = `Malzeme takibi: ${kalan.length ? `${L.length - kalan.length}/${L.length} çeşit toplandı, kalan ${yer < 1 ? '1 çift sandığa sığar' : `yaklaşık ${nf(0).format(Math.ceil(yer))} çift sandık`}` : 'hepsi toplandı'}`;
+    kutu.querySelector('button').hidden = !var_.size;
+  };
+  const ciz = () => { liste.innerHTML = L.map(([ad, n, can]) => { const s = can ? 1 : yigin.get(ad) ?? 64; return `<li><label><input type="checkbox" value="${esc(ad)}"${var_.has(ad) ? ' checked' : ''}>${esc(ad)}</label><span class="num">${nf(0).format(n)}${s > 1 && n > s ? `<small class="mute">${parca(n, s)}</small>` : ''}</span></li>`; }).join(''); ozet(); };
+  const kaydet = () => { const h = store.get('malzeme', {}); if (var_.size) h[id] = [...var_]; else delete h[id]; store.set('malzeme', h); };
+  liste.onchange = ({ target: k }) => { var_[k.checked ? 'add' : 'delete'](k.value); kaydet(); ozet(); };
+  kutu.querySelector('button').onclick = () => { var_.clear(); kaydet(); ciz(); };
+  ciz();
+}
 async function model3d(id) {
   const s = ++sira3d; kapat3d?.(); kapat3d = null; if (!id) return;
   const kutu = $('design').querySelector('#model'), sahne = kutu.firstElementChild;
@@ -462,7 +504,8 @@ async function model3d(id) {
     const bire = BIREBIR.includes(id), sema = SEMA[id] ? `<a class="dugme" href="${SEMA[id]}" target="_blank" rel="noopener">${t === 'benzer' ? 'Benzer tasarımın şemasını indir' : 'Orijinal şemayı indir'}</a><p class="mute">Tasarımcının kendi dosyası, Litematica moduyla açılır.${id === 'mob-pirozom' ? ' İçinde yalnızca mob farmı var, Pirozom bölümü yok.' : ''} Yönünü çevirme, dosyada chunk sınırı işaretliyse ona hizala.</p>`
       : bire ? '<button type="button">Şemayı indir (.litematic)</button><p class="mute">Bloklar asıl dosyayla birebir aynı, Litematica moduyla açılır. Filtre eşyaları, köylüler, hayvanlar ve vagonlar içinde yok, onları videoya ya da kaynağa bakarak koy.</p>'
       : `<p class="warn">Bu model fikir vermek için, ${t === 'sema' ? 'farmın tamamını göstermiyor' : 'oyunda denenmedi'}. O yüzden şemasını vermiyoruz, kurarken karttaki videoyu ya da kaynağı izle.</p>`;
-    sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p>${sema}<details><summary>Modeldeki bloklar (${a.cesit} çeşit)</summary><ul class="sum">${a.liste}</ul></details>`);
+    sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p>${sema}<details id="takip"><summary></summary><p class="mute">Topladığını işaretle, tarayıcın hatırlar.${t === 'sema' ? '' : ' Liste 3D modelden sayıldı, yaklaşıktır.'}</p><ul class="sum"></ul><button type="button">İşaretleri temizle</button></details>`);
+    takip(id, a.bloklar);
     if (bire) kutu.querySelector(':scope>button').onclick = async () => (await import('./3d/sema.js')).indir(a.m, id, DESIGNS.find((q) => q.id === id).name, `${not}\nhttps://tesmp.fadimrak.xyz/#t-${id}`);
   } catch (e) { console.error(e); if (s === sira3d) sahne.innerHTML = '<div class="sahne"><p class="bos">3D model bu cihazda açılamadı.</p></div>'; }
 }
@@ -557,9 +600,9 @@ ${uyarilar(d)}
 ${d.cost ? `<h3>Saatlik gider</h3><ul class="sum">${d.cost.map((o) => line(o, 'bad', { ...P, ...PAZAR })).join('')}<li><span>Kalan</span><b class="num ${net(d, P) < 0 ? 'bad' : 'good'}">${usd(net(d, P))}</b></li></ul><p class="mute" style="margin-top:8px">${d.cost.some(([i]) => i in PAZAR) ? toz === 'uret' ? 'Kemik tozunu kendin ürettiğin için bedava sayıldı.' : `Kemik bloğu ${toz ? 'girdiğin' : 'oyuncuların sattığı'} fiyattan hesaplandı, tanesi ${usd(PAZAR.bone_block)}. Kendin üretirsen ya da ucuza bulursan kalan artar.` : 'Gider, sunucunun satış fiyatından sayıldı. Daha pahalıya alırsan kalan azalır.'}</p>` : ''}
 ${d.mal ? `<h3>Malzemeler</h3><ul class="sum">${d.mal.map(([t, q]) => `<li><span>${esc(t)}</span><b class="num">${nf(0).format(q)}</b></li>`).join('')}</ul>` : ''}
 <h3>Artıları</h3><ul class="pro">${li(d.arti)}</ul><h3>Eksileri</h3><ul class="con">${li(d.eksi)}</ul></div></div>
-<div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
+<section id="yorum"><h3>Yorumlar</h3><ul></ul><form><label>Oyuncu adın<input name="ad" required maxlength="17" pattern="\\.?\\w{2,16}" autocomplete="off" value="${esc(store.get('player', ''))}"></label><label>Yorumun<textarea name="metin" required minlength="3" maxlength="400" rows="3" placeholder="Kurduysan nasıl çalıştığını yaz"></textarea></label><input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" hidden><button>Yorumu gönder</button><p class="mute" aria-live="polite">Yorumlar herkese görünür, adlar doğrulanmaz.</p></form></section><div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
   if (!dlg.open) dlg.showModal();
-  dlg.scrollTop = 0; model3d(d.id);
+  dlg.scrollTop = 0; model3d(d.id); yorumlar(d.id);
 }
 
 const gain = (c, v) => `<td class="num ${v > c ? 'good' : 'bad'}">${v > c ? '+' : ''}${usd(v - c)}</td>`;

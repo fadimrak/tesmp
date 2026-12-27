@@ -67,7 +67,6 @@ const VS = 'precision highp float;in vec3 position;in vec4 t;uniform mat4 projec
 const FS = 'precision highp float;precision highp sampler2DArray;uniform sampler2DArray s;uniform float k;in vec4 q;out vec4 c;void main(){vec4 t=texture(s,q.xyz);if(t.a<k)discard;c=vec4(min(t.rgb*q.w,1.),k>.2?1.:t.a);}';
 let R = null; // tek çizici: her farmda yeniden kurulursa tarayıcı WebGL bağlamı sınırına takılır
 const cizici = () => (R ??= new T.WebGLRenderer({ antialias: true, alpha: true }));
-const tane = (n) => n.toLocaleString('tr-TR') + (n > 64 ? ` <span class="mute">(${Math.floor(n / 64)}×64${n % 64 ? ' + ' + n % 64 : ''})</span>` : '');
 
 export async function ac(kutu, id, names) {
   const m = await yukle(id); if (!kutu.isConnected) return {};
@@ -141,8 +140,8 @@ export async function ac(kutu, id, names) {
 
   // Blok listesi modelin kendisinden sayılır
   const say = new Map(); for (const i of m.h) if (i && sayilir(m.p[i - 1])) say.set(adlar[i - 1], (say.get(adlar[i - 1]) ?? 0) + 1);
-  const L = [...say].sort((a, b) => b[1] - a[1]);
-  return { m, liste: L.map(([a, n]) => `<li><span>${a}</span><span class="num">${tane(n)}</span></li>`).join(''), cesit: L.length, kapat() {
+  const can = new Map(); for (const [ad] of m.v ?? []) if (/minecart|boat|raft|fox|armadillo|bee|villager|sheep|chicken/.test(ad)) can.set(varlik(ad).ad, (can.get(varlik(ad).ad) ?? 0) + 1); // canlılar ve araçlar da malzeme, ama yığılmaz
+  return { m, bloklar: [...[...say].sort((a, b) => b[1] - a[1]), ...[...can].map((x) => [...x, 1])], kapat() {
     canli = false; cancelAnimationFrame(raf); goz.disconnect(); ctl.dispose(); son.abort(); for (const g of depo.values()) for (const q of g) q?.geometry.dispose(); mat.forEach((q) => q.dispose()); tex.dispose(); izgara.geometry.dispose(); cerceve.geometry.dispose(); cv.remove();
   } };
 }
