@@ -15,13 +15,15 @@ jobs:
         with: { node-version: 22 }
       # Çekme başarısızsa eldeki fiyatlarla yayına devam
       - run: node update.mjs || echo "::warning::Fiyatlar çekilemedi, eski veri kullanılıyor"
+      # Sıralama yalnızca yayına girer, depoya geri yazılmaz
+      - run: node siralama.mjs || echo "::warning::Sıralama çekilemedi, depodaki eski veri kullanılıyor"
       - run: node test.mjs
       - run: |
           git diff --quiet data.json && exit 0
           git config user.name "$GITHUB_REPOSITORY_OWNER"
           git config user.email "$GITHUB_REPOSITORY_OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
           git commit -m "Fiyatlar güncellendi" data.json && git push
-      - run: mkdir _site && cp index.html *.js data.json logo.png *.woff minecraft-font-LICENSE.txt _site/ && cp -r 3d _site/
+      - run: mkdir _site && cp index.html *.js data.json siralama.json logo.png *.woff minecraft-font-LICENSE.txt _site/ && cp -r 3d _site/
       # Tarayıcı eski .js dosyasını yeni sayfayla karıştırmasın: her yayında yeni adres
       - run: |
           sed -i -E "s#from '\./(farms|fx)\.js'#from './\1.js?v=$GITHUB_SHA'#" _site/index.html

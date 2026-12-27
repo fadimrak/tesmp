@@ -10,6 +10,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 // ---- 8x8 piksel ikonlar ----
 const PAL = { k: '#17151c', w: '#ffffff', g: '#c4c4c4', d: '#777b82', o: '#ff8a2b', O: '#b9501a', y: '#ffd84a', Y: '#c98f1e', r: '#e8503f', e: '#3fe06f', E: '#178a43', b: '#58f0dd', B: '#1d9c95', n: '#a06a3c', N: '#613d22', p: '#b06bea', P: '#3b2557', s: '#efe3c6', S: '#c9b88f' };
 const ART = {
+  crown: '........y..yy..yyy.yy.yyyyyyyyyyyryybyryyyyyyyyyYYYYYYYY........',
   star: '...ww......ww....wwyyww.wwyyyyww.wwyyww...wyyw...ww..ww..w....w.',
   elytra: '.p....p.ppp..ppppPp..pPppPppppPppPp..pPp.pp..pp..p....p.........',
   block: 'PPPPPPPPPkPPpPPkPPPkPPPPPpPPPPkPPPPPkPPPPkPPPPpPPPpPkPPPPPPPPPPP',

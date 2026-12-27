@@ -130,7 +130,8 @@ nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-botto
 .stat{--c:var(--lo);position:relative;grid-column:span 2;padding:14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b}
 .stat dt{color:var(--mute);font-size:16px}.stat dd{margin:4px 0 0;font-size:25px;line-height:1.3;color:var(--v,#fff);text-shadow:3px 3px 0 #000}
 .stat.top{border-top:4px solid var(--c)}.stat.top .ico{position:absolute;right:12px;top:12px}
-.stat.side{grid-column:span 3;border-left:4px solid var(--c);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.stat.side .slot{grid-row:span 2}
+.stat.side{grid-column:span 3;border-left:4px solid var(--c);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.stat.side .slot{grid-row:span 3}.stat .sira{margin-top:2px;font-size:15px;color:var(--warn);text-shadow:none}
+#lb td{vertical-align:middle}#lb td:first-child{width:1%;font-size:22px;color:var(--c,var(--mute));white-space:nowrap}#lb .kim{display:flex;align-items:center;gap:12px;min-height:44px;overflow-wrap:anywhere}#lb img{flex:none;width:36px;height:36px}
 .win{padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b}.win>div:first-child,.seen{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 .meter{height:12px;margin-top:8px;background:linear-gradient(90deg,#3fae3f var(--w),#8c1d1d 0);position:relative}.meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#0e0f15 calc(10% - 3px) 10%)}
 .seen{padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b;color:#d5d7de}
@@ -180,6 +181,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
  .sahne{height:min(380px,56dvh)}.sahne .kat label{flex-wrap:wrap;gap:0 10px}.sahne .kat input{flex-basis:100%}.sahne output{bottom:88px}
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
+ #lb th,#lb td{padding:8px 6px;font-size:16px}#lb td:first-child{font-size:17px}#lb .kim{min-width:120px;gap:8px}#lb img{width:28px;height:28px}
  .title{padding-top:24px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
 }
 @media(max-width:350px){.title>img{display:none}}
@@ -191,7 +193,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <div id="toast" role="status"></div>
 <header id="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="title"><img src="logo.png" alt="" width="256" height="256"><div><h1>TeSMP'de şu an ne farmlamalısın?</h1><button id="splash" type="button">Reçine nerflendi!</button></div></div></header>
 <nav aria-label="Bölümler"><div id="itemname" aria-hidden="true"></div><div id="level" aria-hidden="true">1</div><div class="xp" aria-hidden="true"><div id="xpbar"></div></div><div class="hotbar">
-<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a>
+<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a><a href="#siralama" data-ico="crown"><span>Sıralama</span></a>
 <div id="selector"></div></div></nav>
 <main>
 <p class="mute" id="status">Fiyatlar yükleniyor…</p>
@@ -295,6 +297,16 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <div id="forPlayer"></div>
 </section>
 </div>
+
+<div class="view" hidden>
+<section id="siralama">
+<h2>Sıralamalar</h2>
+<p class="mute" id="lbNot">Sıralama yükleniyor…</p>
+<div id="lbTur" class="chips" role="group" aria-label="Sıralama türü"></div>
+<div class="scroll"><table id="lb"></table></div>
+<p class="mute" style="margin-top:14px">Sıra numarası sunucunun kendi sıralamasıdır. Numara atlıyorsa aradaki oyuncu henüz listemizde yok. Kendi sıranı <a href="#oyuncu">oyuncu kartında</a> görürsün.</p>
+</section>
+</div>
 </main>
 <dialog id="design" aria-labelledby="dname"></dialog>
 <div class="walk" aria-hidden="true"><div id="chicken"></div></div>
@@ -328,15 +340,16 @@ const ago = (iso) => {
 };
 function playerCard(p) {
   const int = (n) => nf(0).format(n), fights = p.kills + p.deaths, win = fights ? p.kills / fights * 100 : 0, min = p.playtime_seconds / 60 | 0;
-  const top = (t, v, ico, c, col) => `<div class="stat top" style="--c:${c};--v:${col}"><dt>${t}</dt><dd class="num">${v}</dd>${img(ico)}</div>`;
-  const side = (t, v, ico, c) => `<div class="stat side" style="--c:${c}"><span class="slot">${img(ico)}</span><dt>${t}</dt><dd class="num">${v}</dd></div>`;
+  const sira = (k) => p.places?.[k] ? `<dd class="sira">${int(p.places[k])}. sıra</dd>` : '';
+  const top = (t, v, ico, c, col, k) => `<div class="stat top" style="--c:${c};--v:${col}"><dt>${t}</dt><dd class="num">${v}</dd>${sira(k)}${img(ico)}</div>`;
+  const side = (t, v, ico, c, k) => `<div class="stat side" style="--c:${c}"><span class="slot">${img(ico)}</span><dt>${t}</dt><dd class="num">${v}</dd>${sira(k)}</div>`;
   return `<article class="pcard"><div class="stage"><img src="https://tesmp.net/kafa/${encodeURIComponent(p.uuid)}/180?view=body" alt="${esc(p.name)} karakteri" width="150" height="360" referrerpolicy="no-referrer">
 <svg viewBox="0 0 240 130" aria-hidden="true"><path fill="#363b49" d="M120 20 240 75 120 130 0 75z"/><path fill="#1d212b" d="M0 65 120 120 240 65V75L120 130 0 75z"/><path fill="#2b303c" d="M36 42 120 80 204 42V62L120 100 36 62z"/><path fill="#3fae3f" d="M36 40 120 78 204 40V48L120 86 36 48z"/><path fill="#5f5" d="M120 2 204 40 120 78 36 40z"/><path fill="#454b5b" d="M120 9 189 40 120 71 51 40z"/></svg>
 <span class="state${p.online ? ' on' : ''}">${p.online ? 'Çevrimiçi' : 'Çevrimdışı'}</span></div>
 <div class="pinfo"><div class="phead"><span class="tag">${esc(p.rank ?? 'Oyuncu')}</span><a class="tag site" href="https://tesmp.net/oyuncu/${encodeURIComponent(p.name)}" ${ext}>tesmp.net</a><h3>${esc(p.name)}</h3></div>
-<dl>${top('Öldürme', int(p.kills), 'sword', '#ff6a5c', '#ff9d94')}${top('Ölüm', int(p.deaths), 'skull', '#a08aff', '#d3caff')}${top('KDR', p.kdr.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 'star', '#ffd84a', '#ffe680')}</dl>
+<dl>${top('Öldürme', int(p.kills), 'sword', '#ff6a5c', '#ff9d94', 'kills')}${top('Ölüm', int(p.deaths), 'skull', '#a08aff', '#d3caff', 'deaths')}${top('KDR', p.kdr.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 'star', '#ffd84a', '#ffe680')}</dl>
 <div class="win"><div><span class="mute">PvP başarı oranı</span><span class="good">${fights ? '%' + int(win) : 'Çatışma yok'} (${int(p.kills)}K / ${int(p.deaths)}Ö)</span></div><div class="meter" style="--w:${fights ? win.toFixed(1) : 0}%${fights ? '' : ';filter:grayscale(1)'}"></div></div>
-<dl>${side('Oyun süresi', `${int(min / 60 | 0)}sa ${min % 60}dk`, 'clock', '#ffd84a')}${side('Mob öldürme', int(p.mobs_killed), 'creeper', '#3fe06f')}${side('Kırılan blok', int(p.blocks_broken), 'pick', '#46b8ff')}${side('Koyulan blok', int(p.blocks_placed), 'grass', '#ff9a2b')}</dl>
+<dl>${side('Oyun süresi', `${int(min / 60 | 0)}sa ${min % 60}dk`, 'clock', '#ffd84a', 'playtime')}${side('Mob öldürme', int(p.mobs_killed), 'creeper', '#3fe06f', 'mobs-killed')}${side('Kırılan blok', int(p.blocks_broken), 'pick', '#46b8ff', 'blocks-broken')}${side('Koyulan blok', int(p.blocks_placed), 'grass', '#ff9a2b', 'blocks-placed')}</dl>
 <div class="seen"><span>İlk giriş: ${new Date(p.first_seen_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' })}</span><span>Son görülme: ${p.online ? 'şu an oyunda' : ago(p.last_seen_at)}</span></div></div></article>`;
 }
 let ask = 0, who; // who: kartı açık oyuncu, fiyatlar geç gelirse öneri sonradan çizilir
@@ -366,6 +379,25 @@ $('playerForm').onsubmit = async (e) => {
 };
 const linked = new URLSearchParams(location.search).get('oyuncu');
 let asked = linked ?? store.get('player', '');
+
+// ---- Sıralama: siralama.mjs'in açık profillerden topladığı veri ----
+const SIRA = { playtime: 'Oyun süresi', kills: 'Öldürme', deaths: 'Ölüm', 'mobs-killed': 'Mob öldürme', 'blocks-broken': 'Kırılan blok', 'blocks-placed': 'Koyulan blok' };
+(async () => {
+  const r = await fetch('./siralama.json', { cache: 'no-cache' }); if (!r.ok) throw r.status;
+  const S = await r.json(), int = (n) => nf(0).format(n);
+  const ciz = (k) => {
+    const l = S.l.filter((p) => p.s[k]).sort((a, b) => a.s[k][0] - b.s[k][0]).slice(0, 25);
+    for (const b of $('lbTur').children) b.setAttribute('aria-pressed', b.dataset.k === k);
+    $('lbNot').textContent = `Sunucudaki ${int(S.toplam[k] ?? l.length)} oyuncu arasında. Son yenileme: ${ago(S.t)}.`;
+    $('lb').innerHTML = `<thead><tr><th scope="col">Sıra</th><th scope="col">Oyuncu</th><th scope="col" style="text-align:right">${SIRA[k]}</th></tr></thead><tbody>${l.map(({ ad, uuid, takim, s: { [k]: [n, v] } }) => {
+      const kart = /^\w{2,16}$/.test(ad); // Bedrock adları noktayla başlar, kartımız onları açamaz
+      return `<tr${n < 4 ? ` style="--c:${['#ffd84a', '#d5d7de', '#e08a4a'][n - 1]}"` : ''}><td>${int(n)}.</td><td><span class="kim"><img src="https://tesmp.net/kafa/${encodeURIComponent(uuid)}/48?view=face" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span><a ${kart ? `href="?oyuncu=${ad}#oyuncu"` : `href="https://tesmp.net/oyuncu/${encodeURIComponent(ad)}" ${ext}`}>${esc(ad)}</a>${takim ? ` <span class="mute">${esc(takim)}</span>` : ''}</span></span></td><td class="num">${k === 'playtime' ? int(v / 3600) + ' saat' : int(v)}</td></tr>`;
+    }).join('')}</tbody>`;
+  };
+  $('lbTur').innerHTML = Object.entries(SIRA).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
+  $('lbTur').onclick = (e) => e.target.dataset.k && ciz(e.target.dataset.k);
+  ciz('playtime');
+})().catch((e) => { console.error(e); $('lbNot').textContent = 'Sıralama yüklenemedi. Sayfayı yenile.'; });
 
 // ---- Sekmeler: adresteki #bölüm hangi sekmedeyse o açılır ----
 let D, view;

@@ -34,6 +34,11 @@ for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
   const L = Array.from({ length: u.readInt32BE(o) }, (_, i) => u.readBigUInt64BE(o + 4 + i * 8)); assert.equal(L.length, Math.ceil(m.h.length * Number(bit) / 64), id);
   assert(m.h.every((v, i) => { const k = BigInt(i) * bit, j = Number(k >> 6n); return Number(((L[j + 1] ?? 0n) << 64n | L[j]) >> (k & 63n) & (1n << bit) - 1n) === v; }), id + ': şema modelden farklı');
 }
+// Sıralama: sunucuda sırası olmayan alan atlanır, dosyadaki her kayıt çizilebilir olmalı
+const { satir, ALAN } = await import('./siralama.mjs');
+assert.deepEqual(satir({ name: 'a', uuid: 'u', team: null, kills: 0, deaths: 5, places: { deaths: 2 } }), { ad: 'a', uuid: 'u', takim: undefined, s: { deaths: [2, 5] } });
+const lb = JSON.parse(fs.readFileSync(new URL('./siralama.json', import.meta.url), 'utf8'));
+assert(lb.l.length && !Number.isNaN(Date.parse(lb.t)) && lb.l.every((p) => p.ad && p.uuid && Object.entries(p.s).every(([k, [n, v]]) => ALAN[k] && n > 0 && Number.isFinite(v))), 'sıralama dosyası bozuk');
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
