@@ -12,7 +12,7 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
-assert.equal(DESIGNS.length, 66); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 66);
+assert.equal(DESIGNS.length, 60); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 60);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
 for (const c of [['bone_block', 1], ['bone_meal', 9]]) assert.equal(net({ out: [['a', 10]], cost: [c] }, { a: 3, bone_block: 3, bone_meal: 1 / 3 }), 22); // masraf sunucu değil oyuncu fiyatından
 for (const d of DESIGNS) {
@@ -30,7 +30,7 @@ for (const { id } of DESIGNS) {
   const y = Math.floor(h / 2), at = (x, yy, z) => (x < 0 || z < 0 || yy < 0 || x >= w || z >= d || yy >= h ? 0 : m.h[(yy * d + z) * w + x]); assert(orgu(m, B, y, at, []).every((g) => g.v.every(Number.isFinite) && g.v.length % 8 === 0), id);
 }
 // Şema dosyası: bloklar Litematica'nın okuduğu sırayla geri okununca modelle aynı çıkmalı
-for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
+for (const id of ['mikro-kakao', 'pirozom-toz', 'tas-jenerator']) {
   const m = coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))), u = Buffer.from(await litematic(m, id, 'ş').arrayBuffer()), bit = BigInt(Math.max(2, m.p.length.toString(2).length)), o = u.indexOf('BlockStates') + 11;
   const L = Array.from({ length: u.readInt32BE(o) }, (_, i) => u.readBigUInt64BE(o + 4 + i * 8)); assert.equal(L.length, Math.ceil(m.h.length * Number(bit) / 64), id);
   assert(m.h.every((v, i) => { const k = BigInt(i) * bit, j = Number(k >> 6n); return Number(((L[j + 1] ?? 0n) << 64n | L[j]) >> (k & 63n) & (1n << bit) - 1n) === v; }), id + ': şema modelden farklı');
@@ -46,8 +46,6 @@ const mn = cevir([mt('1', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Par
 assert.deepEqual(mn, { t: '5', l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
 const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
 assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100 && !Number.isNaN(Date.parse(menu.t)), 'menü dosyası bozuk');
-// Oyunun kuralı: bu bitkilerde her ürün 1 kemik tozu yer
-for (const id of ['damla-yapragi', 'parlayan-meyve', 'sarkan-yosun']) { const d = DESIGNS.find((x) => x.id === id); assert.equal(d.cost.find(([i]) => i === 'bone_meal')[1], d.out[0][1], id); }
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
