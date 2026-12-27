@@ -11,7 +11,7 @@
 <link rel="preload" href="minecraft.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:MC;src:url(minecraft.woff) format("woff");font-weight:400;font-display:swap}
-:root{color-scheme:dark;--bg:#191a1e;--card:#2b2d34;--sunk:#0e0f12;--hi:#565a66;--lo:#17181c;--line:#454955;--text:#fff;--mute:#b9bcc6;--resin:#ffa040;--good:#5f5;--bad:#ff7b70;--warn:#ffd84a;--xp:#80ff20;
+:root{color-scheme:dark;--bg:#111a28;--card:#232d3d;--sunk:#0b101a;--hi:#4c5f7c;--lo:#111824;--line:#3b4a63;--text:#fff;--mute:#b9bcc6;--resin:#ffa040;--good:#5f5;--bad:#ff7b70;--warn:#ffd84a;--xp:#80ff20;
 --bevel:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),0 0 0 4px #000}
 *{box-sizing:border-box}h1,h2,h3,b,th{font-weight:400}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -31,9 +31,11 @@ a{color:var(--resin);text-underline-offset:4px}
 #particles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;image-rendering:pixelated}
 #torch{position:fixed;left:-450px;top:-450px;width:900px;height:900px;pointer-events:none;transform:translate(50vw,30vh);background:radial-gradient(#ffa04026,#ffa0400d 40%,transparent 68%);will-change:transform;animation:flicker 2.2s steps(5) infinite alternate}
 
+#kisi{position:absolute;top:12px;right:16px;z-index:2;margin:0;padding:4px 12px;font-size:16px;color:#fff;background:#0b1020d9;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #46536b}#kisi::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:var(--good)}
 #hero{position:relative;height:clamp(210px,32vh,270px);overflow:hidden;border-bottom:4px solid #000}
 #scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.title{position:relative;max-width:1120px;margin:auto;padding:34px 20px 0;display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start}
+#hero::before{content:"";position:absolute;inset:0 0 36px;z-index:1;background:linear-gradient(90deg,#060a18b8,#060a1899 52%,transparent 72%)}
+.title{position:relative;z-index:1;max-width:1120px;margin:auto;padding:34px 20px 0;display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start}
 .title>img{flex:none;width:clamp(64px,10vw,112px);height:auto;margin-top:-6px;image-rendering:auto}
 .word{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;animation:drop .5s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*32ms)}
@@ -44,7 +46,7 @@ a{color:var(--resin);text-underline-offset:4px}
 body.inner #hero{display:none}
 
 .panel,.scroll{background:var(--card);box-shadow:var(--bevel)}
-.panel{padding:20px}
+.panel{padding:20px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 3' shape-rendering='crispEdges'><path fill='%23eef5ff' d='M0 0h24v1H0zM1 1h5v1H1zM9 1h3v1H9zM15 1h7v1h-7zM2 2h2v1H2zM17 2h3v1h-3z'/></svg>") 0 4px/96px 12px repeat-x,var(--card)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 label{display:grid;gap:8px;color:var(--mute);align-content:start}
 input,select,button{font:inherit;color:#fff;border-radius:0;min-height:44px;width:100%;border:0}
@@ -135,7 +137,7 @@ nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-botto
 .win{padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b}.win>div:first-child,.seen{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 .meter{height:12px;margin-top:8px;background:linear-gradient(90deg,#3fae3f var(--w),#8c1d1d 0);position:relative}.meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#0e0f15 calc(10% - 3px) 10%)}
 .seen{padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b;color:#d5d7de}
-.walk{position:relative;height:60px;margin-top:80px;border-bottom:12px solid #6b4a2f;box-shadow:inset 0 -8px 0 #6aa84a;overflow:hidden}
+.walk{position:relative;height:60px;margin-top:80px;border-bottom:12px solid #6b4a2f;box-shadow:inset 0 -8px 0 #eef5ff;overflow:hidden}
 #chicken{position:absolute;bottom:8px;left:0;width:100%;pointer-events:none;animation:walk 26s linear infinite}
 #chicken .ico{width:48px;height:48px;pointer-events:auto;cursor:pointer;animation:hop .5s steps(4) infinite}
 footer{padding-top:24px;color:var(--mute)}
@@ -144,7 +146,7 @@ footer{padding-top:24px;color:var(--mute)}
 #best a{padding:9px 12px;font-size:16px;line-height:1.4;color:#fff;text-decoration:none;background:#1c1f29;box-shadow:inset 0 0 0 2px #444956;transition:background .12s steps(2)}#best a:hover{background:#2c3040;box-shadow:inset 0 0 0 2px #fff}#best span{display:block;color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.chips button{width:auto}.chips button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
 .tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
-.card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
+.card{background-position:0 10px;display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
 .card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}
 .card p{color:#d5d7de}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tags span{padding:3px 10px;background:#17181c;box-shadow:inset 0 0 0 2px #454955}
 dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#fff;background:var(--card);box-shadow:inset 0 0 0 4px var(--hi)}dialog[open]{animation:rise .25s steps(6)}dialog::backdrop{background:#000c}
@@ -182,7 +184,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
  #lb th,#lb td{padding:8px 6px;font-size:16px}#lb td:first-child{font-size:17px}#lb .kim{min-width:120px;gap:8px}#lb img{width:28px;height:28px}
- .title{padding-top:24px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
+ .title{padding-top:54px}#hero::before{background:#060a1880}#splash{font-size:15px;margin:14px 0 0 4px;rotate:-3deg}#kisi{top:10px;right:10px;padding:2px 10px;font-size:14px}body.inner main{padding-top:30px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
 }
 @media(max-width:350px){.title>img{display:none}}
 </style>
@@ -191,7 +193,8 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <canvas id="particles" aria-hidden="true"></canvas>
 <div id="torch" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<header id="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="title"><img src="logo.png" alt="" width="256" height="256"><div><h1>TeSMP'de şu an ne farmlamalısın?</h1><button id="splash" type="button">Reçine nerflendi!</button></div></div></header>
+<p id="kisi" hidden><span></span> çevrimiçi</p>
+<header id="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="title"><img src="logo.png" alt="" width="256" height="256"><div><h1>TeSMP'de şu an ne farmlamalısın?</h1><button id="splash" type="button">Fiyatlar brüt fiyatlardır</button></div></div></header>
 <nav aria-label="Bölümler"><div id="itemname" aria-hidden="true"></div><div id="level" aria-hidden="true">1</div><div class="xp" aria-hidden="true"><div id="xpbar"></div></div><div class="hotbar">
 <a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a><a href="#siralama" data-ico="crown"><span>Sıralama</span></a>
 <div id="selector"></div></div></nav>
@@ -311,7 +314,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <dialog id="design" aria-labelledby="dname"></dialog>
 <div class="walk" aria-hidden="true"><div id="chicken"></div></div>
 <footer>
-<p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a> ve <a href="https://tesmp.net/oyuncu">oyuncu profilleri</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a> ve oyunun kendi tarif ve ganimet dosyaları. Sitenin TeSMP ile resmi bir bağı yoktur.</p>
+<p>Kaynaklar: <a href="https://tesmp.net/blog/satis-fiyatlari">TeSMP satış fiyatları</a>, <a href="https://tesmp.net/guncellemeler">güncelleme notları</a> ve <a href="https://tesmp.net/oyuncu">oyuncu profilleri</a>, <a href="https://minecraft.wiki">Minecraft Wiki</a>, çevrimiçi sayısı için <a href="https://mcstatus.io">mcstatus.io</a> ve oyunun kendi tarif ve ganimet dosyaları. Sitenin TeSMP ile resmi bir bağı yoktur.</p>
 <p>Oyuncuların yaptığı bir hayran projesi. Resmi site: <a href="https://tesmp.net">tesmp.net</a></p>
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
@@ -331,6 +334,16 @@ const VILLAGER = { armorer: 'Zırhçı', toolsmith: 'Alet ustası', weaponsmith:
 
 const list = (rows) => rows.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 $('tricks').innerHTML = list(TRICKS); $('traps').innerHTML = list(TRAPS); $('rules').innerHTML = list(RULES);
+
+// Sunucudaki kişi sayısı: herkese açık sunucu durumu, kaynağı dakikada bir yenilenir
+const kisi = async () => {
+  if (document.hidden) return;
+  try {
+    const d = await (await fetch('https://api.mcstatus.io/v2/status/java/play.tesmp.net', { signal: AbortSignal.timeout(10000) })).json();
+    $('kisi').hidden = !d.online; $('kisi').firstChild.textContent = nf(0).format(d.players.online);
+  } catch { $('kisi').hidden = true; } // eski sayıyı güncelmiş gibi gösterme
+};
+kisi(); setInterval(kisi, 60000); document.addEventListener('visibilitychange', kisi);
 
 // Kaynak: tesmp.net oyuncu sayfası, worker/ içindeki aracı üzerinden
 const PLAYER_API = 'https://tesmp-oyuncu.fadimrak.workers.dev/';
