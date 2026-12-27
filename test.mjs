@@ -1,9 +1,10 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, PAZAR } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, shard, PAZAR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
+assert(SPAWNERS.length === 9 && SPAWNERS.every(([, , f]) => f > 0), 'spawnerın shard fiyatı eksik');
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
 assert(list.length > 1000 && crafts.every((c) => c.val > c.cost) && trades.every((t) => t.val > t.cCost && t.cured >= 1));
 // Yinelenen id bağlantıları ve form alanlarını sessizce bozar
@@ -53,6 +54,7 @@ assert.deepEqual([tk.n, tk.sinir, tk.az], [10, 9, true]); assert.equal(kemik({ o
 const eski = { ...PAZAR }; Object.assign(PAZAR, { bone_block: 0, bone_meal: 0 }); assert.deepEqual([net(tz, tp), kemik(tz, tp).sinir, kemik(tz, tp).az], [90, 9, false]);
 Object.assign(PAZAR, { bone_block: 10, bone_meal: 10 / 9 }); assert.equal(Math.round(net(tz, tp)), -10); Object.assign(PAZAR, eski);
 assert.deepEqual([parca(6987), parca(64), parca(33, 16), parca(3456), parca(5)], ['2 çift sandık, 1 yığın, 11 tane', '1 yığın', '2 yığın, 1 tane', '1 çift sandık', '5 tane']);
+assert.deepEqual([shard({ hedef: 1500, hiz: 24, saat: 8 }), shard({ hedef: 1500, elde: 300, hiz: 12, saat: 4 }), shard({ hedef: 1500, elde: 2000, hiz: 12, saat: 5 })], [{ afk: 62.5, gun: 8, ay: 3 }, { afk: 100, gun: 25, ay: 0 }, { afk: 0, gun: 0, ay: 1 }]);
 // Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
 for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
 for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);

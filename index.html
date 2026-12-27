@@ -162,7 +162,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 .sahne .bos{display:grid;place-items:center;height:100%;margin:0;padding:16px;text-align:center}#model>.mute,#model>.warn{margin:10px 0 0}#model>button,#model>.dugme{width:auto;margin:14px 0 2px}#design details{margin-top:10px}#design summary{width:fit-content;padding:10px 0;cursor:pointer}#design summary::marker{color:var(--xp)}#design details ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px}
 .cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px}.cols ol,.cols ul{margin:0;padding-left:26px}.cols li{margin-bottom:8px}
 #yorum{margin:26px 0 0;padding:0}#yorum ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}#yorum li{margin:0;padding:12px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b;overflow-wrap:anywhere}#yorum li div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}#yorum li p{margin:6px 0 0;white-space:pre-line}#yorum li button{width:auto;min-height:32px;margin-left:auto;padding:2px 12px;font-size:16px}#yorum form{display:grid;gap:14px;max-width:560px;margin-top:18px}#yorum form p{margin:0}#yorum textarea{resize:vertical}#yorum button:disabled{opacity:.6}
-#design #takip ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#takip li{flex-wrap:nowrap;align-items:center}#takip li .num{flex:0 1 auto;max-width:52%;white-space:normal;text-align:right}#takip small{display:block;font-size:16px}#takip label{display:flex;flex:1;min-width:0;align-items:center;gap:10px;color:inherit;cursor:pointer}#takip input{flex:none;appearance:auto;width:20px;height:20px;min-height:0;margin:0;padding:0;box-shadow:none;accent-color:#5aa81e}#takip li:has(:checked){opacity:.55;text-decoration:line-through}#takip button{width:auto;margin-top:14px}#takip button[hidden]{display:none}
+#design #takip ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#takip li{flex-wrap:nowrap;align-items:center}#takip li .num{flex:0 1 auto;max-width:52%;white-space:normal;text-align:right}#takip small{display:block;font-size:16px}#takip label,.form .kutucuk{display:flex;flex:1;min-width:0;align-items:center;gap:10px;color:inherit;cursor:pointer}#takip input,.form .kutucuk input{flex:none;appearance:auto;width:20px;height:20px;min-height:0;margin:0;padding:0;box-shadow:none;accent-color:#5aa81e}#takip li:has(:checked){opacity:.55;text-decoration:line-through}#takip button{width:auto;margin-top:14px}#takip button[hidden]{display:none}
 .sum{display:grid;gap:8px;margin:0;padding:0!important;list-style:none}.sum li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin:0;padding-bottom:8px;border-bottom:2px solid var(--lo)}.sum b{margin-left:auto}
 .pro li::marker{content:"+  ";color:var(--good)}.con li::marker{content:"-  ";color:var(--bad)}.near{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:12px;border-top:4px solid var(--lo)}.near a{display:inline-flex;align-items:center;min-height:44px}.near a:last-child{margin-left:auto;text-align:right}
 
@@ -244,7 +244,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 </div>
 
 <div class="view" hidden>
-<p class="subnav"><a href="#fiyat">Fiyat listesi</a><a href="#cevir">Çevirince kâr edenler</a><a href="#hesap">Farm ve spawner hesabı</a></p>
+<p class="subnav"><a href="#fiyat">Fiyat listesi</a><a href="#cevir">Çevirince kâr edenler</a><a href="#hesap">Farm ve spawner hesabı</a><a href="#shard">Shard hesabı</a></p>
 
 <section id="fiyat">
 <h2>Fiyat listesi</h2>
@@ -280,6 +280,22 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <h3 style="margin-top:28px">Hangi spawner daha değerli?</h3>
 <p class="mute">Yaratık başına değer, vanilla ganimet ortalamasıyla hesaplandı. Sunucunun spawnerı farklı verebilir. Son sütun, yukarıdaki maliyet ve süreye göre parasını çıkarması için gereken hız.</p>
 <div class="scroll"><table id="spawners"></table></div>
+</section>
+
+<section id="shard">
+<h2>Shard hesabı</h2>
+<p class="mute">Survival'da boşta dururken de shard gelir: 5 dakikada 1, TE+ varsa 2. Süreni yaz, aşağıda her spawnerı kaç günde alacağın çıkar.</p>
+<form class="panel form" id="shardForm">
+<label>Kaç shard lazım<input name="hedef" type="number" min="1" value="1500" required></label>
+<label>Elindeki shard<input name="elde" type="number" min="0" value="0"></label>
+<label>Günde kaç saat AFK<input name="saat" type="number" min="1" max="24" value="8" required></label>
+<label class="kutucuk"><input name="hiz" type="checkbox" value="24">TE+ var (2 kat shard)</label>
+</form>
+<p id="shardOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
+<p class="uyari">Aynı internetten yalnızca bir hesap shard kazanır, yan hesap süreyi kısaltmaz.</p>
+<h3 style="margin-top:28px">Shardla hangi spawner alınır?</h3>
+<p class="mute">Spawner 30 gün ömürlü, o yüzden 30 günde kaç tane alabildiğin de yazıyor. Son sütun, 1.000 shardlık spawnerın her biri bir yaratık verince düşen ganimetin değeri. Hepsi aynı hızda çalışıyor sayıldı, sunucuda farklı olabilir.</p>
+<div class="scroll"><table id="shardlar"></table></div>
 </section>
 </div>
 
@@ -334,7 +350,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -629,6 +645,15 @@ function drawCalc() {
   const pay = perH > 0 ? v.cost / perH : Infinity;
   $('calcOut').innerHTML = `Saatte <b class="num">${usd(perH)}</b>, ömrü boyunca net <b class="num ${net >= 0 ? 'good' : 'bad'}">${usd(net)}</b>. ` + (pay <= hours ? `Parasını <b class="num">${nf(1).format(pay)}</b> çalışma saatinde çıkarır.` : '<b class="bad">Süresi dolmadan parasını çıkarmaz, alma.</b>');
 }
+function drawShard() {
+  const v = { hiz: 12, ...Object.fromEntries([...new FormData($('shardForm'))].map(([k, x]) => [k, +x])) }, b = (x, m = 0) => `<b class="num">${nf(m).format(x)}</b>`;
+  if (!(v.hedef > 0 && v.saat > 0 && v.saat <= 24)) { $('shardOut').textContent = 'Shard miktarını ve 24 saati geçmeyen günlük süreyi yaz.'; return; }
+  const { afk, gun } = shard(v);
+  $('shardOut').innerHTML = afk ? `Saatte ${b(v.hiz)} shard gelir. ${b(afk, 1)} saat AFK gerekir, günde ${b(v.saat, 1)} saatle ${b(gun)} gün sürer.` : 'Shardın şimdiden yetiyor.';
+  $('shardlar').innerHTML = '<thead><tr><th>Spawner<th class="num">Shard<th class="num">Kaç günde<th class="num">30 günde<th class="num">1.000 shardlık ganimet</thead><tbody>' + SPAWNERS.map(([n, l, hedef]) => [n, hedef, shard({ ...v, hedef }), l.reduce((a, [id, q]) => a + P[id] * q, 0) / hedef * 1000]).sort((a, b) => b[3] - a[3]).map(([n, f, h, x]) => `<tr><td>${esc(n)}</td><td class="num">${nf(0).format(f)}</td><td class="num">${h.gun ? nf(0).format(h.gun) + ' gün' : 'yetiyor'}</td><td class="num">${nf(0).format(h.ay)} tane</td><td class="num">${usd(x)}</td></tr>`).join('') + '</tbody>';
+}
+[$('shardForm').hiz.checked, $('shardForm').saat.value] = store.get('shard', [false, 8]);
+$('shardForm').addEventListener('input', (e) => { const f = e.currentTarget; store.set('shard', [f.hiz.checked, f.saat.value]); drawShard(); }); $('shardForm').onsubmit = (e) => e.preventDefault(); drawShard();
 $('calc').addEventListener('input', drawCalc); $('calc').onsubmit = (e) => e.preventDefault();
 
 drawCards(); drawPrices(); drawCalc(); reveal(); if (who) drawFor(who);

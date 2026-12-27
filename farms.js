@@ -43,17 +43,21 @@ export const RULES = [
   ['Açık kullanma sınırı', 'Kural 2 dupe ve açıkları yasaklıyor. Craft ve takas kârı normal oyun, ama sonsuz para döngüsü bulursan yetkiliye sor. Ban riski kârdan pahalı.'],
 ];
 
-// Sunucudaki süreli spawnerlar (yalnızca bu sekizi var): yaratık başına vanilla ortalama ganimet (Ganimet büyüsü yok)
+// Sunucudaki süreli spawnerlar (yalnızca bu dokuzu var): yaratık başına vanilla ortalama ganimet (Ganimet büyüsü yok), /shardshop fiyatı
 export const SPAWNERS = [
-  ['Demir Golem', [['iron_ingot', 4], ['poppy', 1]]],
-  ['İnek (eti pişir)', [['cooked_beef', 2], ['leather', 1]]],
-  ['Blaze', [['blaze_rod', 0.5]]],
-  ['Örümcek', [['string', 1], ['spider_eye', 1 / 3]]],
-  ['İskelet', [['bone', 1], ['arrow', 1]]],
-  ['Zombi', [['rotten_flesh', 1]]],
-  ['Creeper', [['gunpowder', 1]]],
-  ['Domuz (eti pişir)', [['cooked_porkchop', 2]]],
+  ['Demir Golem', [['iron_ingot', 4], ['poppy', 1]], 1500],
+  ['İnek (eti pişir)', [['cooked_beef', 2], ['leather', 1]], 350],
+  ['Blaze', [['blaze_rod', 0.5]], 1000],
+  ['Örümcek', [['string', 1], ['spider_eye', 1 / 3]], 750],
+  ['İskelet', [['bone', 1], ['arrow', 1]], 500],
+  ['Zombi', [['rotten_flesh', 1]], 400],
+  ['Creeper', [['gunpowder', 1]], 625],
+  ['Domuz (eti pişir)', [['cooked_porkchop', 2]], 250],
+  ['Zombi Piglin', [['rotten_flesh', 0.5], ['gold_nugget', 0.5], ['gold_ingot', 0.025]], 750],
 ];
+
+// Shard hesabı: hiz saatlik shard, saat günlük AFK. ay: spawnerın 30 günlük ömründe bu hızla kaç tane alınır
+export const shard = ({ hedef, elde = 0, hiz, saat }) => { const afk = Math.max(0, hedef - elde) / hiz; return { afk, gun: Math.ceil(afk / saat), ay: Math.floor(hiz * saat * 30 / hedef) }; };
 
 // ---- Farm kartları ----
 // out: saatlik üretim [eşya, adet]. Gelir her zaman data.json fiyatlarından hesaplanır, buraya para yazma.
