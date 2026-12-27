@@ -43,18 +43,23 @@ export const RULES = [
   ['Açık kullanma sınırı', 'Kural 2 dupe ve açıkları yasaklıyor. Craft ve takas kârı normal oyun, ama sonsuz para döngüsü bulursan yetkiliye sor. Ban riski kârdan pahalı.'],
 ];
 
-// Sunucudaki süreli spawnerlar (yalnızca bu dokuzu var): yaratık başına vanilla ortalama ganimet (Ganimet büyüsü yok), /shardshop fiyatı
+// Sunucudaki süreli spawnerlar (yalnızca bu dokuzu var): [ad, yaratık başına ortalama ganimet, /shardshop fiyatı, yaratık başına XP]
+// Ganimet oranları tesmp.me/hesaplayici'dan. Üçüncü sayı: yıpranmış düşen eşyanın fiyat çarpanı, bunlar istiflenmez
 export const SPAWNERS = [
-  ['Demir Golem', [['iron_ingot', 4], ['poppy', 1]], 1500],
-  ['İnek (eti pişir)', [['cooked_beef', 2], ['leather', 1]], 350],
-  ['Blaze', [['blaze_rod', 0.5]], 1000],
-  ['Örümcek', [['string', 1], ['spider_eye', 1 / 3]], 750],
-  ['İskelet', [['bone', 1], ['arrow', 1]], 500],
-  ['Zombi', [['rotten_flesh', 1]], 400],
-  ['Creeper', [['gunpowder', 1]], 625],
-  ['Domuz (eti pişir)', [['cooked_porkchop', 2]], 250],
-  ['Zombi Piglin', [['rotten_flesh', 0.5], ['gold_nugget', 0.5], ['gold_ingot', 0.025]], 750],
+  ['Demir Golem', [['iron_ingot', 4], ['poppy', 2 / 3]], 1500, 0],
+  ['İnek', [['beef', 2], ['leather', 1]], 350, 5],
+  ['Blaze', [['blaze_rod', 0.5]], 1000, 10],
+  ['Örümcek', [['string', 1.5], ['spider_eye', 0.65]], 750, 5],
+  ['İskelet', [['bone', 1], ['arrow', 1], ['bow', 0.085, 0.5]], 500, 5],
+  ['Zombi', [['rotten_flesh', 1], ['iron_ingot', 0.00415], ['carrot', 0.00415], ['potato', 0.00415]], 400, 5],
+  ['Creeper', [['gunpowder', 1]], 625, 5],
+  ['Domuz', [['porkchop', 2]], 250, 5],
+  ['Zombi Piglin', [['gold_ingot', 0.225], ['rotten_flesh', 0.5], ['gold_nugget', 0.5], ['golden_sword', 0.085, 0.5]], 750, 5],
 ];
+// 25 saniyede 1-4 yaratık (SmartSpawner eklentisinin varsayılanı), saatte ortalama 360
+export const YARATIK = 3600 / 25 * 2.5;
+/** Tek spawnerın saatlik geliri, XP'si ve 45 slotluk deposunun kaç saatte dolduğu */
+export const spawner = ([, l, , xp], P) => ({ para: YARATIK * l.reduce((a, [id, q, k = 1]) => a + P[id] * q * k, 0), xp: YARATIK * xp, dolar: 45 / (YARATIK * l.reduce((a, [, q, k]) => a + q / (k ? 1 : 64), 0)) });
 
 // Shard hesabı: hiz saatlik shard, saat günlük AFK. ay: spawnerın 30 günlük ömründe bu hızla kaç tane alınır
 export const shard = ({ hedef, elde = 0, hiz, saat }) => { const afk = Math.max(0, hedef - elde) / hiz; return { afk, gun: Math.ceil(afk / saat), ay: Math.floor(hiz * saat * 30 / hedef) }; };

@@ -138,7 +138,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;he
 #chicken{position:absolute;bottom:8px;left:0;width:100%;pointer-events:none;animation:walk 26s linear infinite}
 #chicken .ico{width:48px;height:48px;pointer-events:auto;cursor:pointer;animation:hop .5s steps(4) infinite}
 footer{padding-top:24px;color:var(--mute)}
-.subnav{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;max-width:none}.subnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;color:#fff;text-decoration:none;background:#666a73;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #000;text-shadow:2px 2px 0 #333}.subnav a:hover{box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #fff}.subnav a[aria-current]{background:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
+.subnav~section{scroll-margin-top:220px}.subnav{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;max-width:none}.subnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;color:#fff;text-decoration:none;background:#666a73;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #000;text-shadow:2px 2px 0 #333}.subnav a:hover{box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #fff}.subnav a[aria-current]{background:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
 .acilir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;align-items:start;margin:18px 0}.acilir .uyari{margin:0}.acilir summary{cursor:pointer;color:var(--warn)}.acilir summary::marker{color:var(--xp)}.acilir ul{margin-top:10px}#filtre{display:none}.uyari.oneri{background:#13231a;box-shadow:inset 0 0 0 2px #2f6b3f}.oneri summary{color:#8fe3a0}
 #best{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:12px 0 0}
 #best a{padding:9px 12px;font-size:16px;line-height:1.4;color:#fff;text-decoration:none;background:#1c1f29;box-shadow:inset 0 0 0 2px #444956;transition:background .12s steps(2)}#best a:hover{background:#2c3040;box-shadow:inset 0 0 0 2px #fff}#best span{display:block;color:var(--warn)}
@@ -184,7 +184,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
  #lb th,#lb td{padding:8px 6px;font-size:16px}#lb td:first-child{font-size:17px}#lb .kim{min-width:120px;gap:8px}#lb img{width:28px;height:28px}
- #hero::before{background:#060a1880}#splash{font-size:15px;margin:10px 0 0 4px}#dcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}#dcats button{flex:none}.chips button,.subnav a{padding:6px 12px;font-size:15px}.chips,.subnav{gap:10px}.git{margin:12px -16px 0;padding:8px 10px;gap:8px}.git>div{gap:5px}#design .git>div>:first-child{display:none}#design .git button{min-width:0;padding:4px 5px;font-size:14px}#design .git [data-close]{font-size:0;padding:4px 12px}.git [data-close]::before{content:"X";font-size:16px}th,td{padding:9px 8px}#filtre{display:block;align-self:end}.tight:not(.acik)>#filtre~label{display:none}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
+ #hero::before{background:#060a1880}#splash{font-size:15px;margin:10px 0 0 4px}#spawners :is(th,td):is(:nth-child(3),:nth-child(5)){display:none}#dcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}#dcats button{flex:none}.chips button,.subnav a{padding:6px 12px;font-size:15px}.chips,.subnav{gap:10px}.git{margin:12px -16px 0;padding:8px 10px;gap:8px}.git>div{gap:5px}#design .git>div>:first-child{display:none}#design .git button{min-width:0;padding:4px 5px;font-size:14px}#design .git [data-close]{font-size:0;padding:4px 12px}.git [data-close]::before{content:"X";font-size:16px}th,td{padding:9px 8px}#filtre{display:block;align-self:end}.tight:not(.acik)>#filtre~label{display:none}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
 }
 @media(max-width:940px){
  html{scroll-padding-top:16px}body{padding-bottom:96px}nav{position:static;display:block;height:0;box-shadow:none}.title{padding-top:46px}body.inner main{padding-top:22px}
@@ -287,24 +287,38 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 </div>
 
 <div class="view" hidden>
-<p class="subnav"><a href="#hesap">Farm ve spawner hesabı</a><a href="#shard">Shard hesabı</a></p>
+<p class="subnav"><a href="#hesap">Farm hesabı</a><a href="#spawner">Spawner hesabı</a><a href="#shard">Shard hesabı</a></p>
 
 <section id="hesap">
-<h2>Kendi farmını ya da spawnerını hesapla</h2>
-<p class="mute">Spawnerlar pasif gelir sağlar ama 30 gün ömürlüdür. Alırken fiyatını ve saatlik üretimini gir. Süre envanterde dururken de işlediği için yalnızca çalıştığı saatleri say. Kalan süre spawnerın açıklamasında yazar.</p>
+<h2>Kendi farmını hesapla</h2>
+<p class="mute">Farmın saatte ne ürettiğini ve kaça mal olduğunu yaz, parasını kaç saatte çıkaracağını gör.</p>
 <form class="panel form" id="calc">
 <label>Eşya<input name="item" list="items" value="Kemik" autocomplete="off"></label>
 <label>Saatte kaç adet<input name="rate" type="number" min="0" value="1000"></label>
 <label>Toplam maliyet ($)<input name="cost" type="number" min="0" value="50000"></label>
-<label>Ömrü (gün)<input name="life" type="number" min="1" value="30"></label>
+<label>Kaç gün kullanacaksın<input name="life" type="number" min="1" value="30"></label>
 <label>Günde kaç saat çalışır<input name="hours" type="number" min="0" max="24" value="6"></label>
 <label>Beklediğin nerf (%)<input name="nerf" type="number" min="0" max="100" value="0"></label>
 </form>
 <datalist id="items"></datalist>
 <p id="calcOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
 <p class="uyari">Bu hesap saatlik masrafı düşmez. Farm kemik tozu, TNT ya da iksir harcıyorsa gerçek kâr daha düşüktür.</p>
-<h3 style="margin-top:28px">Hangi spawner daha değerli?</h3>
-<p class="mute">Yaratık başına değer, vanilla ganimet ortalamasıyla hesaplandı. Sunucunun spawnerı farklı verebilir. Son sütun, yukarıdaki maliyet ve süreye göre parasını çıkarması için gereken hız.</p>
+</section>
+
+<section id="spawner">
+<h2>Spawner hesabı</h2>
+<p class="mute">Bir spawner 25 saniyede bir 1-4 yaratık verir ve yalnızca 16 blok yakınında bir oyuncu varken çalışır.</p>
+<form class="panel form" id="spForm">
+<label>Spawner<select name="tur"></select></label>
+<label>Kaç tane<input name="sayi" type="number" min="1" value="1" required></label>
+<label>Günde kaç saat başındasın<input name="saat" type="number" min="1" max="24" value="8" required></label>
+<label>Tanesini kaça aldın ($)<input name="fiyat" type="number" min="0" value="0"></label>
+</form>
+<p id="spOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
+<div class="scroll"><table id="spGanimet"></table></div>
+<p class="uyari">Spawner 30 gün yaşar, süre envanterde dururken de işler. Alır almaz kur.</p>
+<h3 style="margin-top:28px">Hangi spawner daha çok kazandırır?</h3>
+<p class="mute">Yukarıda yazdığın sayı ve süreye göre, çoktan aza. Fiyatlar sitedeki güncel listeden, ganimet oranları tesmp.me'den. Et çiğ sayıldı, inek etini pişirirsen daha pahalıya satılır.</p>
 <div class="scroll"><table id="spawners"></table></div>
 </section>
 
@@ -320,7 +334,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p id="shardOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
 <p class="uyari">Aynı internetten yalnızca bir hesap shard kazanır, yan hesap süreyi kısaltmaz.</p>
 <h3 style="margin-top:28px">Shardla hangi spawner alınır?</h3>
-<p class="mute">Spawner 30 gün ömürlü, o yüzden 30 günde kaç tane alabildiğin de yazıyor. Son sütun, 1.000 shardlık spawnerın her biri bir yaratık verince düşen ganimetin değeri. Hepsi aynı hızda çalışıyor sayıldı, sunucuda farklı olabilir.</p>
+<p class="mute">Spawner 30 gün ömürlü, o yüzden 30 günde kaç tane alabildiğin de yazıyor. Son sütun, 1.000 shardlık spawnerın başında durduğun her saat kazandırdığı para.</p>
 <div class="scroll"><table id="shardlar"></table></div>
 </section>
 </div>
@@ -365,7 +379,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, spawner, YARATIK, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -658,20 +672,30 @@ $('q').addEventListener('input', drawPrices);
 $('items').innerHTML = [...new Set(D.list.map((i) => i[0]))].map((n) => `<option value="${esc(n)}">`).join('');
 function drawCalc() {
   const v = Object.fromEntries(new FormData($('calc')));
-  const life = v.life * Math.min(24, v.hours);
-  $('spawners').innerHTML = '<thead><tr><th>Spawner<th class="num">Yaratık başına<th class="num">Başa baş hızı</thead><tbody>' + SPAWNERS.map(([n, l]) => [n, l.reduce((a, [id, q]) => a + P[id] * q, 0)]).sort((a, b) => b[1] - a[1]).map(([n, x]) => `<tr><td>${esc(n)}</td><td class="num">${usd(x)}</td><td class="num">${life > 0 ? nf(0).format(Math.ceil(v.cost / life / x)) + '/saat' : '–'}</td></tr>`).join('') + '</tbody>';
   const it = D.list.find((i) => fold(i[0]) === fold(v.item.trim()));
   if (!it) { $('calcOut').textContent = 'Listeden bir eşya seç.'; return; }
   const perH = it[1] * v.rate * (1 - Math.min(100, v.nerf) / 100), hours = v.life * Math.min(24, v.hours), net = perH * hours - v.cost;
   const pay = perH > 0 ? v.cost / perH : Infinity;
-  $('calcOut').innerHTML = `Saatte <b class="num">${usd(perH)}</b>, ömrü boyunca net <b class="num ${net >= 0 ? 'good' : 'bad'}">${usd(net)}</b>. ` + (pay <= hours ? `Parasını <b class="num">${nf(1).format(pay)}</b> çalışma saatinde çıkarır.` : '<b class="bad">Süresi dolmadan parasını çıkarmaz, alma.</b>');
+  $('calcOut').innerHTML = `Saatte <b class="num">${usd(perH)}</b>, bu sürede net <b class="num ${net >= 0 ? 'good' : 'bad'}">${usd(net)}</b>. ` + (pay <= hours ? `Parasını <b class="num">${nf(1).format(pay)}</b> çalışma saatinde çıkarır.` : '<b class="bad">Bu sürede parasını çıkarmaz.</b>');
 }
+const spler = SPAWNERS.map((s) => ({ ad: s[0], l: s[1], ...spawner(s, P) })).sort((a, b) => b.para - a.para);
+$('spForm').tur.innerHTML = spler.map((s, i) => `<option value="${i}">${esc(s.ad)}</option>`).join('');
+function drawSpawner() {
+  const v = Object.fromEntries([...new FormData($('spForm'))].map(([k, x]) => [k, +x])), b = (x, c = '') => `<b class="num ${c}">${x}</b>`, sure = (h) => (h < 1 ? nf(0).format(h * 60) + ' dakika' : nf(1).format(h) + ' saat');
+  if (!(v.sayi >= 1 && v.saat > 0 && v.saat <= 24)) { $('spOut').textContent = 'Spawner sayısını ve 24 saati geçmeyen günlük süreyi yaz.'; $('spGanimet').innerHTML = $('spawners').innerHTML = ''; return; }
+  const s = spler[v.tur], para = s.para * v.sayi, gun = para * v.saat, tut = v.fiyat * v.sayi, net = gun * 30 - tut;
+  $('spOut').innerHTML = `Saatte ${b(usd(para))}, günde ${b(usd(gun))}, 30 günde ${b(usd(gun * 30))}. ` + (tut ? (net > 0 ? `Parasını ${b(nf(1).format(tut / gun))} günde çıkarır, süresi bitince ${b(usd(net), 'good')} kâr kalır. ` : '<b class="bad">Süresi dolmadan parasını çıkarmaz, alma.</b> ') : '')
+    + (s.xp ? `Saatte ${b(nf(0).format(s.xp * v.sayi))} XP de birikir. ` : '') + `Deposu yaklaşık ${b(sure(s.dolar))} içinde dolar ve üretim durur, ` + (v.saat > s.dolar ? `günde ${b(Math.ceil(v.saat / s.dolar))} kez boşaltman gerekir.` : 'günde bir kez boşaltman yeter.');
+  $('spGanimet').innerHTML = '<thead><tr><th>Düşen eşya<th class="num">Saatte<th class="num">Geliri</thead><tbody>' + s.l.map(([id, q, k = 1]) => `<tr><td>${esc(D.names[id])}${k < 1 ? ' <span class="mute">(yıpranmış, yarı fiyat)</span>' : ''}</td><td class="num">${nf(0).format(q * YARATIK * v.sayi)}</td><td class="num">${usd(P[id] * q * k * YARATIK * v.sayi)}</td></tr>`).join('') + '</tbody>';
+  $('spawners').innerHTML = '<thead><tr><th>Spawner<th class="num">Saatte<th class="num">Günde<th class="num">30 günde<th class="num">Depo dolar</thead><tbody>' + spler.map((x) => [x, x.para * v.sayi]).map(([x, p]) => `<tr><td>${esc(x.ad)}</td><td class="num">${usd(p)}</td><td class="num">${usd(p * v.saat)}</td><td class="num">${usd(p * v.saat * 30)}</td><td class="num">${sure(x.dolar)}</td></tr>`).join('') + '</tbody>';
+}
+$('spForm').addEventListener('input', drawSpawner); $('spForm').onsubmit = (e) => e.preventDefault(); drawSpawner();
 function drawShard() {
   const v = { hiz: 12, ...Object.fromEntries([...new FormData($('shardForm'))].map(([k, x]) => [k, +x])) }, b = (x, m = 0) => `<b class="num">${nf(m).format(x)}</b>`;
   if (!(v.hedef > 0 && v.saat > 0 && v.saat <= 24)) { $('shardOut').textContent = 'Shard miktarını ve 24 saati geçmeyen günlük süreyi yaz.'; return; }
   const { afk, gun } = shard(v);
   $('shardOut').innerHTML = afk ? `Saatte ${b(v.hiz)} shard gelir. ${b(afk, 1)} saat AFK gerekir, günde ${b(v.saat, 1)} saatle ${b(gun)} gün sürer.` : 'Shardın şimdiden yetiyor.';
-  $('shardlar').innerHTML = '<thead><tr><th>Spawner<th class="num">Shard<th class="num">Kaç günde<th class="num">30 günde<th class="num">1.000 shardlık ganimet</thead><tbody>' + SPAWNERS.map(([n, l, hedef]) => [n, hedef, shard({ ...v, hedef }), l.reduce((a, [id, q]) => a + P[id] * q, 0) / hedef * 1000]).sort((a, b) => b[3] - a[3]).map(([n, f, h, x]) => `<tr><td>${esc(n)}</td><td class="num">${nf(0).format(f)}</td><td class="num">${h.gun ? nf(0).format(h.gun) + ' gün' : 'yetiyor'}</td><td class="num">${nf(0).format(h.ay)} tane</td><td class="num">${usd(x)}</td></tr>`).join('') + '</tbody>';
+  $('shardlar').innerHTML = '<thead><tr><th>Spawner<th class="num">Shard<th class="num">Kaç günde<th class="num">30 günde<th class="num">1.000 shard saatte</thead><tbody>' + SPAWNERS.map((s) => [s[0], s[2], shard({ ...v, hedef: s[2] }), spawner(s, P).para / s[2] * 1000]).sort((a, b) => b[3] - a[3]).map(([n, f, h, x]) => `<tr><td>${esc(n)}</td><td class="num">${nf(0).format(f)}</td><td class="num">${h.gun ? nf(0).format(h.gun) + ' gün' : 'yetiyor'}</td><td class="num">${nf(0).format(h.ay)} tane</td><td class="num">${usd(x)}</td></tr>`).join('') + '</tbody>';
 }
 [$('shardForm').hiz.checked, $('shardForm').saat.value] = store.get('shard', [false, 8]);
 $('shardForm').addEventListener('input', (e) => { const f = e.currentTarget; store.set('shard', [f.hiz.checked, f.saat.value]); drawShard(); }); $('shardForm').onsubmit = (e) => e.preventDefault(); drawShard();

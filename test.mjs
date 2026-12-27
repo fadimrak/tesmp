@@ -1,10 +1,12 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, shard, PAZAR } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, shard, spawner, PAZAR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
-assert(SPAWNERS.length === 9 && SPAWNERS.every(([, , f]) => f > 0), 'spawnerın shard fiyatı eksik');
+assert(SPAWNERS.length === 9 && SPAWNERS.every(([, , f, xp]) => f > 0 && xp >= 0), 'spawnerın shard fiyatı eksik');
+// 360 yaratık: 1440 a (64'lük) + 36 yıpranmış b (istiflenmez, yarı fiyat) → 58,5 slot
+{ const s = spawner(['', [['a', 4], ['b', 0.1, 0.5]], 1, 5], { a: 3, b: 10 }); assert(Math.abs(s.para - 4500) < 1e-6 && s.xp === 1800 && Math.abs(s.dolar - 45 / 58.5) < 1e-9, 'spawner hesabı yanlış'); }
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
 assert(list.length > 1000 && crafts.every((c) => c.val > c.cost) && trades.every((t) => t.val > t.cCost && t.cured >= 1));
 // Yinelenen id bağlantıları ve form alanlarını sessizce bozar
