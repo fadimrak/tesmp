@@ -36,9 +36,15 @@ for (const id of ['mikro-kakao', 'koyu-mese', 'pirozom-toz', 'tas-jenerator']) {
 }
 // Sıralama: sunucuda sırası olmayan alan atlanır, dosyadaki her kayıt çizilebilir olmalı
 const { satir, ALAN } = await import('./siralama.mjs');
-assert.deepEqual(satir({ name: 'a', uuid: 'u', team: null, kills: 0, deaths: 5, places: { deaths: 2 } }), { ad: 'a', uuid: 'u', takim: undefined, s: { deaths: [2, 5] } });
+assert.deepEqual(satir({ name: 'a', uuid: 'u', team: null, kills: 0, deaths: 5, places: { deaths: 2, playtime: 101 } }), { ad: 'a', uuid: 'u', takim: undefined, s: { deaths: [2, 5] } });
 const lb = JSON.parse(fs.readFileSync(new URL('./siralama.json', import.meta.url), 'utf8'));
 assert(lb.l.length && !Number.isNaN(Date.parse(lb.t)) && lb.l.every((p) => p.ad && p.uuid && Object.entries(p.s).every(([k, [n, v]]) => ALAN[k] && n > 0 && Number.isFinite(v))), 'sıralama dosyası bozuk');
+// Oyundaki menü: sayfa numarası, değer biçimi, eski gezişin yerini yenisi alır
+const { cevir } = await import('./menu.mjs'), kafa = (ad, yazi) => ({ ad, yazi: [yazi], uuid: 'u' }), mt = (t, liste, git, ...esya) => JSON.stringify({ t, liste, esya: [...esya, { ad: git[0], yazi: ['Sayfa ' + git[1]] }] });
+const mn = cevir([mt('1', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Para: 9M$')), mt('2', 'Para', ['Önceki sayfa', '1/8'], kafa('#46 .Bedrock_1', 'Para: 468.2K$')), mt('3', 'Kill', ['Sonraki sayfa', '2/8'], kafa('#1 vuran', 'Kill: 5')), mt('4', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 yeni', 'Para: 5M$')), mt('5', 'Shard', ['Sonraki sayfa', '2/8'], kafa('#1 yeni', 'Shard: 3.1K Shard'))].join('\n'));
+assert.deepEqual(mn, { t: '5', l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
+const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
+assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100 && !Number.isNaN(Date.parse(menu.t)), 'menü dosyası bozuk');
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
