@@ -304,7 +304,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p class="mute" id="lbNot">Sıralama yükleniyor…</p>
 <div id="lbTur" class="chips" role="group" aria-label="Sıralama türü"></div>
 <div class="scroll"><table id="lb"></table></div>
-<p class="mute" style="margin-top:14px">Sıra numarası sunucunun kendi sıralamasıdır. Numara atlıyorsa aradaki oyuncu henüz listemizde yok. Kendi sıranı <a href="#oyuncu">oyuncu kartında</a> görürsün.</p>
+<p class="mute" style="margin-top:14px">Sıra numarası sunucunun kendi sıralamasıdır. Numara atlıyorsa aradaki oyuncu henüz listemizde yok. Eksik birini görürsen <a href="#oyuncu">oyuncu kartında</a> adını arat: ilk 100'deyse birkaç saat içinde buraya eklenir.</p>
 </section>
 </div>
 </main>
@@ -386,13 +386,13 @@ const SIRA = { playtime: 'Oyun süresi', kills: 'Öldürme', deaths: 'Ölüm', '
   const r = await fetch('./siralama.json', { cache: 'no-cache' }); if (!r.ok) throw r.status;
   const S = await r.json(), int = (n) => nf(0).format(n);
   const ciz = (k) => {
-    const l = S.l.filter((p) => p.s[k]).sort((a, b) => a.s[k][0] - b.s[k][0]).slice(0, 25);
+    const l = S.l.filter((p) => p.s[k]?.[0] <= 100).sort((a, b) => a.s[k][0] - b.s[k][0]);
     for (const b of $('lbTur').children) b.setAttribute('aria-pressed', b.dataset.k === k);
-    $('lbNot').textContent = `Sunucudaki ${int(S.toplam[k] ?? l.length)} oyuncu arasında. Son yenileme: ${ago(S.t)}.`;
+    $('lbNot').textContent = `${S.toplam[k] ? `Sunucudaki ${int(S.toplam[k])} oyuncunun` : 'Sunucunun'} ilk 100'ü. Son yenileme: ${ago(S.t)}.`;
     $('lb').innerHTML = `<thead><tr><th scope="col">Sıra</th><th scope="col">Oyuncu</th><th scope="col" style="text-align:right">${SIRA[k]}</th></tr></thead><tbody>${l.map(({ ad, uuid, takim, s: { [k]: [n, v] } }) => {
       const kart = /^\w{2,16}$/.test(ad); // Bedrock adları noktayla başlar, kartımız onları açamaz
       return `<tr${n < 4 ? ` style="--c:${['#ffd84a', '#d5d7de', '#e08a4a'][n - 1]}"` : ''}><td>${int(n)}.</td><td><span class="kim"><img src="https://tesmp.net/kafa/${encodeURIComponent(uuid)}/48?view=face" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span><a ${kart ? `href="?oyuncu=${ad}#oyuncu"` : `href="https://tesmp.net/oyuncu/${encodeURIComponent(ad)}" ${ext}`}>${esc(ad)}</a>${takim ? ` <span class="mute">${esc(takim)}</span>` : ''}</span></span></td><td class="num">${k === 'playtime' ? int(v / 3600) + ' saat' : int(v)}</td></tr>`;
-    }).join('')}</tbody>`;
+    }).join('') || '<tr><td colspan="3" style="white-space:normal">İlk 100\'den henüz kimse eklenmedi.</td></tr>'}</tbody>`;
   };
   $('lbTur').innerHTML = Object.entries(SIRA).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
   $('lbTur').onclick = (e) => e.target.dataset.k && ciz(e.target.dataset.k);
