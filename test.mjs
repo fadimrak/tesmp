@@ -69,6 +69,8 @@ assert(sakin.best.every((d, i) => (i < 3 ? d.tip === 'oto' : d.tip !== 'el')) &&
 // Sayfanın her iç bağlantısı ve $('…') çağrısı var olan bir yeri göstermeli
 const page = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 for (const [, id] of [...page.matchAll(/href="#([\w-]+)"/g), ...page.matchAll(/\$\('([\w-]+)'\)/g)]) assert(ids.includes(id), `#${id} sayfada yok`);
+// Sekme bağlantısı bölümün kendisini göstermeli, yoksa sekme boş açılır
+for (const [, l] of page.matchAll(/class="subnav">(.*?)<\/p>/g)) for (const [, id] of l.matchAll(/#(\w+)/g)) assert(page.includes(`<section id="${id}"`), `${id} sekmesi bölüm değil`);
 if (process.argv.includes('--net')) {
   const urls = DESIGNS.flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]).concat(Object.values(SEMA).map((u) => [u]));
   // 401: video var ama gömmeye kapalı. Forumlar betiklere 403 döner, onları tarayıcıda aç

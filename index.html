@@ -14,11 +14,11 @@
 :root{color-scheme:dark;--bg:#111a28;--card:#232d3d;--sunk:#0b101a;--hi:#4c5f7c;--lo:#111824;--line:#3b4a63;--text:#fff;--mute:#b9bcc6;--resin:#ffa040;--good:#5f5;--bad:#ff7b70;--warn:#ffd84a;--xp:#80ff20;
 --bevel:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),0 0 0 4px #000}
 *{box-sizing:border-box}h1,h2,h3,b,th{font-weight:400}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 html.calm{scroll-behavior:auto}
-body{margin:0;background:var(--bg) 0 0/64px;image-rendering:pixelated;color:var(--text);font:18px/1.5 MC,ui-monospace,monospace;font-synthesis:none;padding-bottom:130px;overflow-x:hidden}
+body{margin:0;background:var(--bg) 0 0/64px;image-rendering:pixelated;color:var(--text);font:18px/1.5 MC,ui-monospace,monospace;font-synthesis:none;padding-bottom:30px;overflow-x:clip}
 main,footer{max-width:1120px;margin:auto;padding:0 20px;position:relative}
-h1{font-size:clamp(27px,5.4vw,54px);line-height:1.2;margin:0;text-shadow:4px 4px 0 #3f3f3f;text-wrap:balance}
+h1{max-width:13em;font-size:clamp(22px,3.7vw,37px);line-height:1.2;margin:0;text-shadow:4px 4px 0 #3f3f3f;text-wrap:balance}
 h2{font-size:27px;line-height:1.3;margin:72px 0 10px;text-shadow:3px 3px 0 #3f3f3f}
 h3{font-size:18px;margin:0 0 6px;text-shadow:2px 2px 0 #3f3f3f}
 p{margin:0 0 14px;max-width:68ch}
@@ -31,18 +31,18 @@ a{color:var(--resin);text-underline-offset:4px}
 #particles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;image-rendering:pixelated}
 #torch{position:fixed;left:-450px;top:-450px;width:900px;height:900px;pointer-events:none;transform:translate(50vw,30vh);background:radial-gradient(#ffa04026,#ffa0400d 40%,transparent 68%);will-change:transform;animation:flicker 2.2s steps(5) infinite alternate}
 
-#kisi{position:absolute;top:12px;right:16px;z-index:2;margin:0;padding:4px 12px;font-size:16px;color:#fff;background:#0b1020d9;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #46536b}#kisi::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:var(--good)}
-#hero{position:relative;height:clamp(210px,32vh,270px);overflow:hidden;border-bottom:4px solid #000}
+#kisi{flex:none;margin:0 0 0 auto;font-size:16px;color:#fff;white-space:nowrap}#kisi::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:var(--good)}
+#hero{position:relative;height:190px;overflow:hidden;border-bottom:4px solid #000}
 #scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #hero::before{content:"";position:absolute;inset:0 0 36px;z-index:1;background:linear-gradient(90deg,#060a18b8,#060a1899 52%,transparent 72%)}
-.title{position:relative;z-index:1;max-width:1120px;margin:auto;padding:34px 20px 0;display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start}
-.title>img{flex:none;width:clamp(64px,10vw,112px);height:auto;margin-top:-6px;image-rendering:auto}
+.title{position:relative;z-index:1;max-width:1120px;margin:auto;padding:18px 20px 0;display:flex;gap:clamp(12px,2vw,24px);align-items:flex-start}
+.title>img{flex:none;width:clamp(56px,8vw,84px);height:auto;margin-top:-6px;image-rendering:auto}
 .word{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;animation:drop .5s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*32ms)}
-#splash{all:unset;cursor:pointer;display:inline-block;margin:22px 0 0 12px;color:#ff5;font-size:22px;text-shadow:3px 3px 0 #3f3f15;rotate:-6deg;animation:pulse .9s ease-in-out infinite alternate}
+#splash{all:unset;cursor:pointer;display:inline-block;margin:14px 0 0 8px;color:#ff5;font-size:18px;text-shadow:3px 3px 0 #3f3f15;rotate:-3deg;animation:pulse .9s ease-in-out infinite alternate}
 #splash:focus-visible{outline:4px solid #fff}
 #status{margin:22px 0 0}
-.view>section:first-of-type>h2:first-child{margin-top:26px}html:has(dialog[open]){overflow:hidden}
+.view>section:first-of-type>h2:first-child,.subnav~section>h2:first-child{margin-top:26px}html:has(dialog[open]){overflow:hidden}
 body.inner #hero{display:none}
 
 .panel,.scroll{background:var(--card);box-shadow:var(--bevel)}
@@ -93,20 +93,16 @@ tr:last-child td{border:0}
 #traps h3{color:#ff8b80;text-shadow:2px 2px 0 #3f1515}
 #rules h3{color:#ff5;text-shadow:2px 2px 0 #3f3f15}
 
-body::after{content:"";position:fixed;z-index:10;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,#111216 60%);pointer-events:none}
-nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 12px)}
-.hotbar{position:relative;display:flex;background:#1b1c20e8;box-shadow:0 0 0 4px #000,inset 0 0 0 3px #6d717d}
-.hotbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 12px 7px;min-width:44px;color:#d5d7de;text-decoration:none;white-space:nowrap;border-right:3px solid #45484f}
-.hotbar a:last-child{border:0}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;height:64px;padding:0 max(20px,calc(50vw - 540px));background:#14171f;box-shadow:0 4px 0 #000}
+.marka{flex:none;color:#fff;text-decoration:none}@media(max-width:1239px){.marka{display:none}nav{padding:0 8px!important}}
+.hotbar{position:relative;display:flex;align-self:stretch}
+.hotbar a{display:flex;align-items:center;gap:8px;padding:0 13px;color:#d5d7de;text-decoration:none;white-space:nowrap}
+.hotbar a:hover{background:#ffffff14}.hotbar a[aria-current]{color:#fff;background:#2c3040;box-shadow:inset 0 0 0 3px #fff}
 .hotbar a:hover .ico{animation:hop .4s steps(6)}
-.hotbar a[aria-current]{color:#fff}
-.hotbar span{font-size:15px}
-#selector{position:absolute;left:0;top:-5px;bottom:-5px;box-shadow:inset 0 0 0 4px #fff,0 0 0 2px #000;pointer-events:none;transition:transform .22s steps(6),width .22s steps(6)}
-.xp{position:relative;height:10px;margin:0 0 9px;background:#000;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #2d4a12;overflow:hidden}
-#xpbar{height:100%;background:repeating-linear-gradient(90deg,var(--xp) 0 20px,#3c7a10 20px 22px);transform:scaleX(0);transform-origin:0 0}
-#level{position:absolute;left:50%;top:-20px;transform:translateX(-50%);color:var(--xp);z-index:2;text-shadow:2px 0 #000,-2px 0 #000,0 2px #000,0 -2px #000}
-#itemname{position:absolute;left:0;right:0;top:-46px;text-align:center;opacity:0;text-shadow:2px 2px 0 #000,-2px 0 #000,0 -2px #000}
-#toast{position:fixed;z-index:25;right:12px;top:12px;max-width:calc(100vw - 24px);display:flex;gap:14px;align-items:center;padding:14px 20px 14px 16px;background:#212226;box-shadow:inset 0 0 0 3px #6d717d,0 0 0 4px #000;opacity:0;pointer-events:none}
+.hotbar span{font-size:16px}.hotbar .ico{width:24px;height:24px}
+.xp{position:absolute;left:0;right:0;bottom:-4px;height:4px;overflow:hidden}
+#xpbar{height:100%;background:var(--xp);transform:scaleX(0);transform-origin:0 0}
+#toast{position:fixed;z-index:25;right:12px;top:80px;max-width:calc(100vw - 24px);display:flex;gap:14px;align-items:center;padding:14px 20px 14px 16px;background:#212226;box-shadow:inset 0 0 0 3px #6d717d,0 0 0 4px #000;opacity:0;pointer-events:none}
 #toast b{display:block;color:#ff5}
 
 .vids{display:grid;gap:12px;margin:10px 0 14px}
@@ -142,17 +138,18 @@ nav{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-botto
 #chicken{position:absolute;bottom:8px;left:0;width:100%;pointer-events:none;animation:walk 26s linear infinite}
 #chicken .ico{width:48px;height:48px;pointer-events:auto;cursor:pointer;animation:hop .5s steps(4) infinite}
 footer{padding-top:24px;color:var(--mute)}
-.subnav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;max-width:none}.subnav a{display:inline-flex;align-items:center;min-height:44px}
-#best{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:10px 0 28px;padding:4px}
+.subnav{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;max-width:none}.subnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;color:#fff;text-decoration:none;background:#666a73;box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #000;text-shadow:2px 2px 0 #333}.subnav a:hover{box-shadow:inset 2px 2px 0 #a6abb8,inset -2px -4px 0 #3d4047,0 0 0 2px #fff}.subnav a[aria-current]{background:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
+.acilir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;align-items:start;margin:18px 0}.acilir .uyari{margin:0}.acilir summary{cursor:pointer;color:var(--warn)}.acilir summary::marker{color:var(--xp)}.acilir ul{margin-top:10px}#filtre{display:none}.uyari.oneri{background:#13231a;box-shadow:inset 0 0 0 2px #2f6b3f}.oneri summary{color:#8fe3a0}
+#best{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:12px 0 0}
 #best a{padding:9px 12px;font-size:16px;line-height:1.4;color:#fff;text-decoration:none;background:#1c1f29;box-shadow:inset 0 0 0 2px #444956;transition:background .12s steps(2)}#best a:hover{background:#2c3040;box-shadow:inset 0 0 0 2px #fff}#best span{display:block;color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.chips button{width:auto}.chips button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
-label[hidden]{display:none}.card .big.eksi,#design .big.eksi{color:var(--bad);text-shadow:none}.tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
+label[hidden]{display:none}.card .big.eksi,#design .big.eksi{color:var(--bad);text-shadow:none}.tight{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.tight select{padding:8px 28px 8px 10px;background-position:right 9px center;font-size:16px;text-overflow:ellipsis}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
 .card{background-position:0 10px;display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
 .card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}
 .uyari{max-width:none;margin:16px 0;padding:14px 18px;background:#2a2410;box-shadow:inset 0 0 0 2px #7a6420;color:#f3e3ae}.uyari h3,#design .uyari h3{margin:0 0 6px;color:var(--warn)}.uyari ul{margin:0;padding-left:20px}.uyari li+li{margin-top:6px}.uyari a{color:inherit}
 .card p{color:#d5d7de}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tags span{padding:3px 10px;background:#17181c;box-shadow:inset 0 0 0 2px #454955}
 dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#fff;background:var(--card);box-shadow:inset 0 0 0 4px var(--hi)}dialog[open]{animation:rise .25s steps(6)}dialog::backdrop{background:#000c}
-#design article{padding:26px}#design header{display:flex;gap:16px;align-items:center}#design h2{margin:0;font-size:clamp(23px,4vw,32px)}#design header button{width:auto;margin-left:auto;align-self:start}
+#design article{padding:26px}#design header{display:flex;gap:16px;align-items:center}#design h2{margin:0;font-size:clamp(23px,4vw,32px)}#design article>:is(#model,.big,.cols,#yorum),#takip{scroll-margin-top:72px}.git{position:sticky;top:0;z-index:5;display:flex;gap:14px;margin:14px -26px 0;padding:10px 26px;background:var(--card);box-shadow:0 4px 0 #0006}.git>div{display:flex;flex:1;gap:10px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}#design .git button{flex:none;width:auto;padding:6px 14px}.git [data-close]{align-self:center;margin:2px}
 #design .big{font-size:clamp(28px,5vw,40px);color:var(--xp);text-shadow:3px 3px 0 #203f08;margin:18px 0 2px}#design h3{margin:22px 0 8px}
 #design dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}#design dl div{padding:10px 14px;background:#171923;box-shadow:inset 0 0 0 2px #2b2f3b}#design dt{color:var(--mute);font-size:16px}#design dd{margin:0}
 .sahne{position:relative;height:min(460px,60dvh);margin-top:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#34414d,#171b21);box-shadow:0 0 0 2px #000,0 0 0 4px #444956}.sahne:fullscreen{height:100%;margin:0}
@@ -179,16 +176,21 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 @keyframes flicker{to{opacity:.72}}
 @keyframes walk{from{transform:translateX(-60px)}to{transform:translateX(100%)}}
 @media(max-width:720px){
- body{font-size:16px}h2{font-size:24px}
+ body{font-size:16px}h2{font-size:21px}
  .list{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:minmax(0,1fr)}
- nav{width:calc(100vw - 20px)}.hotbar a{padding:8px 2px 6px;flex:auto}.hotbar span{font-size:13px}
  .pcard{grid-template-columns:minmax(0,1fr);padding:14px}.stage>img{height:264px;width:110px}.stage svg{max-width:190px;margin-top:-70px}
  .pinfo dl{gap:12px}.stat{padding:10px}.stat dt{font-size:14px}.stat dd{font-size:20px}.stat.top .ico{display:none}.stat.side{grid-column:1/-1}
  .sahne{height:min(380px,56dvh)}.sahne .kat label{flex-wrap:wrap;gap:0 10px}.sahne .kat input{flex-basis:100%}.sahne output{bottom:88px}
  .cols{grid-template-columns:minmax(0,1fr)}#design article{padding:18px 16px}#design header .slot{display:none}.tight{grid-template-columns:1fr 1fr;gap:14px}.tight>:first-child{grid-column:1/-1}
  #best{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-columns:210px;overflow-x:auto}
  #lb th,#lb td{padding:8px 6px;font-size:16px}#lb td:first-child{font-size:17px}#lb .kim{min-width:120px;gap:8px}#lb img{width:28px;height:28px}
- .title{padding-top:54px}#hero::before{background:#060a1880}#splash{font-size:15px;margin:14px 0 0 4px;rotate:-3deg}#kisi{top:10px;right:10px;padding:2px 10px;font-size:14px}body.inner main{padding-top:30px}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
+ #hero::before{background:#060a1880}#splash{font-size:15px;margin:10px 0 0 4px}#dcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}#dcats button{flex:none}.chips button,.subnav a{padding:6px 12px;font-size:15px}.chips,.subnav{gap:10px}.git{margin:12px -16px 0;padding:8px 10px;gap:8px}.git>div{gap:5px}#design .git>div>:first-child{display:none}#design .git button{min-width:0;padding:4px 5px;font-size:14px}#design .git [data-close]{font-size:0;padding:4px 12px}.git [data-close]::before{content:"X";font-size:16px}th,td{padding:9px 8px}#filtre{display:block;align-self:end}.tight:not(.acik)>#filtre~label{display:none}.vid{grid-template-columns:112px minmax(0,1fr);gap:10px}
+}
+@media(max-width:940px){
+ html{scroll-padding-top:16px}body{padding-bottom:96px}nav{position:static;display:block;height:0;box-shadow:none}.title{padding-top:46px}body.inner main{padding-top:22px}
+ #kisi{position:absolute;z-index:2;top:9px;right:10px;padding:2px 10px;font-size:14px;background:#0b1020d9;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #46536b}
+ .hotbar{position:fixed;z-index:20;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:#14171f;box-shadow:0 -4px 0 #000}
+ .hotbar a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:3px;height:62px;padding:0 2px}.hotbar span{font-size:clamp(11px,3.4vw,16px)}.xp{display:none}#toast{top:12px}
 }
 @media(max-width:350px){.title>img{display:none}}
 </style>
@@ -197,36 +199,36 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <canvas id="particles" aria-hidden="true"></canvas>
 <div id="torch" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
-<p id="kisi" hidden><span></span> çevrimiçi</p>
+<nav aria-label="Bölümler"><a class="marka" href="#farmlar">TeSMP Farm Rehberi</a><div class="hotbar">
+<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#hesap" data-ico="clock"><span>Hesapla</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a><a href="#siralama" data-ico="crown"><span>Sıralama</span></a></div><p id="kisi" hidden><span></span> çevrimiçi</p><div class="xp" aria-hidden="true"><div id="xpbar"></div></div></nav>
 <header id="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="title"><img src="logo.png" alt="" width="256" height="256"><div><h1>TeSMP'de şu an ne farmlamalısın?</h1><button id="splash" type="button">Fiyatlar brüt fiyatlardır</button></div></div></header>
-<nav aria-label="Bölümler"><div id="itemname" aria-hidden="true"></div><div id="level" aria-hidden="true">1</div><div class="xp" aria-hidden="true"><div id="xpbar"></div></div><div class="hotbar">
-<a href="#farmlar" data-ico="wheat"><span>Farm</span></a><a href="#fiyat" data-ico="diamond"><span>Fiyat</span></a><a href="#gizli" data-ico="star"><span>İpucu</span></a><a href="#oyuncu" data-ico="sword"><span>Oyuncu</span></a><a href="#siralama" data-ico="crown"><span>Sıralama</span></a>
-<div id="selector"></div></div></nav>
 <main>
 <p class="mute" id="status">Fiyatlar yükleniyor…</p>
 
 <div class="view">
 <section id="farmlar">
 <h2>En çok kazandıran farmlar</h2>
-<p class="mute">Karta dokun: 3D modeli, varsa şeması, nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
-<div class="uyari"><h3>Kurmadan önce</h3><ul>
-<li>Kemik tozunu dışarıdan alıyorsan toz isteyen farmların kârı düşer, bazılarında neredeyse hiç kalmaz. Aşağıdaki kemik tozu ayarını seç, liste gerçek kâra göre sıralansın.</li>
-<li>Farm yalnızca sen yanındayken çalışır. Chunk loader çalışmıyor, <code>/afk</code> seni farmdan uzağa taşır.</li>
-<li>Gelirler brüttür, fiyatlar düşebilir. Son değişiklikler <a href="#nerftakip">nerf takibinde</a>.</li>
-</ul></div>
-<h3 style="margin-top:22px">Ne arıyorsun?</h3>
-<div id="best"></div>
+<p class="mute">Karta dokun: 3D modeli, malzemesi, yapım videosu ve yorumları açılır.</p>
 <div class="form tight">
-<label>Farm ara<input id="dq" type="search" placeholder="ad ya da eşya"></label>
-<label>Kemik tozunu<select id="dtoz"><option value="">Sayma</option><option value="al">Alıyorum</option><option value="uret">Üretiyorum</option></select></label>
-<label hidden>Blok fiyatı ($)<input id="dtozf" type="number" min="0.5" step="0.5" inputmode="decimal"></label>
+<label>Farm ara<input id="dq" type="search" placeholder="örn. kakao"></label>
+<label>Sırala<select id="dsort"><option value="g">Gelire göre</option><option value="z">Kolaya göre</option></select></label>
+<button id="filtre" type="button" aria-expanded="false">Filtreler</button>
 <label>Zorluk<select id="dzor"><option value="5">Fark etmez</option><option value="1">Kolay olsun</option><option value="2">En fazla orta</option></select></label>
 <label>Çalışma<select id="dtip"><option value="">Fark etmez</option><option value="oto">Otomatik</option><option value="yari">Yarı otomatik</option><option value="el">Başında durulan</option></select></label>
 <label>Özellik<select id="dozl"><option value="">Fark etmez</option><option value="bedava">Masrafsız çalışan</option><option value="kemik">Kemik tozu tüketen</option><option value="tnt">TNT tüketen</option><option value="sema">Şeması olan</option></select></label>
-<label>Sırala<select id="dsort"><option value="g">Gelire göre</option><option value="z">Kolaya göre</option></select></label>
+<label>Kemik tozunu<select id="dtoz"><option value="">Sayma</option><option value="al">Alıyorum</option><option value="uret">Üretiyorum</option></select></label>
+<label hidden>Blok fiyatı ($)<input id="dtozf" type="number" min="0.5" step="0.5" inputmode="decimal"></label>
 </div>
 <p id="tozNot" class="mute" aria-live="polite" hidden></p>
 <div id="dcats" class="chips" role="group" aria-label="Farm türü"></div>
+<div class="acilir">
+<details class="uyari"><summary>Kurmadan önce oku: kemik tozunu satın alıyorsan bazı farmlar kâr etmez</summary><ul>
+<li>Kemik tozunu dışarıdan alıyorsan toz isteyen farmların kârı düşer, bazılarında neredeyse hiç kalmaz. Filtrelerden kemik tozu ayarını seç, liste gerçek kâra göre sıralansın.</li>
+<li>Farm yalnızca sen yanındayken çalışır. Chunk loader çalışmıyor, <code>/afk</code> seni farmdan uzağa taşır.</li>
+<li>Gelirler brüttür, fiyatlar düşebilir. Son değişiklikler <a href="#nerftakip">nerf takibinde</a>.</li>
+</ul></details>
+<details class="uyari oneri"><summary>Hangisini kuracağını bilmiyor musun? Önerilere bak</summary><div id="best"></div></details>
+</div>
 <div class="picks" id="cards"></div>
 <p id="noCard" hidden>Bu aramaya uyan farm yok. Seçimlerinden birini genişlet.</p>
 <button id="moreCards" type="button" class="wide"></button>
@@ -244,24 +246,48 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 </div>
 
 <div class="view" hidden>
-<p class="subnav"><a href="#fiyat">Fiyat listesi</a><a href="#cevir">Çevirince kâr edenler</a><a href="#hesap">Farm ve spawner hesabı</a><a href="#shard">Shard hesabı</a></p>
+<p class="subnav"><a href="#fiyat">Fiyat listesi</a><a href="#cevir">Craft kârı</a><a href="#takas">Köylü takası</a><a href="#nerftakip">Nerf takibi</a></p>
 
 <section id="fiyat">
 <h2>Fiyat listesi</h2>
 <label style="max-width:420px;margin:12px 0">Eşya ara<input id="q" type="search" placeholder="örn. reçine"></label>
 <p class="uyari">Bunlar sunucunun satın aldığı fiyatlar. Satmadan önce <code>/siparis</code> ve <code>/ah</code> menülerine bak, oyuncular daha fazla veriyor olabilir.</p>
+<p class="mute" id="guncel"></p>
 <div class="scroll"><table id="prices"></table></div>
 <p class="mute" id="priceNote" style="margin-top:8px"></p>
 </section>
 
 <section id="cevir">
-<h2>Çevirince kâr edenler</h2>
-<p class="mute">Oyundaki bütün tarifler ve köylü takasları fiyat tablosuyla karşılaştırıldı. Maliyet, malzemeyi sunucuya satsan alacağın paradır.</p>
+<h2>Craft ve fırın kârı</h2>
+<p class="mute">Oyundaki bütün tarifler fiyat tablosuyla karşılaştırıldı. Maliyet, malzemeyi sunucuya satsan alacağın paradır.</p>
 <p class="uyari">Kâr, malzemeyi kendin topladıysan geçerli. Oyuncudan daha pahalıya alıyorsan önce aradaki farkı çıkar.</p>
-<h3 style="margin-top:20px">Craft ve fırın</h3><div class="scroll"><table id="crafts"></table></div>
-<h3 style="margin-top:28px">Köylü ve seyyar tüccar</h3><div class="scroll"><table id="trades"></table></div>
-<p class="mute" style="margin-top:8px">İyileştirilmiş: zombi köylüyken senin iyileştirdiğin köylünün kalıcı indirimi. Zümrüt, sunucu fiyatından sayıldı.</p>
+<div class="scroll"><table id="crafts"></table></div>
 </section>
+
+<section id="takas">
+<h2>Köylü ve seyyar tüccar kârı</h2>
+<p class="mute">Bütün takaslar fiyat tablosuyla karşılaştırıldı, zümrüt sunucu fiyatından sayıldı. İyileştirilmiş: zombi köylüyken senin iyileştirdiğin köylünün kalıcı indirimi.</p>
+<p class="uyari">Kâr, verdiğin eşyayı kendin topladıysan geçerli. Oyuncudan daha pahalıya alıyorsan önce aradaki farkı çıkar.</p>
+<div class="scroll"><table id="trades"></table></div>
+</section>
+
+<section id="nerftakip">
+<h2>Nerf takibi</h2>
+<p>Reçine örneği kalıbı gösteriyor: kolay ölçeklenen, bir anda herkesin kurduğu ve piyasaya para basan ürün ilk kesilen oluyor. Riski şöyle yönet:</p>
+<ul>
+<li>Kurulum süresini 2 günde çıkarmayan riskli farmı kurma.</li>
+<li>Gelirini en az iki farklı üründen sağla, biri 1-2 riskli olsun.</li>
+<li>Riskli ürünü stoklama, her oturum sonunda sat.</li>
+<li>Her güncellemede önce o ürünün yan ürünlerine bak. Fiyatı unutulan bir eşya kalmış olabilir.</li>
+<li>Fiyatı düşen farmı hemen yıkma: yan ürüne çevrilebiliyorsa yaşamaya devam eder.</li>
+</ul>
+<div class="scroll"><table id="history"></table></div>
+</section>
+
+</div>
+
+<div class="view" hidden>
+<p class="subnav"><a href="#hesap">Farm ve spawner hesabı</a><a href="#shard">Shard hesabı</a></p>
 
 <section id="hesap">
 <h2>Kendi farmını ya da spawnerını hesapla</h2>
@@ -300,25 +326,14 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 </div>
 
 <div class="view" hidden>
-<p class="subnav"><a href="#gizli">Akla gelmeyen kârlar</a><a href="#tuzak">Tuzaklar</a><a href="#kurallar">Sunucu kuralları</a><a href="#nerftakip">Nerf takibi</a></p>
+<p class="subnav"><a href="#gizli">Akla gelmeyen kârlar</a><a href="#tuzak">Para kaybettiren tuzaklar</a><a href="#kurallar">Sunucu kuralları</a></p>
 
 <section id="gizli"><h2>Akla gelmeyen kârlar</h2><p class="mute">Fiyat tablosu, tarifler ve ganimet oranları birlikte incelenince çıkan fırsatlar.</p><div class="list" id="tricks"></div></section>
 
-<section id="tuzak"><h2>Para kaybettiren tuzaklar</h2><div class="list" id="traps"></div>
-<h2 id="kurallar">Bu sunucuya özel kurallar</h2><div class="list" id="rules"></div></section>
+<section id="tuzak"><h2>Para kaybettiren tuzaklar</h2><div class="list" id="traps"></div></section>
 
-<section id="nerftakip">
-<h2>Nerf takibi</h2>
-<p>Reçine örneği kalıbı gösteriyor: kolay ölçeklenen, bir anda herkesin kurduğu ve piyasaya para basan ürün ilk kesilen oluyor. Riski şöyle yönet:</p>
-<ul>
-<li>Kurulum süresini 2 günde çıkarmayan riskli farmı kurma.</li>
-<li>Gelirini en az iki farklı üründen sağla, biri 1-2 riskli olsun.</li>
-<li>Riskli ürünü stoklama, her oturum sonunda sat.</li>
-<li>Her güncellemede önce o ürünün yan ürünlerine bak. Fiyatı unutulan bir eşya kalmış olabilir.</li>
-<li>Fiyatı düşen farmı hemen yıkma: yan ürüne çevrilebiliyorsa yaşamaya devam eder.</li>
-</ul>
-<div class="scroll"><table id="history"></table></div>
-</section>
+<section id="kurallar"><h2>Bu sunucuya özel kurallar</h2><div class="list" id="rules"></div></section>
+
 </div>
 
 <div class="view" hidden>
@@ -443,21 +458,24 @@ const SIRA = { para: 'Para', playtime: 'Oyun süresi', kills: 'Öldürme', death
 })().catch((e) => { console.error(e); $('lbNot').textContent = 'Sıralama yüklenemedi. Sayfayı yenile.'; });
 
 // ---- Sekmeler: adresteki #bölüm hangi sekmedeyse o açılır ----
-let D, view;
+let D, view, bolum;
 const dlg = $('design');
 function route(e) {
   const h = location.hash.slice(1) || (linked ? 'oyuncu' : 'farmlar'), d = h.startsWith('t-') && DESIGNS.find((x) => x.id === h.slice(2));
   if (!d && dlg.open) dlg.close();
   const el = $(d ? 'farmlar' : h) ?? $('farmlar'), to = el.closest('.view') ?? $('farmlar').closest('.view');
-  if (to !== view && !(d && view)) {
-    view = to;
+  const sekme = to.querySelector('.subnav'), yeni = sekme ? el.closest('section') ?? sekme.nextElementSibling : to;
+  if (yeni !== bolum && !(d && view)) {
+    if (bolum) for (const x of yeni.querySelectorAll('.wait')) x.classList.remove('wait'); // sekme değişince beklemeden görünsün
+    view = to; bolum = yeni;
     for (const v of document.querySelectorAll('.view')) v.hidden = v !== view;
+    if (sekme) for (const a of sekme.children) { const s = $(a.hash.slice(1)); s.hidden = s !== bolum; a.ariaCurrent = s === bolum ? 'page' : null; }
     document.body.classList.toggle('inner', !view.contains($('farmlar')));
     setSlot(view); scrollTo({ top: 0, behavior: 'instant' });
     if (asked && view.contains($('oyuncu'))) { showPlayer(asked); asked = ''; }
   }
   if (!D) return; // fiyatlar gelince yeniden çağrılır
-  if (d) { fromPage = !!e; drawDesign(d); } else if (el.matches('section~section,h2')) el.scrollIntoView();
+  if (d) { fromPage = !!e; drawDesign(d); } else if (!sekme && el.matches('section~section')) el.scrollIntoView();
 }
 let fromPage = false; // pencere sayfadan açıldıysa kapanınca geri gidilir, böylece geri tuşu da çalışır
 const leave = () => { if (fromPage) { fromPage = false; history.back(); } else { history.replaceState(null, '', '#farmlar'); route(); } }; // pencereyi route kapatır: close olayı geç gelebiliyor
@@ -465,6 +483,7 @@ dlg.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
 dlg.addEventListener('close', () => { model3d(); if (!dlg.open && location.hash.startsWith('#t-')) history.replaceState(null, '', '#farmlar'); }); // tarayıcı cancel'ı dinlemezse
 dlg.addEventListener('click', (e) => {
   if (e.target === dlg || e.target.closest('[data-close]')) leave();
+  const g = e.target.dataset.git; if (g) { const b = dlg.querySelector(g) ?? dlg.querySelector('#model'); if (b.matches('details')) b.open = true; b.scrollIntoView(); }
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
@@ -538,7 +557,7 @@ try {
 const { P, names } = D;
 const nm = (id) => esc(names[id] ?? id);
 const qty = ([id, n]) => `${nf(2).format(n)} ${nm(id)}`;
-$('status').textContent = `${nf(0).format(D.list.length)} eşyanın fiyatı, son değişiklik kaydı: ${new Date(D.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+$('status').hidden = true; $('guncel').textContent = `${nf(0).format(D.list.length)} eşyanın fiyatı, son değişiklik kaydı: ${new Date(D.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 
 const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h < 10 ? nf(1).format(h) + ' saat' : nf(0).format(h) + ' saat'; };
 
@@ -582,6 +601,7 @@ function drawCards() {
   flip($('cards'), () => { $('cards').innerHTML = hit.slice(0, dmax).map((d) => card(d, `id="k-${d.id}"`)).join(''); });
 }
 for (const id of ['dq', 'dzor', 'dtip', 'dozl', 'dsort']) $(id).addEventListener('input', () => { dmax = 24; drawCards(); });
+$('filtre').onclick = (e) => { e.target.ariaExpanded = e.target.parentElement.classList.toggle('acik'); };
 $('moreCards').onclick = () => { const next = $('cards').children.length; dmax = 99; drawCards(); $('cards').children[next].focus({ preventScroll: true }); };
 const yigin = new Map(D.list.map(([n, , s]) => [n, s]));
 // Kartın başındaki uyarılar: fiyat değişince kendiliğinden güncellenir
@@ -605,7 +625,8 @@ function drawDesign(d) {
   const g = gross(d, P), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
   const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '';
   const line = (o, c, F = P) => `<li><span>${nf(0).format(o[1])} ${item(o)} <span class="mute num">× ${usd(F[o[0]])}</span></span><b class="num ${c}">${usd(F[o[0]] * o[1])}</b></li>`;
-  dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
+  dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div></header>
+<div class="git"><div>${[['#model', '3D'], ['.big', 'Kazanç'], ['.cols', 'Yapım'], ['#takip', 'Malzeme'], ['#yorum', 'Yorum']].map(([s, t]) => `<button type="button" data-git="${s}">${t}</button>`).join('')}</div><button type="button" data-close aria-label="Kapat">Kapat</button></div>
 <div id="model"><div><div class="sahne"><p class="bos">3D model yükleniyor…</p></div></div></div>
 <div class="big num${income.get(d) < 0 ? ' eksi' : ''}">${usd(income.get(d))}<small class="mute"> /saat${toz ? ' net' : ''}</small></div><p class="mute">${toz ? `Tam verimde masraf çıkınca kalan. Brüt gelir ${usd(g)}.` : `Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.`}${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
 ${uyarilar(d)}

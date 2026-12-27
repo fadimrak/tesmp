@@ -223,23 +223,18 @@ let bw = hero.clientWidth; const refit = () => { if (hero.clientWidth && hero.cl
 new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; if (heroOn) refit(); }).observe(hero);
 
 // ---- Meşale ışığı, kaydırma çubuğu, hotbar ----
-const torch = document.getElementById('torch'), bar = document.getElementById('xpbar'), lvl = document.getElementById('level');
-const slots = [...document.querySelectorAll('.hotbar a')], sel = document.getElementById('selector'), itemName = document.getElementById('itemname');
+const torch = document.getElementById('torch'), bar = document.getElementById('xpbar');
+const slots = [...document.querySelectorAll('.hotbar a')];
 let tx = mx, ty = my, active = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
 const onScroll = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight))})`; };
-const place = () => { sel.style.transform = `translateX(${slots[active].offsetLeft}px)`; sel.style.width = slots[active].offsetWidth + 'px'; };
 export function setSlot(view) {
-  active = Math.max(0, slots.findIndex((a) => view.querySelector(a.hash))); lvl.textContent = active + 1;
+  active = Math.max(0, slots.findIndex((a) => view.querySelector(a.hash)));
   slots.forEach((a, i) => (i === active ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  place(); onScroll();
-  itemName.textContent = slots[active].textContent.trim();
-  itemName.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 2200, fill: 'forwards' });
-  lvl.animate([{ transform: `translateX(-50%) scale(1.7)`, opacity: .3 }, { transform: 'translateX(-50%)', opacity: 1 }], { duration: 300, easing: 'steps(5)' });
+  onScroll();
 }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { place(); onScroll(); });
-document.fonts.ready.then(place);
+addEventListener('resize', onScroll);
 addEventListener('keydown', (e) => { // Minecraft gibi rakam tuşları
   if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,select,textarea') || !slots[e.key - 1]) return;
   slots[e.key - 1].click();
@@ -277,7 +272,7 @@ function scramble(el) {
   requestAnimationFrame(step);
 }
 const io = new IntersectionObserver((es) => {
-  es.filter((e) => e.isIntersecting).forEach((e, i) => {
+  es.filter((e) => e.isIntersecting && e.target.classList.contains('wait')).forEach((e, i) => {
     const el = e.target; io.unobserve(el);
     el.style.setProperty('--d', Math.min(i, 8) * 55 + 'ms'); el.classList.replace('wait', 'show');
     el.addEventListener('animationend', (ev) => ev.target === el && el.classList.remove('show'));
