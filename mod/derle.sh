@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modu Modrinth'teki kurulu 26.4 dosyalarıyla derler, dener, exports/ içine koyar. Kullanım: bash mod/derle.sh
+# Modu Modrinth'teki kurulu 26.4 dosyalarıyla derler, dener, exports/ içine koyar ve mp profiline kurar. Kullanım: bash mod/derle.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 M="$(cygpath -m "$APPDATA")/ModrinthApp"; V="$M/meta/versions/26.4-0.20.1/26.4-0.20.1"; T="$(cygpath -m "$(mktemp -d)")"; CIK=../../exports
@@ -17,4 +17,7 @@ javac --release 25 -encoding UTF-8 -proc:none -d "$T/sinif" -cp "$CP" Siralama.j
 javac --release 25 -encoding UTF-8 -proc:none -d "$T/deneme" -cp "$T/sinif;$CP" Deneme.java
 (cd "$T" && java -Dfile.encoding=UTF-8 -cp "$T/sinif;$T/deneme;$CP" xyz.fadimrak.siralama.Deneme 2>&1) | grep -vE "WARNING|DEBUG" | tail -${SATIR:-1}
 jar --create --file "$CIK/tesmp-siralama-1.0.0.jar" -C "$T/sinif" . -C . fabric.mod.json
-rm -rf "$T"; ls -l "$CIK/tesmp-siralama-1.0.0.jar"
+rm -rf "$T"
+# Oyun açıkken Windows eski jar'ı kilitler
+cp "$CIK/tesmp-siralama-1.0.0.jar" "$M/profiles/mp/mods/" || { echo "Kurulamadı: oyunu kapatıp yeniden çalıştır"; exit 1; }
+ls -l "$M/profiles/mp/mods/tesmp-siralama-1.0.0.jar"
