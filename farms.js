@@ -85,6 +85,12 @@ export const DESIGNS = [
     adim: ['Saplar dama düzeninde ekilir.', 'Uçan makine sıraları süpürüp meyveleri kırar.', 'Vagonlar her meyvenin yanına gelip ürünü yerden anında alır.', 'Farm bir şalterle açılıp kapanır.'],
     arti: ['Sabit pistonlu tasarımlara göre daha az redstone parçası ister.', 'Alan verimi yüksek.', 'Sunucuyu az yorar.'], eksi: ['Slime bloğu gerekir.', 'Chunk kapanırsa makine bozulabilir.', 'Yıldırım farmı bozar: yıldırımsız biyoma kur ya da paratoner koy.'],
     v: [], r: [tmc('6i/180k-melonpumpkin-farm', 'Şema, dünya dosyası ve anlatım')] },
+  { id: 'vagonsuz-karpuz', name: 'Vagonsuz karpuz farmı', ico: 'pumpkin', kat: 'Bitki', zor: 3, tip: 'oto', boy: '68×9×110', out: [['melon_slice', 39900]],
+    ne: 'Uçan makineler olgun meyveleri kırıp suya iter, su hepsini toplar. Hunili vagon kullanmaz. Karpuz yerine kabak da ekebilirsin: saatte 7.500 kabak, 15.000$ eder.',
+    adim: ['Tarlaya karpuz tohumu ek. Şemada kabak ekili, ikisinden birini seç.', 'Zamanlayıcı huniye 5 yığın eşya koy.', 'Şalteri aç, uçan makineler tarlayı süpürür.', 'Meyveler alttaki suyla tarlanın kenarına akar, oraya depo kur.'],
+    mal: [['Tohum', 2580], ['Podzol ya da toprak', 5268], ['Beyaz boyalı cam', 666], ['Sert buz', 417], ['Tabela', 384], ['Gözlemci', 129], ['Slime bloğu', 128], ['Yapışkan piston', 98], ['Piston', 33], ['Huni', 3]],
+    arti: ['Kemik tozu harcamaz.', 'Çalışmadığı zaman sunucuyu neredeyse hiç yormaz.', 'Tarlanın altına huni döşemen gerekmez.'], eksi: ['Depo şemada yok. Suyun sonuna en az 5 huniyle sandık diz.', 'Kapladığı yere göre geliri düşük.', 'Karpuz ve kabağı aynı anda tam hızda vermez.', 'Ürünün %1,4\'ü yerde kaybolur.'],
+    v: [], r: [tmc('6l/75k-40k-cartless-melonpumpkin-farm', 'Şema ve anlatım')] },
   { id: 'mega-kaktus', name: 'Mega kaktüs farmı', ico: 'cactus', kat: 'Bitki', zor: 4, tip: 'oto', boy: '144×111×130', out: [['cactus', 100000]],
     ne: 'Büyüyen kaktüsün yanındaki bloğa değip kendiliğinden kırılmasına dayanan çok katlı farm. Şeması yaklaşık 139.321 blok.',
     adim: ['Kaktüs kum üstünde büyür.', 'Yeni parça yandaki bloğa değince kırılır, pistona gerek kalmaz.', 'Su kanalları parçaları depoya taşır.'],
@@ -223,12 +229,24 @@ export const DESIGNS = [
     adim: ['Köylünün envanterini baştan 8 yığın tohumla doldur.', 'Köylü buğdayı biçer ve yeniden eker.', 'Ürün sandıkta birikir. Yanına aynısını ekleyerek büyüt.'],
     arti: ['Yeni başlayan için uygun.', 'Küçük ve ucuz.'], eksi: ['Tek modülün geliri çok düşük. Elle kırılan tarla çok daha fazla kazandırır.'],
     v: [], r: [abf(12929, 'Köylülü buğday şeması')] },
+  { id: 'tilki-meyvesi', name: 'Sekiz katlı tilki farmı', ico: 'berry', kat: 'Bitki', zor: 3, tip: 'oto', boy: '23×65×25', out: [['sweet_berries', 54600]],
+    ne: 'Çalılar kendiliğinden büyür, tilkiler olgun meyveyi koparır, hunili vagonlar toplar. Kemik tozu hiç kullanmaz.',
+    adim: ['Tilkileri çiftleştirip çoğalt, her katta 12 tane olsun.', 'Her tilkinin ağzında yenmeyen bir eşya olsun, yoksa meyveleri yer.', 'Zamanlayıcı huniye 41 eşya, sandığa 23 hunili vagon koy.', 'Şalteri aç. İlk vagon geri dönünce farm tam hızına ulaşır.'],
+    mal: [['Beyaz boyalı cam', 6987], ['Kırık taş basamak', 2654], ['Toprak', 2592], ['Tatlı orman meyvesi', 2592], ['Ray', 1694], ['Elektrikli ray', 1280], ['Redstone tozu', 583], ['Redstone bloğu', 144], ['Tilki', 96], ['Hunili vagon', 23], ['Zırh askısı', 14]],
+    arti: ['Kemik tozu ve başka malzeme harcamaz.', 'Başında tuşa basman gerekmez.', 'Tek katla başlayabilirsin, kat başına saatte 6.800 meyve verir.'], eksi: ['96 tilki ister.', 'Raylar için yaklaşık 1.280 altın gider.', 'Kurması uzun sürer.', 'Depo şemada yok. Ürünün çıktığı yere en az 7 huniyle sandık diz.'],
+    v: [], r: [tmc('61/68k-55k-fox-sweet-berries-farm', 'Şema ve anlatım')] },
   { id: 'orman-meyvesi', name: 'Tatlı orman meyvesi farmı', ico: 'berry', kat: 'Bitki', zor: 3, tip: 'oto', out: [['sweet_berries', 135000]], cost: [['bone_meal', 90000]],
     not: 'Masraf ölçülmedi, oyunun kuralından hesaplandı: 1 kemik tozundan en çok 1,5 meyve çıkar. Gerçekte saatte 90.000 ile 108.000 arası toz harcar.',
     ne: 'Olgunlaşan meyveyi tilkiler toplar. Fırlatıcılar çalılara kemik tozu basar, üreticiler de tozu dağıtır. Yanında beklemen gerekmez.',
     adim: ['Fırlatıcılar çalıya kemik tozu basar.', 'Olgun meyveyi tilki toplar, ürün depoya gider.', 'Ayarını değiştirince aynı farm parlayan meyve, pembe yaprak ve kır çiçeği de üretir.'],
     arti: ['Küçük alanda çok yüksek üretim.', 'Allay istemez.', 'Tek farmdan birkaç farklı ürün alırsın.'], eksi: ['Çok kemik tozu yer, tek başına 6-7 tane Dark V3 kemik tozu farmı ister.', 'Tilki yakalaman gerekir.', 'Saatte 135.000 en yüksek ayarın rakamı, diğer ayarlarda düşer.'],
     v: [['zQjXU4rZ45M', 'Yapım videosu', 'ihatefallingblocks']], r: [] },
+  { id: 'orumcek-agi', name: 'Örümcek ağı farmı', ico: 'spider', kat: 'Yaratık', zor: 1, tip: 'el', boy: '6×8×7', out: [['cobweb', 5200]], cost: [['iron_ingot', 42]], gider: 'iksirler',
+    ne: 'Enfeksiyon İksirli armadillolar gümüşçün çıkarır, Örme İksirli gümüşçünler ölünce örümcek ağı bırakır. Ağları makasla sen kırarsın.',
+    adim: ['12 armadilloyu üstteki bölmeye koy.', 'Fırlatıcılara Patlayıcı Enfeksiyon ve Patlayıcı Örme İksiri doldur: saatte 22 ve 44 tane gider.', 'Ahşap düğmeye basıp ilk Enfeksiyon İksirini attır, sonra şalteri aç.', 'Yerine geçip makasla ağa bak ve sol tıkı basılı tut.'],
+    mal: [['Beyaz boyalı cam', 24], ['Düz taş basamak', 18], ['Sandık', 10], ['Huni', 9], ['Redstone tozu', 9], ['Düz taş', 8], ['Ruh kumu', 6], ['Fırlatıcı', 3], ['Tekne', 1], ['Sandıklı tekne', 1], ['Armadillo', 12]],
+    arti: ['6×8×7 yere sığar, 130 blokla kurulur.', 'Bir iksirden ortalama 79 ağ çıkar.', 'Kemik tozu istemez.'], eksi: ['İki çeşit iksir hazırlaman gerekir.', 'Başında durup tuşa basılı tutarsın.', 'Acele II veren fener yoksa saatte 4.500 ağa düşer.'],
+    v: [], r: [tmc('2h/52k-infesting-cobweb-farm', 'Şema ve anlatım')] },
   { id: 'orumcek', name: 'Örümcek farmı', ico: 'spider', kat: 'Yaratık', zor: 2, tip: 'el', boy: '24 platform', out: [['string', 50500], ['spider_eye', 37000]],
     ne: 'Yalnızca örümceklerin doğabildiği platformlardan ip ve örümcek gözü toplar. İkisinin de tanesi 1$ olduğu için gelir iki koldan gelir. Rakam okyanus üstünde, Y=190\'da ölçülmüş.',
     adim: ['Örümcekler çamur platformlarda doğar.', 'Demir golemlere doğru yürüyüp öldürme noktasına düşerler.', 'Sen Ganimet III, Süpürücü Kenar III ve Eklembacaklıların Kıyameti V kılıçla vurursun.'],
@@ -268,11 +286,12 @@ export const DESIGNS = [
     adim: ['Tarla ruh kumuna ekilir.', 'Uçan makine olgun yumruları biçer.', 'Hunili vagonlar ürünü toplar.', 'Yeniden ekeceğin yumruyu ayır, kalanını sat.'],
     arti: ['Kemik tozu harcamaz.', 'Az huni ister, sunucuyu az yorar.', 'Daha küçük de kurulabilir.'], eksi: ['Slime ve bal bloğu gerekir.', 'Yapımcısı Paper ve Spigot sunucularda çalışmayabileceğini söylüyor. Önce küçük bir parçasını dene.'],
     v: [['A4Fmc4AjAq4', 'Yapım videosu, şema açıklamada', 'FrunoCraft']], r: [] },
-  { id: 'cicek', name: 'Otomatik çiçek farmı', ico: 'flower', kat: 'Bitki', zor: 2, tip: 'oto', out: [['poppy', 55000, 'Çiçek (karışık)']], gider: 'kemik tozu',
-    ne: 'Çimene kemik tozu basar, kayan zemin çıkan çiçekleri kırar. Hangi çiçeğin çıkacağı kurduğun biyoma bağlı.',
-    adim: ['Hangi boyayı istiyorsan ona uygun biyomu seç.', 'Fırlatıcılar çimene kemik tozu basar.', 'Zemin kayınca çiçekler düşer ve toplanır.'],
-    arti: ['Boya ihtiyacını tek başına karşılar.', 'Saatte 55.000 çiçek.'], eksi: ['Çiçek 0,10$, kemik tozu ondan pahalı. Satmak için değil boya için kur.'],
-    v: [['iUlb-3VzG_E', 'Yapım videosu', 'Shulkercraft']], r: [] },
+  { id: 'cicek', name: 'Otomatik çiçek farmı', ico: 'flower', kat: 'Bitki', zor: 1, tip: 'oto', boy: '12×5×13', out: [['wheat_seeds', 50740], ['pink_petals', 144800]], cost: [['bone_meal', 21830]],
+    ne: 'Çimene kemik tozu basar, kayan zemin çıkan çiçeği ve otu kırar. Rakam Kiraz Ağacı Korusu için, para en çok otlardan düşen buğday tohumundan gelir.',
+    adim: ['Kiraz Ağacı Korusu\'na kur, pembe yapraklar yalnızca orada bu kadar çok çıkar.', 'Çift sandıkları kemik tozuyla doldur.', 'Şalteri aç. İki fırlatıcı çimene toz basar, zemin kayınca ürün suya düşer.', 'Suyun sonuna sandıklı bir huni sırası kur.'],
+    mal: [['Çimen bloğu', 63], ['Cam', 63], ['Beyaz beton', 26], ['Piston', 16], ['Aktivatör ray', 15], ['Gözlemci', 7], ['Huni', 6], ['Bırakıcı', 6], ['Sandık', 4], ['Fırlatıcı', 2]],
+    arti: ['Küçük, ucuz ve kurması kolay.', 'Başında tuşa basman gerekmez.', 'Çiçek ormanına kurarsan boya için saatte 58.000 karışık çiçek verir.'], eksi: ['Toplama bölümü şemada yok. Hepsini alabilmek için en az 22 huni diz.', 'Yerde çok eşya birikir, sunucuyu yorar.', 'Başka biyomda pembe yaprak çıkmaz, gelir düşer.'],
+    v: [], r: [tmc('8u/58k-flower-farm', 'Şema ve anlatım')] },
   { id: 'damla-tas', name: 'Sivri damla taş farmı', ico: 'drip', kat: 'Taş ve maden', zor: 2, tip: 'oto', boy: '4 kat', out: [['pointed_dripstone', 4200]],
     ne: 'Kendi kendine uzayan sivri damla taşı uçan makineyle kırar. Rakam dört katlı sürüm için. Kat ekledikçe gelir de aynı oranda artar.',
     adim: ['Üstünde su olan damla taş yavaşça uzar.', 'Uçan makine uzayan parçaları kırar.', '10 kat yaklaşık 10.500$, 25 kat 26.250$ eder. Bu iki rakam ölçüm değil, kat sayısına göre hesap.'],
@@ -336,6 +355,13 @@ export const DESIGNS = [
     mal: [['Taş tuğla', 18], ['Sivri damla taş', 12], ['Çamur', 12]],
     arti: ['Çamur 0,20$, kil bloğu 1$.', 'Sıra ekleyerek büyütürsün.'], eksi: ['Çamuru sen koyup kili sen toplarsın.', 'Nether\'da çalışmaz.'],
     v: [], r: [['BlokWay', 'https://blokway.com/en/farms/clay-farm-with-mud/', 'Adım adım yapım']] },
+  { id: 'elle-armadillo', name: 'Fırçalı armadillo farmı', ico: 'scute', kat: 'Hayvan', zor: 1, tip: 'el', boy: '6×10×16', out: [['armadillo_scute', 18000]], cost: [['feather', 4500], ['copper_block', 500], ['oak_log', 562]],
+    not: 'Rakam, fareyi basılı tutunca saniyede 5 fırçalama için. Kontroller menüsünde "Eşyayı Kullanma/Blok Koyma" tuşunu klavyeden bir tuşa atayıp basılı tutarsan farm saatte 72.000 pula kadar çıkar ama 18.000 tüy ister. Tüyün tanesi 7,4$\'ı geçerse zarar edersin. Makro ve autoclicker sunucuda yasak.',
+    ne: 'Armadilloyu fırçaladıkça pul düşer ve bekleme süresi yoktur. Üretici sürekli fırça yapıp önüne atar, sen de tek bir armadilloyu fırçalarsın.',
+    adim: ['Tek bir armadilloyu yerine koy.', 'Tüy, bakır bloğu ve kütüğü üstteki kutulara doldur.', 'Ana elin dışındaki bütün yuvaları taş gibi eşyalarla doldur, böylece fırça hep eline gelir.', 'Şalteri aç, demir kapıya yaslan ve armadilloya bakıp sağ tıkı basılı tut.', 'Her fırça 4 pul verip kırılır, yenisi eline gelir.'],
+    mal: [['Beyaz boyalı cam', 29], ['Huni', 29], ['Beyaz beton', 21], ['Gözlemci', 19], ['Bırakıcı', 16], ['Karşılaştırıcı', 12], ['Üretici', 6], ['Piston', 6], ['Fırlatıcı', 5], ['Armadillo', 1]],
+    arti: ['Çok küçük, tek armadillo yeter.', 'Bir tüy 4 pula, yani 8$\'a dönüşür.', 'Kemik tozu istemez.'], eksi: ['Saatte 4.500 tüy ister. Kurmadan önce bu kadar tüyü nereden alacağını çöz.', 'Başında durup tuşa basılı tutarsın.', 'Şemadaki besleme ve depo shulker kutusuyla çalışır. Kutuların yerine sandık koyup malzemeyi elle doldurman gerekir.'],
+    v: [], r: [tmc('95/72k-manual-armadillo-scute-farm', 'Şema ve anlatım')] },
   { id: 'armadillo-pulu', name: 'Armadillo pulu farmı', ico: 'scute', kat: 'Hayvan', zor: 0, tip: 'oto', boy: '3 armadillo', out: [['armadillo_scute', 23]],
     ne: 'Armadillo 5-10 dakikada bir kendiliğinden pul bırakır, altındaki huniler toplar. 27 blokla kurulan en basit farm.',
     adim: ['Savandan ya da çorak topraklardan üç armadillo getir.', 'Huni zeminli bir ağıla koy.', 'Her armadillo saatte yaklaşık 8 pul bırakır. Hayvan ekledikçe gelir artar.'],
@@ -429,6 +455,11 @@ export const SEMA = Object.fromEntries([
     'mega-creeper': '1315522702492172300/1528162444084510812/72k_1D_Creeper_Farm',
     'oto-baskin': '1315522702492172300/1504568837293473883/Lemon_Iced_1D_Raid_Farm_1.21.2_1_player',
     'yosun-blogu': '1315522702492172300/1476983581451616376/Dustmoss_v2_5x_example_v1.0.6',
+    'elle-armadillo': '1543857326233092178/1545032915488874586/72k_manual_armadillo_scute_farm',
+    'tilki-meyvesi': '1359258171268403331/1422993595945975808/sfr_berry_farm_8_layers_update',
+    'vagonsuz-karpuz': '1357926758434738447/1357926851141697546/Cartless_Pupmkin_Farm',
+    'cicek': '1516580069512974426/1516580070649499708/Simple_3gt_flower_farm',
+    'orumcek-agi': '1382469328401600634/1382469499634319550/Infesting_Weaving_Potion',
     'bal-petegi': '1387162869636010017/1387165546868641832/80_Hive_Autofilling_Honeycomb_Farm',
     'koylu-bugday': '1250538660219060311/1250538662446370846/Wheat_Tower_v006_1_layer',
   }],
@@ -442,11 +473,18 @@ export const SEMA = Object.fromEntries([
   }],
 ].flatMap(([on, son, l]) => Object.entries(l).map(([id, yol]) => [id, on + yol + son])));
 // Tek başına şema dosyası yok ama modelin blokları asıl dosyayla karşılaştırıldı, birebir aynı: sitedeki model iner. Listede olmayan modeller şema olarak verilmez
-export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'cicek', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
+export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
 
 // Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
 export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };
 export const net = (d, P) => gross(d, P) - worth(d.cost ?? [], { ...P, ...PAZAR });
+// Kemik tozunu satın alan için: saatte kaç kemik bloğu gider, blok kaç $'ı geçince farm zarar eder, kârın çoğu toza mı gidiyor
+export const kemik = (d, P) => {
+  const n = (d.cost ?? []).reduce((a, [i, q]) => a + (i === 'bone_block' ? q : i === 'bone_meal' ? q / 9 : 0), 0);
+  return n && { n, sinir: net(d, P) / n + PAZAR.bone_block, az: net(d, P) < gross(d, P) / 4 };
+};
+// Saatlik ürünün doldurduğu çift sandık. yigin: eşya kimliğinden yığın boyu
+export const sandik = (d, yigin) => d.out.reduce((a, [i, q]) => a + q / yigin(i), 0) / 54;
 
 // ---- Oyuncuya göre öneri ----
 // Sınırlar tahmin: öneriler oyunculara kolay ya da zor kalıyorsa bu üç satırı değiştir.

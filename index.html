@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 60 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 64 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="TeSMP Farm Rehberi">
 <meta property="og:image" content="https://tesmp.fadimrak.xyz/logo.png">
@@ -149,6 +149,7 @@ footer{padding-top:24px;color:var(--mute)}
 .tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
 .card{background-position:0 10px;display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
 .card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}
+.uyari{max-width:none;margin:16px 0;padding:14px 18px;background:#2a2410;box-shadow:inset 0 0 0 2px #7a6420;color:#f3e3ae}.uyari h3,#design .uyari h3{margin:0 0 6px;color:var(--warn)}.uyari ul{margin:0;padding-left:20px}.uyari li+li{margin-top:6px}.uyari a{color:inherit}
 .card p{color:#d5d7de}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tags span{padding:3px 10px;background:#17181c;box-shadow:inset 0 0 0 2px #454955}
 dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#fff;background:var(--card);box-shadow:inset 0 0 0 4px var(--hi)}dialog[open]{animation:rise .25s steps(6)}dialog::backdrop{background:#000c}
 #design article{padding:26px}#design header{display:flex;gap:16px;align-items:center}#design h2{margin:0;font-size:clamp(23px,4vw,32px)}#design header button{width:auto;margin-left:auto;align-self:start}
@@ -206,6 +207,11 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <section id="farmlar">
 <h2>En çok kazandıran farmlar</h2>
 <p class="mute">Karta dokun: 3D modeli, varsa şeması, nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
+<div class="uyari"><h3>Kurmadan önce</h3><ul>
+<li>Kemik tozunu dışarıdan alıyorsan toz isteyen farmların kârı düşer, bazılarında neredeyse hiç kalmaz.</li>
+<li>Farm yalnızca sen yanındayken çalışır. Chunk loader çalışmıyor, <code>/afk</code> seni farmdan uzağa taşır.</li>
+<li>Gelirler brüttür, fiyatlar düşebilir. Son değişiklikler <a href="#nerftakip">nerf takibinde</a>.</li>
+</ul></div>
 <h3 style="margin-top:22px">Ne arıyorsun?</h3>
 <div id="best"></div>
 <div class="form tight">
@@ -238,6 +244,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <section id="fiyat">
 <h2>Fiyat listesi</h2>
 <label style="max-width:420px;margin:12px 0">Eşya ara<input id="q" type="search" placeholder="örn. reçine"></label>
+<p class="uyari">Bunlar sunucunun satın aldığı fiyatlar. Satmadan önce <code>/siparis</code> ve <code>/ah</code> menülerine bak, oyuncular daha fazla veriyor olabilir.</p>
 <div class="scroll"><table id="prices"></table></div>
 <p class="mute" id="priceNote" style="margin-top:8px"></p>
 </section>
@@ -245,6 +252,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <section id="cevir">
 <h2>Çevirince kâr edenler</h2>
 <p class="mute">Oyundaki bütün tarifler ve köylü takasları fiyat tablosuyla karşılaştırıldı. Maliyet, malzemeyi sunucuya satsan alacağın paradır.</p>
+<p class="uyari">Kâr, malzemeyi kendin topladıysan geçerli. Oyuncudan daha pahalıya alıyorsan önce aradaki farkı çıkar.</p>
 <h3 style="margin-top:20px">Craft ve fırın</h3><div class="scroll"><table id="crafts"></table></div>
 <h3 style="margin-top:28px">Köylü ve seyyar tüccar</h3><div class="scroll"><table id="trades"></table></div>
 <p class="mute" style="margin-top:8px">İyileştirilmiş: zombi köylüyken senin iyileştirdiğin köylünün kalıcı indirimi. Zümrüt, sunucu fiyatından sayıldı.</p>
@@ -263,6 +271,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 </form>
 <datalist id="items"></datalist>
 <p id="calcOut" class="panel" style="max-width:none;border-top:0" aria-live="polite"></p>
+<p class="uyari">Bu hesap saatlik masrafı düşmez. Farm kemik tozu, TNT ya da iksir harcıyorsa gerçek kâr daha düşüktür.</p>
 <h3 style="margin-top:28px">Hangi spawner daha değerli?</h3>
 <p class="mute">Yaratık başına değer, vanilla ganimet ortalamasıyla hesaplandı. Sunucunun spawnerı farklı verebilir. Son sütun, yukarıdaki maliyet ve süreye göre parasını çıkarması için gereken hız.</p>
 <div class="scroll"><table id="spawners"></table></div>
@@ -320,7 +329,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -481,7 +490,7 @@ let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');
 $('dcats').innerHTML = ['', ...Object.keys(KAT)].map((k) => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k || 'Hepsi'} <span class="num">${DESIGNS.filter((d) => !k || d.kat === k).length}</span></button>`).join('');
 $('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; dcat = b.dataset.cat; dmax = 24; for (const x of $('dcats').children) x.setAttribute('aria-pressed', x === b); drawCards(); };
-const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? '<span class="warn">Kemik tozu ister</span>' : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
+const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? `<span class="${kemik(d, P).az ? 'bad">Tozu satın alırsan kârsız' : 'warn">Kemik tozu ister'}</span>` : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
 function drawFor(p) {
   const s = suit(p, P), int = (n) => nf(0).format(n);
   const why = [s.likes.yaratik && 'Çok yaratık kesiyor, yaratık farmları öne alındı.', s.likes.kazi && 'Çok blok kırıyor, taş ve maden farmları öne alındı.', s.likes.sakin && 'Az blok kırıp az yaratık kesiyor, kendi kendine çalışan farmlar öne alındı.'].filter(Boolean).join(' ');
@@ -499,6 +508,20 @@ function drawCards() {
 }
 for (const id of ['dq', 'dzor', 'dtip', 'dozl', 'dsort']) $(id).addEventListener('input', () => { dmax = 24; drawCards(); });
 $('moreCards').onclick = () => { const next = $('cards').children.length; dmax = 99; drawCards(); $('cards').children[next].focus({ preventScroll: true }); };
+const yigin = new Map(D.list.map(([n, , s]) => [n, s]));
+// Kartın başındaki uyarılar: fiyat değişince kendiliğinden güncellenir
+function uyarilar(d) {
+  const l = [], k = kemik(d, P), c = sandik(d, (i) => yigin.get(names[i]) ?? 64), int = (n) => nf(0).format(n);
+  if (k) l.push(`Kemik tozunu dışarıdan alıyorsan ${k.az ? 'bu farm kârlı değil' : 'kâr düşer'}. Saatte ${int(k.n)} kemik bloğu ister, tanesi ${usd(PAZAR.bone_block)} iken ${usd(income.get(d))} gelirden elinde ${usd(net(d, P))} kalır. Blok ${nf(1).format(Math.floor(k.sinir * 10) / 10)}$'ı geçerse zarar edersin.`);
+  else if (OZL.kemik(d)) l.push('Kemik tozu da harcar, miktarı ölçülmediği için gelirden düşülmedi. Tozu dışarıdan alıyorsan bu farm kâr etmeyebilir.');
+  for (const [i] of d.out) { // yeni nerf: son 30 gündeki en eski fiyatla karşılaştır
+    const h = D.history.findLast((h) => h.name === names[i] && Date.now() - Date.parse(h.d) < 30 * 864e5);
+    if (h && P[i] < h.from * .9) l.push(`${names[i]} yeni nerflendi: ${h.d.split('-').reverse().join('.')} öncesinde ${usd(h.from)} idi, şimdi ${usd(P[i])}. Yine düşebilir, bu farma büyük para bağlama.`);
+  }
+  if (c >= 10 && !d.eksi.some((x) => /çift sandık/.test(x))) l.push(`Tam verimde saatte ${int(c)} çift sandık doldurur. Sunucuda shulker kutusu yok, depoyu baştan büyük kur.`);
+  if (d.not || d.teorik) l.push(d.not ?? 'Bu gelir ölçülmedi, hesaplandı.');
+  return l.length ? `<div class="uyari"><h3>Kurmadan önce</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+}
 function drawDesign(d) {
   const g = income.get(d), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
   const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '';
@@ -506,7 +529,7 @@ function drawDesign(d) {
   dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
 <div id="model"><div><div class="sahne"><p class="bos">3D model yükleniyor…</p></div></div></div>
 <div class="big num">${usd(g)}<small class="mute"> /saat</small></div><p class="mute">Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
-${d.not || d.teorik ? `<p class="warn">${esc(d.not ?? 'Bu gelir ölçülmedi, hesaplandı.')}</p>` : ''}
+${uyarilar(d)}
 <dl>${fact('Zorluk', zor(d))}${fact('Çalışma', TIP[d.tip] ?? 'Belirtilmemiş')}${fact('Boyut', d.boy && esc(d.boy))}${fact('1M$ süresi', million(net(d, P)))}</dl>
 <p>${esc(d.ne)}</p>
 <div class="cols"><div><h3>Nasıl çalışır?</h3><ol>${li(d.adim)}</ol>${examples(d)}</div>

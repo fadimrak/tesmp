@@ -1,7 +1,7 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
@@ -12,7 +12,7 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
-assert.equal(DESIGNS.length, 60); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 60);
+assert.equal(DESIGNS.length, 64); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 64);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
 for (const c of [['bone_block', 1], ['bone_meal', 9]]) assert.equal(net({ out: [['a', 10]], cost: [c] }, { a: 3, bone_block: 3, bone_meal: 1 / 3 }), 22); // masraf sunucu değil oyuncu fiyatından
 for (const d of DESIGNS) {
@@ -46,6 +46,9 @@ const mn = cevir([mt('1', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Par
 assert.deepEqual(mn, { t: '5', l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
 const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
 assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100 && !Number.isNaN(Date.parse(menu.t)), 'menü dosyası bozuk');
+// Kemik tozu uyarısı: başabaş fiyatından alınınca elde sıfır kalır, toz istemeyen farmda uyarı çıkmaz
+const tz = { out: [['a', 100]], cost: [['bone_block', 5], ['bone_meal', 45], ['b', 2]] }, tp = { a: 1, b: 5 }, tk = kemik(tz, tp);
+assert.deepEqual([tk.n, tk.sinir, tk.az], [10, 9, true]); assert.equal(kemik({ out: [['a', 1]], cost: [['b', 1]] }, tp), 0); assert.equal(sandik({ out: [['a', 6912], ['b', 54]] }, (i) => (i === 'b' ? 1 : 64)), 3);
 // Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
 for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
 for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);
