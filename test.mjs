@@ -1,7 +1,7 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, PAZAR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
@@ -49,6 +49,9 @@ assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].ev
 // Kemik tozu uyarısı: başabaş fiyatından alınınca elde sıfır kalır, toz istemeyen farmda uyarı çıkmaz
 const tz = { out: [['a', 100]], cost: [['bone_block', 5], ['bone_meal', 45], ['b', 2]] }, tp = { a: 1, b: 5 }, tk = kemik(tz, tp);
 assert.deepEqual([tk.n, tk.sinir, tk.az], [10, 9, true]); assert.equal(kemik({ out: [['a', 1]], cost: [['b', 1]] }, tp), 0); assert.equal(sandik({ out: [['a', 6912], ['b', 54]] }, (i) => (i === 'b' ? 1 : 64)), 3);
+// Toz ayarı: kendi üretince (blok 0$) toz masrafı kalkar ama zarar sınırı değişmez, pahalı blokta farm zarara geçer
+const eski = { ...PAZAR }; Object.assign(PAZAR, { bone_block: 0, bone_meal: 0 }); assert.deepEqual([net(tz, tp), kemik(tz, tp).sinir, kemik(tz, tp).az], [90, 9, false]);
+Object.assign(PAZAR, { bone_block: 10, bone_meal: 10 / 9 }); assert.equal(Math.round(net(tz, tp)), -10); Object.assign(PAZAR, eski);
 // Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
 for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
 for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);

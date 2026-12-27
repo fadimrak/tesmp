@@ -146,7 +146,7 @@ footer{padding-top:24px;color:var(--mute)}
 #best{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:10px 0 28px;padding:4px}
 #best a{padding:9px 12px;font-size:16px;line-height:1.4;color:#fff;text-decoration:none;background:#1c1f29;box-shadow:inset 0 0 0 2px #444956;transition:background .12s steps(2)}#best a:hover{background:#2c3040;box-shadow:inset 0 0 0 2px #fff}#best span{display:block;color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 12px}.chips button{width:auto}.chips button[aria-pressed=true]{background-color:#3c7a10;box-shadow:inset 2px 2px 0 #8fd957,inset -2px -4px 0 #234a08,0 0 0 2px #fff}
-.tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
+label[hidden]{display:none}.card .big.eksi,#design .big.eksi{color:var(--bad);text-shadow:none}.tight{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0}.wide{max-width:420px;display:block;margin:0 auto}.wide[hidden]{display:none}
 .card{background-position:0 10px;display:flex;flex-direction:column;color:#fff;text-decoration:none;border-top:0}.card::before{content:"";position:absolute;inset:4px 4px auto;height:6px;background:var(--c)}
 .card .slot,#design .slot{width:64px;height:64px}.card .slot .ico,#design .slot .ico{width:48px;height:48px}.card h3{margin:0;text-wrap:balance}.card:hover h3{color:#ff5}.card header{margin:6px 0 14px}#forPlayer h2{margin-top:48px;overflow-wrap:anywhere}
 .uyari{max-width:none;margin:16px 0;padding:14px 18px;background:#2a2410;box-shadow:inset 0 0 0 2px #7a6420;color:#f3e3ae}.uyari h3,#design .uyari h3{margin:0 0 6px;color:var(--warn)}.uyari ul{margin:0;padding-left:20px}.uyari li+li{margin-top:6px}.uyari a{color:inherit}
@@ -208,7 +208,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <h2>En çok kazandıran farmlar</h2>
 <p class="mute">Karta dokun: 3D modeli, varsa şeması, nasıl çalıştığı, malzemesi, artıları, eksileri ve yapım videosu açılır.</p>
 <div class="uyari"><h3>Kurmadan önce</h3><ul>
-<li>Kemik tozunu dışarıdan alıyorsan toz isteyen farmların kârı düşer, bazılarında neredeyse hiç kalmaz.</li>
+<li>Kemik tozunu dışarıdan alıyorsan toz isteyen farmların kârı düşer, bazılarında neredeyse hiç kalmaz. Aşağıdaki kemik tozu ayarını seç, liste gerçek kâra göre sıralansın.</li>
 <li>Farm yalnızca sen yanındayken çalışır. Chunk loader çalışmıyor, <code>/afk</code> seni farmdan uzağa taşır.</li>
 <li>Gelirler brüttür, fiyatlar düşebilir. Son değişiklikler <a href="#nerftakip">nerf takibinde</a>.</li>
 </ul></div>
@@ -216,11 +216,14 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <div id="best"></div>
 <div class="form tight">
 <label>Farm ara<input id="dq" type="search" placeholder="ad ya da eşya"></label>
+<label>Kemik tozunu<select id="dtoz"><option value="">Sayma</option><option value="al">Alıyorum</option><option value="uret">Üretiyorum</option></select></label>
+<label hidden>Blok fiyatı ($)<input id="dtozf" type="number" min="0.5" step="0.5" inputmode="decimal"></label>
 <label>Zorluk<select id="dzor"><option value="5">Fark etmez</option><option value="1">Kolay olsun</option><option value="2">En fazla orta</option></select></label>
 <label>Çalışma<select id="dtip"><option value="">Fark etmez</option><option value="oto">Otomatik</option><option value="yari">Yarı otomatik</option><option value="el">Başında durulan</option></select></label>
 <label>Özellik<select id="dozl"><option value="">Fark etmez</option><option value="bedava">Masrafsız çalışan</option><option value="kemik">Kemik tozu tüketen</option><option value="tnt">TNT tüketen</option><option value="sema">Şeması olan</option></select></label>
 <label>Sırala<select id="dsort"><option value="g">Gelire göre</option><option value="z">Kolaya göre</option></select></label>
 </div>
+<p id="tozNot" class="mute" aria-live="polite" hidden></p>
 <div id="dcats" class="chips" role="group" aria-label="Farm türü"></div>
 <div class="picks" id="cards"></div>
 <p id="noCard" hidden>Bu aramaya uyan farm yok. Seçimlerinden birini genişlet.</p>
@@ -231,7 +234,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <h2>Gelirler nasıl hesaplandı?</h2>
 <div class="panel">
 <p>Farm gelirleri TeSMP'nin güncel eşya satış fiyatları ve tasarımcıların yayımladığı üretim kapasiteleri üzerinden hesaplanmaktadır. Gerçek kazançlar sunucu performansı, aktif oyuncu sayısı, mob limitleri, büyüme hızı, toplama verimliliği ve satış fiyatlarındaki değişikliklere bağlı olarak farklılık gösterebilir. Belirtilen gelirler garanti edilmez. Farm kurmadan önce sunucu kurallarını ve tasarımın sürüm uyumluluğunu kontrol ediniz.</p>
-<p>Sıralama brüt gelire göre. Kurulum masrafı ve kemik tozu gibi harcanan malzeme gelirden düşülmedi. Miktarı bilinen TNT, toprak ve deniz otu masrafı kartın içinde ayrıca yazıyor. Tasarımların hepsi TeSMP'de denenmedi.</p>
+<p>Kemik tozu ayarını seçmediysen sıralama brüt gelire göre. Kurulum masrafı ve kemik tozu gibi harcanan malzeme gelirden düşülmedi. Miktarı bilinen TNT, toprak ve deniz otu masrafı kartın içinde ayrıca yazıyor. Tasarımların hepsi TeSMP'de denenmedi.</p>
 <p>TeSMP'de makro, dupe ve Nether çatısına çıkmak yasaktır. Ayrıca <code>/sell</code> komutu önce oyuncuların açık siparişlerini doldurduğu için gerçekleşen satış geliri listedeki değerlerden farklı olabilir.</p>
 <p style="margin:0">Resmî sayfalar: <a href="https://tesmp.net/blog/satis-fiyatlari">satış fiyatları</a>, <a href="https://tesmp.net/s/oyun-kurallari">oyun kuralları</a>, <a href="https://tesmp.net/s/komutlar">komutlar</a>.</p>
 </div>
@@ -482,7 +485,20 @@ const million = (p) => { if (p <= 0) return '–'; const h = 1e6 / p; return h <
 
 // ---- Farm kartları ----
 const KAT = { Bitki: '#5fbf3f', 'Yaratık': '#e8503f', Hayvan: '#ffd84a', 'Demir ve altın': '#c4c4c4', 'Taş ve maden': '#b06bea' }, TIP = { oto: 'Otomatik', yari: 'Yarı otomatik', el: 'Başında durulur' };
-const income = new Map(DESIGNS.map((d) => [d, gross(d, P)])), ranked = [...DESIGNS].sort((a, b) => income.get(b) - income.get(a));
+// Kemik tozu ayarı: '' brüt gelir, 'al' tozu satın alan, 'uret' kendi üreten. PAZAR değişince net ve uyarılar da ona uyar
+const income = new Map(), ranked = [...DESIGNS], BLOK = PAZAR.bone_block;
+let toz;
+function tozAyar() {
+  const f = +$('dtozf').value; toz = $('dtoz').value;
+  PAZAR.bone_block = toz === 'uret' ? 0 : toz && f > 0 ? f : BLOK; PAZAR.bone_meal = PAZAR.bone_block / 9;
+  for (const d of DESIGNS) income.set(d, (toz ? net : gross)(d, P));
+  ranked.sort((a, b) => income.get(b) - income.get(a));
+  $('dtozf').parentElement.hidden = toz !== 'al'; $('tozNot').hidden = !toz;
+  const eksik = DESIGNS.filter((d) => /kemik/.test(d.gider)).map((d) => d.name).join(', ');
+  $('tozNot').textContent = `Rakamlar masraf çıkınca kalan. ${toz === 'al' ? `Kemik bloğunun tanesi ${usd(PAZAR.bone_block)} sayıldı.` : 'Kemik tozu bedava sayıldı, kendi tozun yetmezse kâr düşer.'}${eksik && toz === 'al' ? ` Toz miktarı bilinmediği için düşülmeyenler: ${eksik}.` : ''}`;
+}
+[$('dtoz').value, $('dtozf').value] = store.get('toz', ['', BLOK]); tozAyar();
+for (const id of ['dtoz', 'dtozf']) $(id).addEventListener('input', () => { store.set('toz', [$('dtoz').value, $('dtozf').value]); tozAyar(); drawCards(); if (who) drawFor(who); });
 const zor = (d) => `<span class="${d.zor < 2 ? 'good' : d.zor < 4 ? 'warn' : 'bad'}">${ZOR[d.zor]}</span>`;
 const OZL = { kemik: (d) => /kemik/.test(d.gider) || d.cost?.some(([i]) => /^bone_/.test(i)), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => SEMA[d.id] || BIREBIR.includes(d.id) };
 const item = ([i, , t]) => t ? esc(t) : nm(i); // karışık ürünlerin kendi adı var
@@ -490,7 +506,7 @@ let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');
 $('dcats').innerHTML = ['', ...Object.keys(KAT)].map((k) => `<button type="button" data-cat="${k}" aria-pressed="${!k}">${k || 'Hepsi'} <span class="num">${DESIGNS.filter((d) => !k || d.kat === k).length}</span></button>`).join('');
 $('dcats').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; dcat = b.dataset.cat; dmax = 24; for (const x of $('dcats').children) x.setAttribute('aria-pressed', x === b); drawCards(); };
-const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num">${usd(income.get(d))}<small class="mute">/saat</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? `<span class="${kemik(d, P).az ? 'bad">Tozu satın alırsan kârsız' : 'warn">Kemik tozu ister'}</span>` : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
+const card = (d, id = '') => `<a class="panel pick card" ${id} href="#t-${d.id}" style="--c:${KAT[d.kat]}"><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${ranked.indexOf(d) + 1}. sıra</span><h3>${esc(d.name)}</h3></div></header><div class="big num${income.get(d) < 0 ? ' eksi' : ''}">${usd(income.get(d))}<small class="mute">/saat${toz ? ' net' : ''}</small></div><p>${d.out.slice(0, 3).map((o) => `${nf(0).format(o[1])} ${item(o)}`).join(', ')}${d.out.length > 3 ? ` ve ${d.out.length - 3} ürün daha` : ''}</p><div class="tags">${zor(d)}${d.tip ? `<span>${TIP[d.tip]}</span>` : ''}${d.boy ? `<span>${esc(d.boy)}</span>` : ''}${OZL.kemik(d) ? `<span class="${kemik(d, P).az ? 'bad">Tozu satın alırsan kârsız' : 'warn">Kemik tozu ister'}</span>` : ''}${OZL.tnt(d) ? '<span class="warn">TNT ister</span>' : ''}${net(d, P) < 0 ? '<span class="bad">Satışı zarar</span>' : ''}</div></a>`;
 function drawFor(p) {
   const s = suit(p, P), int = (n) => nf(0).format(n);
   const why = [s.likes.yaratik && 'Çok yaratık kesiyor, yaratık farmları öne alındı.', s.likes.kazi && 'Çok blok kırıyor, taş ve maden farmları öne alındı.', s.likes.sakin && 'Az blok kırıp az yaratık kesiyor, kendi kendine çalışan farmlar öne alındı.'].filter(Boolean).join(' ');
@@ -512,7 +528,11 @@ const yigin = new Map(D.list.map(([n, , s]) => [n, s]));
 // Kartın başındaki uyarılar: fiyat değişince kendiliğinden güncellenir
 function uyarilar(d) {
   const l = [], k = kemik(d, P), c = sandik(d, (i) => yigin.get(names[i]) ?? 64), int = (n) => nf(0).format(n);
-  if (k) l.push(`Kemik tozunu dışarıdan alıyorsan ${k.az ? 'bu farm kârlı değil' : 'kâr düşer'}. Saatte ${int(k.n)} kemik bloğu ister, tanesi ${usd(PAZAR.bone_block)} iken ${usd(income.get(d))} gelirden elinde ${usd(net(d, P))} kalır. Blok ${nf(1).format(Math.floor(k.sinir * 10) / 10)}$'ı geçerse zarar edersin.`);
+  if (k) {
+    const g = gross(d, P), kalan = net(d, P), sinir = nf(1).format(Math.floor(k.sinir * 10) / 10) + '$';
+    l.push(toz === 'uret' ? `Kendi kemik tozunla çalıştırmak için saatte ${int(k.n)} kemik bloğu üretmen gerekir. Eksiğini tanesi ${sinir}'dan pahalıya alırsan o kısım zarar ettirir.`
+      : `Kemik tozunu dışarıdan alıyorsan ${k.az ? 'bu farm kârlı değil' : 'kâr düşer'}. Saatte ${int(k.n)} kemik bloğu ister, tanesi ${usd(PAZAR.bone_block)} iken ${kalan < 0 ? `saatte ${usd(-kalan)} zarar edersin` : `${usd(g)} gelirden elinde ${usd(kalan)} kalır`}. Zarar etmemek için bloğu en fazla ${sinir}'dan al.`);
+  }
   else if (OZL.kemik(d)) l.push('Kemik tozu da harcar, miktarı ölçülmediği için gelirden düşülmedi. Tozu dışarıdan alıyorsan bu farm kâr etmeyebilir.');
   for (const [i] of d.out) { // yeni nerf: son 30 gündeki en eski fiyatla karşılaştır
     const h = D.history.findLast((h) => h.name === names[i] && Date.now() - Date.parse(h.d) < 30 * 864e5);
@@ -523,18 +543,18 @@ function uyarilar(d) {
   return l.length ? `<div class="uyari"><h3>Kurmadan önce</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
 }
 function drawDesign(d) {
-  const g = income.get(d), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
+  const g = gross(d, P), n = ranked.indexOf(d), li = (l) => l.map((x) => `<li>${esc(x)}</li>`).join(''), fact = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
   const near = (x, t) => x ? `<a href="#t-${x.id}" data-near="${x.id}">${t}: ${esc(x.name)}</a>` : '';
   const line = (o, c, F = P) => `<li><span>${nf(0).format(o[1])} ${item(o)} <span class="mute num">× ${usd(F[o[0]])}</span></span><b class="num ${c}">${usd(F[o[0]] * o[1])}</b></li>`;
   dlg.innerHTML = `<article><header><span class="slot">${img(d.ico)}</span><div><span class="mute">${n + 1}. sıra, ${esc(d.kat.toLocaleLowerCase('tr'))}</span><h2 id="dname">${esc(d.name)}</h2></div><button type="button" data-close>Kapat</button></header>
 <div id="model"><div><div class="sahne"><p class="bos">3D model yükleniyor…</p></div></div></div>
-<div class="big num">${usd(g)}<small class="mute"> /saat</small></div><p class="mute">Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
+<div class="big num${income.get(d) < 0 ? ' eksi' : ''}">${usd(income.get(d))}<small class="mute"> /saat${toz ? ' net' : ''}</small></div><p class="mute">${toz ? `Tam verimde masraf çıkınca kalan. Brüt gelir ${usd(g)}.` : `Tam verimde brüt gelir. Farm %70-85 verimle çalışırsa ${usd(g * .7)} ile ${usd(g * .85)} arası.`}${d.gider ? ` Harcanan ${esc(d.gider)} düşülmedi.` : ''}</p>
 ${uyarilar(d)}
 <dl>${fact('Zorluk', zor(d))}${fact('Çalışma', TIP[d.tip] ?? 'Belirtilmemiş')}${fact('Boyut', d.boy && esc(d.boy))}${fact('1M$ süresi', million(net(d, P)))}</dl>
 <p>${esc(d.ne)}</p>
 <div class="cols"><div><h3>Nasıl çalışır?</h3><ol>${li(d.adim)}</ol>${examples(d)}</div>
 <div><h3>Saatlik ürün</h3><ul class="sum">${d.out.map((o) => line(o, 'good')).join('')}</ul>
-${d.cost ? `<h3>Saatlik gider</h3><ul class="sum">${d.cost.map((o) => line(o, 'bad', { ...P, ...PAZAR })).join('')}<li><span>Kalan</span><b class="num ${net(d, P) < 0 ? 'bad' : 'good'}">${usd(net(d, P))}</b></li></ul><p class="mute" style="margin-top:8px">${d.cost.some(([i]) => PAZAR[i]) ? `Kemik bloğu oyuncuların sattığı fiyattan hesaplandı, tanesi ${usd(PAZAR.bone_block)}. Kendin üretirsen ya da ucuza bulursan kalan artar.` : 'Gider, sunucunun satış fiyatından sayıldı. Daha pahalıya alırsan kalan azalır.'}</p>` : ''}
+${d.cost ? `<h3>Saatlik gider</h3><ul class="sum">${d.cost.map((o) => line(o, 'bad', { ...P, ...PAZAR })).join('')}<li><span>Kalan</span><b class="num ${net(d, P) < 0 ? 'bad' : 'good'}">${usd(net(d, P))}</b></li></ul><p class="mute" style="margin-top:8px">${d.cost.some(([i]) => i in PAZAR) ? toz === 'uret' ? 'Kemik tozunu kendin ürettiğin için bedava sayıldı.' : `Kemik bloğu ${toz ? 'girdiğin' : 'oyuncuların sattığı'} fiyattan hesaplandı, tanesi ${usd(PAZAR.bone_block)}. Kendin üretirsen ya da ucuza bulursan kalan artar.` : 'Gider, sunucunun satış fiyatından sayıldı. Daha pahalıya alırsan kalan azalır.'}</p>` : ''}
 ${d.mal ? `<h3>Malzemeler</h3><ul class="sum">${d.mal.map(([t, q]) => `<li><span>${esc(t)}</span><b class="num">${nf(0).format(q)}</b></li>`).join('')}</ul>` : ''}
 <h3>Artıları</h3><ul class="pro">${li(d.arti)}</ul><h3>Eksileri</h3><ul class="con">${li(d.eksi)}</ul></div></div>
 <div class="near">${near(ranked[n - 1], 'Önceki')}${near(ranked[n + 1], 'Sonraki')}</div></article>`;
