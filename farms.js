@@ -78,7 +78,7 @@ export const DESIGNS = [
     ne: 'Kakaoyu kemik tozuyla anında büyütüp mekanik olarak kıran küçücük farm. 8×8×8 blokluk yerden saatte 119.960 çekirdek çıkıyor.',
     adim: ['Orman kütüğüne kakao ekilir.', 'Fırlatıcılar kemik tozu basar, kakao olgunlaşır.', 'Düzenek kakaoyu kırar, çekirdekler depoya gider.', 'Yeniden ekmek için başında durman gerekir.'],
     arti: ['Çok az yer kaplar.', 'Üretimi alanına göre çok yüksek.', 'Yer altına kolayca gizlenir.'], eksi: ['Çekirdek başına yaklaşık 1 kemik tozu harcar. Tam hızda saatte 119.700 toz, yani 13.300 kemik bloğu eder.', 'Yönü önemlidir, videodaki yönle kur.', 'Tam hızda saatte 35 çift sandık doldurur.'],
-    not: 'Tam hız için Kontroller menüsünde "Eşyayı Kullanma/Blok Koyma" tuşunu klavyeden bir tuşa ata ve onu basılı tut. Fareyi basılı tutarsan saniyede en fazla 5 kez ekersin: saatte 36.000 çekirdek, toz çıkınca 24.000$ kalır. Makro ve autoclicker sunucuda yasak.',
+    not: 'Tam hız için Kontroller menüsünde "Eşyayı Kullanma/Blok Koyma" tuşunu klavyeden bir tuşa ata ve onu basılı tut. Fareyi basılı tutarsan saniyede en fazla 5 kez ekersin: saatte 36.000 çekirdek, toz çıkınca 4.000$ kalır. Makro ve autoclicker sunucuda yasak.',
     v: [['Z2PXH_LjBA4', 'Yapım videosu', 'ihatefallingblocks']], r: [tmc('7i/120k-cocoa-beans-farm', 'Şema ve anlatım')] },
   { id: 'ucan-hibrit', name: 'Uçan makineli kabak-karpuz', ico: 'pumpkin', kat: 'Bitki', zor: 3, tip: 'oto', out: [['melon_slice', 150000], ['pumpkin', 30000]],
     ne: 'Her sapa ayrı piston koymak yerine bütün tarlayı uçan makineyle biçen tasarım. Ürünü hunili vagonlar toplar.',
@@ -185,7 +185,7 @@ export const DESIGNS = [
   { id: 'kemik-tozu', name: 'Otomatik kemik tozu farmı', ico: 'moss', kat: 'Bitki', zor: 2, tip: 'oto', boy: '15×29×28', out: [['bone_meal', 14800]],
     ne: 'Taş jeneratöründen çıkan blokları yosuna çevirir, üstünde çıkan bitkileri gübre varilinde kemik tozu yapar. Dark V3 tasarımı altı modül, toplam 3.359 blok.',
     adim: ['Jeneratör sürekli taş üretir.', 'Kemik tozu taşı yosuna çevirir, üstünde bitkiler çıkar.', 'Bitkiler gübre varilinde yeniden kemik tozu olur.'],
-    arti: ['Dışarıdan malzeme istemez.', 'Pirozom ve kakao farmlarını besler.'], eksi: ['Tozu doğrudan satmak az kazandırır, başka farmda kullan.'],
+    arti: ['Dışarıdan malzeme istemez.', 'Pirozom ve kakao farmlarını besler.'], eksi: ['Tozu sunucuya satmak az kazandırır. Bloğa çevirip oyunculara sat ya da başka farmda kullan.'],
     v: [], r: [abf(1684, 'Dark V3 şeması')] },
   { id: 'bataklik-slime', name: 'Bataklık slime farmı', ico: 'slime', kat: 'Yaratık', zor: 1, tip: 'oto', out: [['slime_ball', 7000]],
     ne: 'Bataklıkta ya da mangrov bataklığında kendiliğinden doğan slime\'ları toplar. Allay ya da Sızma İksiri istemez.',
@@ -243,7 +243,7 @@ export const DESIGNS = [
   { id: 'damla-yapragi', name: 'Büyük damla yaprağı farmı', ico: 'leaf', kat: 'Bitki', zor: 3, out: [['big_dripleaf', 104000]], cost: [['bone_meal', 104000]],
     ne: 'Damla yaprağını kemik tozuyla büyütüp kayan bir zeminle kırar. Kemik tozunu sandıklı tekne dağıtır.',
     adim: ['Fırlatıcıları baştan kemik tozuyla doldur.', 'Toz yaprağı anında uzatır.', 'Zemin kayınca yaprak kırılır ve toplanır.'],
-    arti: ['Küçük alanda yüksek üretim.', 'Yaratık sınırından etkilenmez.', 'Otomatik kemik tozu farmına bağlanabilir.'], eksi: ['Her yaprak 1 kemik tozu yer, toz gelirin üçte ikisini götürür.', 'Tekneleri doğru yere koymak ustalık ister, yapımcının bunun için ayrı bir videosu var.'],
+    arti: ['Küçük alanda yüksek üretim.', 'Yaratık sınırından etkilenmez.', 'Otomatik kemik tozu farmına bağlanabilir.'], eksi: ['Her yaprak 1 kemik tozu yer. Satın alınan toz yapraktan pahalı, kendi kemik tozu farmın yoksa kurma.', 'Tekneleri doğru yere koymak ustalık ister, yapımcının bunun için ayrı bir videosu var.'],
     v: [['mWdCm-_FcmA', 'Farm tanıtımı', 'ihatefallingblocks']], r: [] },
   { id: 'overworld-altin', name: 'Overworld altın farmı', ico: 'gold', kat: 'Demir ve altın', zor: 4, tip: 'el', out: [['gold_block', 1030], ['rotten_flesh', 67000]],
     ne: 'Büyük Nether portallarının Overworld tarafında doğan zombileşmiş piglinleri kullanır, Nether çatısına çıkman gerekmez. Saatte yaklaşık 67.000 altın parçası, 1.850 külçe ve 67.000 çürük et verir. Altının geliri blok karşılığıdır.',
@@ -276,7 +276,7 @@ export const DESIGNS = [
   { id: 'parlayan-meyve', name: 'Parlayan meyve farmı', ico: 'glowberry', kat: 'Bitki', zor: 1, out: [['glow_berries', 11000]], cost: [['bone_meal', 11000]],
     ne: 'Mağara sarmaşığına kemik tozu basıp çıkan meyveyi toplar. Malzemesi bir avuç blok, iki sandık ve birkaç huni.',
     adim: ['Fırlatıcı sarmaşığa kemik tozu basar.', 'Gözlemci meyveyi görür ve düzenek toplar.', 'Meyveler hunilerden sandığa iner.'],
-    arti: ['Çok küçük ve ucuz.', 'Parlayan meyvenin tanesi 0,75$.'], eksi: ['Her meyve 1 kemik tozu yer.', 'Tasarım 1.17 için yapılmış, bugünkü sürümde önce dene.'],
+    arti: ['Çok küçük ve ucuz.', 'Parlayan meyvenin tanesi 0,75$.'], eksi: ['Her meyve 1 kemik tozu yer. Satın alınan toz meyveden pahalı.', 'Tasarım 1.17 için yapılmış, bugünkü sürümde önce dene.'],
     v: [['f0jy0Y4Vtnc', 'Yapım videosu', 'Madzify']], r: [] },
   { id: 'cicek', name: 'Otomatik çiçek farmı', ico: 'flower', kat: 'Bitki', zor: 2, tip: 'oto', out: [['poppy', 55000, 'Çiçek (karışık)']], gider: 'kemik tozu',
     ne: 'Çimene kemik tozu basar, kayan zemin çıkan çiçekleri kırar. Hangi çiçeğin çıkacağı kurduğun biyoma bağlı.',
@@ -413,7 +413,7 @@ export const DESIGNS = [
     mal: [['Huni', 67], ['Beyaz boyalı cam', 44], ['Gözlemci', 42], ['Cam', 27], ['Bırakıcı', 24], ['Sert buz', 22], ['Fırlatıcı', 18], ['Gübre varili', 17], ['Üretici', 3], ['Ravager', 2]],
     arti: ['Oda kadar yerde çalışır.', 'Havuç, patates ve pancar da eker.', 'Benzerlerine göre sunucuyu az yorar.'],
     eksi: ['Ravager yakalamak için baskın yapman gerekir.', 'Başında durup tuşa basılı tutarsın.', 'Şemayı döndürme, yönü değişince çalışmaz.', 'Kemik bloğu şemada shulker kutusuyla yüklenir. Kutu olmadığı için huniyle besle.', 'Saatte 45 çift sandık doldurur.'],
-    not: 'Tam hız için Kontroller menüsünde "Eşyayı Kullanma/Blok Koyma" tuşunu klavyeden bir tuşa ata ve onu basılı tut. Fareyi basılı tutarsan saniyede en fazla 5 kez ekersin: masraf çıkınca saatte 55.000$ kalır. Makro ve autoclicker sunucuda yasak.',
+    not: 'Tam hız için Kontroller menüsünde "Eşyayı Kullanma/Blok Koyma" tuşunu klavyeden bir tuşa ata ve onu basılı tut. Fareyi basılı tutarsan saniyede en fazla 5 kez ekersin: masraf çıkınca saatte 31.000$ kalır. Makro ve autoclicker sunucuda yasak.',
     v: [['ogBFCADDjhY', 'Tanıtım videosu', 'ihatefallingblocks'], ['px8HAWT8t4s', 'Ravager yakalama', 'ihatefallingblocks']], r: [tmc('h/4-type-ravager-crop-farm', 'Şema ve anlatım')] },
   { id: 'mega-creeper', name: 'Mega creeper farmı', ico: 'creeper', kat: 'Yaratık', zor: 4, tip: 'oto', boy: '68×35×88', out: [['gunpowder', 72500]],
     ne: 'En dibe kurulan geniş doğma alanı. Creeperlar su ve teknelerle lav kazanlarına gider, barut yukarıdaki depoya çıkar.',
@@ -438,7 +438,9 @@ export const BEST = [
 ];
 const worth = (l, P) => l.reduce((a, [id, n]) => a + (P[id] ?? NaN) * n, 0);
 export const gross = (d, P) => worth(d.out, P);
-export const net = (d, P) => gross(d, P) - worth(d.cost ?? [], P);
+// Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
+export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };
+export const net = (d, P) => gross(d, P) - worth(d.cost ?? [], { ...P, ...PAZAR });
 
 // ---- Oyuncuya göre öneri ----
 // Sınırlar tahmin: öneriler oyunculara kolay ya da zor kalıyorsa bu üç satırı değiştir.

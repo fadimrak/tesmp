@@ -14,6 +14,7 @@ for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length,
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
 assert.equal(DESIGNS.length, 66); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 66);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
+for (const c of [['bone_block', 1], ['bone_meal', 9]]) assert.equal(net({ out: [['a', 10]], cost: [c] }, { a: 3, bone_block: 3, bone_meal: 1 / 3 }), 22); // masraf sunucu değil oyuncu fiyatından
 for (const d of DESIGNS) {
   assert(gross(d, P) > 0 && Number.isFinite(net(d, P)), `${d.id}: fiyat yok`); assert(['Bitki', 'Yaratık', 'Hayvan', 'Demir ve altın', 'Taş ve maden'].includes(d.kat), `${d.id}: tür`); assert([undefined, 'oto', 'yari', 'el'].includes(d.tip), d.id); assert(art.includes(`  ${d.ico}: '`), `${d.id}: ikon yok`); assert(ZOR[d.zor], d.id);
   assert(d.ne && d.adim.length && d.arti.length && d.eksi.length && d.v.length + d.r.length, `${d.id}: eksik bilgi`);
