@@ -446,7 +446,7 @@ const SIRA = { para: 'Para', playtime: 'Oyun süresi', kills: 'Öldürme', death
   const ciz = (k) => {
     const l = M.l[k] ?? S.l.filter((p) => p.s[k]).map(({ ad, uuid, takim, s: { [k]: [n, v] } }) => [n, ad, uuid, k === 'playtime' ? int(v / 3600) + ' saat' : nf(2).format(v), takim]).sort((a, b) => a[0] - b[0]);
     for (const b of $('lbTur').children) b.setAttribute('aria-pressed', b.dataset.k === k);
-    $('lbNot').textContent = `${S.toplam[k] ? `Sunucudaki ${int(S.toplam[k])} oyuncunun` : 'Sunucunun'} ilk 100'ü. Son yenileme: ${ago((M.l[k] ? M : S).t)}.`;
+    $('lbNot').textContent = `${S.toplam[k] ? `Sunucudaki ${int(S.toplam[k])} oyuncunun` : 'Sunucunun'} ilk 100'ü. Son yenileme: ${ago(M.l[k] ? M.t[k] : S.t)}.`;
     $('lb').innerHTML = `<thead><tr><th scope="col">Sıra</th><th scope="col">Oyuncu</th><th scope="col" style="text-align:right">${SIRA[k]}</th></tr></thead><tbody>${l.map(([n, ad, uuid, v, takim]) => {
       const kart = /^\.?\w{2,16}$/.test(ad);
       return `<tr${n < 4 ? ` style="--c:${['#ffd84a', '#d5d7de', '#e08a4a'][n - 1]}"` : ''}><td>${int(n)}.</td><td><span class="kim"><img src="https://tesmp.net/kafa/${encodeURIComponent(uuid)}/48?view=face" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span><a ${kart ? `href="?oyuncu=${ad}#oyuncu"` : `href="https://tesmp.net/oyuncu/${encodeURIComponent(ad)}" ${ext}`}>${esc(ad)}</a>${takim ? ` <span class="mute">${esc(takim)}</span>` : ''}</span></span></td><td class="num">${esc(v)}</td></tr>`;
