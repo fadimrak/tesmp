@@ -406,6 +406,44 @@ export const BEST = [
 ];
 const worth = (l, P) => l.reduce((a, [id, n]) => a + (P[id] ?? NaN) * n, 0);
 export const gross = (d, P) => worth(d.out, P);
+// Şema düğmesi tasarımcının kendi dosyasına gider: TMC'dekiler doğrudan iner, MediaFire indirme sayfasını açar
+export const SEMA = Object.fromEntries([
+  ['https://cdn.tmcc.dev/attachments/', '.litematic', {
+    'mikro-kakao': '1163087358242070629/1536697769127841822/fixed_cocoa_bean',
+    'ucan-hibrit': '1285040125344223385/1285761037752209459/farm',
+    'iksirli-slime': '1315522702492172300/1541902073388335294/Bootys_Oozing_Slime_Farm',
+    'mega-guardian': '1315522702492172300/1462216844625842339/Real_Guardian_Farm_-_C5',
+    'genel-mob': '1444441347103789207/1444441347384938616/Looting_GMF_Deluxe',
+    'mob-pirozom': '1444441347103789207/1444441347716153616/Looting_GMF_Basic',
+    'cadi': '1315522702492172300/1507800851635245126/Booty_Witch_Farm_Sorter_Storage_v1.0.0',
+    'eko-guardian': '1393845334425473075/1393945999667499048/15.3k_1D_Guardian_Farm',
+    'bataklik-slime': '1493607097794039898/1493607098003623997/swamp_slimes_cheap_7k_fixed',
+    'murekkep': '1315522702492172300/1464768637926637588/squid_farm_final',
+    'orumcek': '1315522702492172300/1570660888585838694/88k_Spider_MkII_full_-_C5',
+    'kaplumbaga': '1525843272977748068/1527850430531633212/Turbo_Turtle_Egg_Farm',
+    'overworld-altin': '1315522702492172300/1534969616894394565/Zardors_Overworld_Gold_Farm',
+    'karakol': '1387475855835402331/1392549176042192936/ominous_bottle_farm_V2',
+    'parlayan-murekkep': '1315522702492172300/1464766977431306293/glow-squid-farm',
+    'acelya': '1164031426828714014/1165494463532114010/moss_foliage_farm',
+    'ravager-bugday': '1315522702492172300/1463582320392016106/60k_vanilla_ravager_crop_farm',
+    'mega-creeper': '1315522702492172300/1528162444084510812/72k_1D_Creeper_Farm',
+    'oto-baskin': '1315522702492172300/1504568837293473883/Lemon_Iced_1D_Raid_Farm_1.21.2_1_player',
+    'yosun-blogu': '1315522702492172300/1476983581451616376/Dustmoss_v2_5x_example_v1.0.6',
+    'bal-petegi': '1387162869636010017/1387165546868641832/80_Hive_Autofilling_Honeycomb_Farm',
+    'koylu-bugday': '1250538660219060311/1250538662446370846/Wheat_Tower_v006_1_layer',
+  }],
+  ['https://www.mediafire.com/file/', '.litematic/file', {
+    'bal-blogu': 'i9lq0exskxopwkw/Frunos_Honey_Farm',
+    'su-yosunu': 'qnj9kx61syputsy/Frunos_Kelp_Farm',
+    'damla-tas': 'bffqj0l5706dqdr/Frunos_Dripstone_Farm',
+    'recine': 'mkapmiipcw95mcp/Frunos_Resin_Farm_v3',
+    'nether-yumrusu': 'lvj8j5hpo7suvvx/Frunos_Netherwart_Farm_%2528Ilmango%2529',
+    'sulfur-dikiti': 'lo6sinuce3k3u8q/Frunos_Sulphur_Farm_4modules',
+  }],
+].flatMap(([on, son, l]) => Object.entries(l).map(([id, yol]) => [id, on + yol + son])));
+// Tek başına şema dosyası yok ama modelin blokları asıl dosyayla karşılaştırıldı, birebir aynı: sitedeki model iner. Listede olmayan modeller şema olarak verilmez
+export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'cicek', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
+
 // Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
 export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };
 export const net = (d, P) => gross(d, P) - worth(d.cost ?? [], { ...P, ...PAZAR });

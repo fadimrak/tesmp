@@ -1,7 +1,7 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 for (const [n, l] of SPAWNERS) for (const [id] of l) assert(P[id] != null, `${n}: ${id} fiyatı yok`);
@@ -46,6 +46,9 @@ const mn = cevir([mt('1', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Par
 assert.deepEqual(mn, { t: '5', l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
 const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
 assert(['para', 'shard', 'bounty'].every((k) => menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100 && !Number.isNaN(Date.parse(menu.t)), 'menü dosyası bozuk');
+// Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
+for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
+for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);
@@ -58,7 +61,7 @@ assert(sakin.best.every((d, i) => (i < 3 ? d.tip === 'oto' : d.tip !== 'el')) &&
 const page = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 for (const [, id] of [...page.matchAll(/href="#([\w-]+)"/g), ...page.matchAll(/\$\('([\w-]+)'\)/g)]) assert(ids.includes(id), `#${id} sayfada yok`);
 if (process.argv.includes('--net')) {
-  const urls = DESIGNS.flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]);
+  const urls = DESIGNS.flatMap(({ v, r }) => [...v.map((x) => ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + x[0], x[2]]), ...r.map((x) => [x[1]])]).concat(Object.values(SEMA).map((u) => [u]));
   // 401: video var ama gömmeye kapalı. Forumlar betiklere 403 döner, onları tarayıcıda aç
   await Promise.all(urls.map(async ([u, ch]) => { const r = await fetch(u); const a = ch && r.ok ? (await r.json()).author_name : ch; if ((!r.ok && r.status !== 401) || a !== ch) console.log(r.status, u, a ?? ''); }));
 }
