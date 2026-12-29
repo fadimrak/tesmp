@@ -1,7 +1,7 @@
 // node test.mjs
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, kemik, sandik, parca, shard, spawner, PAZAR } from './farms.js';
+import { SPAWNERS, DESIGNS, BEST, ZOR, gross, net, suit, SEMA, BIREBIR, KENDI, kemik, sandik, parca, shard, spawner, PAZAR } from './farms.js';
 const { P, list, crafts, trades } = JSON.parse(fs.readFileSync(new URL('./data.json', import.meta.url), 'utf8'));
 
 assert(SPAWNERS.length === 9 && SPAWNERS.every(([, , f, xp]) => f > 0 && xp >= 0), 'spawnerın shard fiyatı eksik');
@@ -65,6 +65,7 @@ assert.deepEqual([shard({ hedef: 1500, hiz: 24, saat: 8 }), shard({ hedef: 1500,
 // Şema yalnızca asıl dosyası olan ya da blokları birebir aynı çıkan farmda verilir
 for (const [id, u] of Object.entries(SEMA)) assert(DESIGNS.some((d) => d.id === id) && !BIREBIR.includes(id) && new URL(u).protocol === 'https:', id);
 for (const id of BIREBIR) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'sema', id);
+for (const id of KENDI) assert.equal(coz(new Uint8Array(gunzipSync(fs.readFileSync(new URL(`./3d/m/${id}.bin`, import.meta.url))))).t, 'kendi', id);
 for (const [t, id] of BEST) assert(DESIGNS.some((d) => d.id === id), t);
 // Oyuncuya göre öneri
 const who = (h, placed, broken, mobs, days = 10) => suit({ playtime_seconds: h * 3600, blocks_placed: placed, blocks_broken: broken, mobs_killed: mobs, first_seen_at: '2026-12-01T00:00:00Z', last_seen_at: new Date(Date.UTC(2026, 11, 1 + days)).toISOString() }, P);

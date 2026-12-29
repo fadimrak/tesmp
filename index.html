@@ -379,7 +379,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, spawner, YARATIK, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, KENDI, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, spawner, YARATIK, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -552,7 +552,8 @@ async function model3d(id) {
     const a = await ac(sahne, id, names); if (s !== sira3d) return a.kapat?.();
     kapat3d = a.kapat; const { t, y, n } = a.m;
     const not = [KAYNAK[t] + (y ?? ''), n, END_CLOSED && a.m.p.some((s) => s.includes('shulker_box')) && 'End açılmadığı için sunucuda shulker kutusu yok, modelde kutunun durduğu yere varil koy ya da ürünü hunilerle sandıklara akıt'].filter(Boolean).join('. ');
-    const bire = BIREBIR.includes(id), sema = SEMA[id] ? `<a class="dugme" href="${SEMA[id]}" target="_blank" rel="noopener">${t === 'benzer' ? 'Benzer tasarımın şemasını indir' : 'Orijinal şemayı indir'}</a><p class="mute">Tasarımcının kendi dosyası, Litematica moduyla açılır.${id === 'mob-pirozom' ? ' İçinde yalnızca mob farmı var, Pirozom bölümü yok.' : ''} Yönünü çevirme, dosyada chunk sınırı işaretliyse ona hizala.</p>`
+    const kendi = KENDI.includes(id), bire = kendi || BIREBIR.includes(id), sema = SEMA[id] ? `<a class="dugme" href="${SEMA[id]}" target="_blank" rel="noopener">${t === 'benzer' ? 'Benzer tasarımın şemasını indir' : 'Orijinal şemayı indir'}</a><p class="mute">Tasarımcının kendi dosyası, Litematica moduyla açılır.${id === 'mob-pirozom' ? ' İçinde yalnızca mob farmı var, Pirozom bölümü yok.' : ''} Yönünü çevirme, dosyada chunk sınırı işaretliyse ona hizala.</p>`
+      : kendi ? '<button type="button">Şemayı indir (.litematic)</button><p class="warn">Hepsini kurmadan önce küçük bir parçasını kurup çalıştığını gör. Vagonlar dosyada yok, her ray hattına bir hunili vagon koy.</p>'
       : bire ? '<button type="button">Şemayı indir (.litematic)</button><p class="mute">Bloklar asıl dosyayla birebir aynı, Litematica moduyla açılır. Filtre eşyaları, köylüler, hayvanlar ve vagonlar içinde yok, onları videoya ya da kaynağa bakarak koy.</p>'
       : `<p class="warn">Bu model fikir vermek için, ${t === 'sema' ? 'farmın tamamını göstermiyor' : 'oyunda denenmedi'}. O yüzden şemasını vermiyoruz, kurarken karttaki videoyu ya da kaynağı izle.</p>`;
     sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p>${sema}<details id="takip"><summary></summary><p class="mute">Topladığını işaretle, tarayıcın hatırlar.${t === 'sema' ? '' : ' Liste 3D modelden sayıldı, yaklaşıktır.'}</p><ul class="sum"></ul><button type="button">İşaretleri temizle</button></details>`);
@@ -594,7 +595,7 @@ function tozAyar() {
 [$('dtoz').value, $('dtozf').value] = store.get('toz', ['', BLOK]); tozAyar();
 for (const id of ['dtoz', 'dtozf']) $(id).addEventListener('input', () => { store.set('toz', [$('dtoz').value, $('dtozf').value]); tozAyar(); drawCards(); if (who) drawFor(who); });
 const zor = (d) => `<span class="${d.zor < 2 ? 'good' : d.zor < 4 ? 'warn' : 'bad'}">${ZOR[d.zor]}</span>`;
-const OZL = { kemik: (d) => /kemik/.test(d.gider) || d.cost?.some(([i]) => /^bone_/.test(i)), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => SEMA[d.id] || BIREBIR.includes(d.id) };
+const OZL = { kemik: (d) => /kemik/.test(d.gider) || d.cost?.some(([i]) => /^bone_/.test(i)), tnt: (d) => d.cost?.some(([i]) => i === 'tnt'), bedava: (d) => !d.gider && !d.cost, sema: (d) => SEMA[d.id] || BIREBIR.includes(d.id) || KENDI.includes(d.id) };
 const item = ([i, , t]) => t ? esc(t) : nm(i); // karışık ürünlerin kendi adı var
 let dcat = '', dmax = 24;
 $('best').innerHTML = BEST.map(([t, id]) => `<a href="#t-${id}"><span>${esc(t)}</span>${esc(DESIGNS.find((d) => d.id === id).name.replace(/ farmı$/, ''))}</a>`).join('');

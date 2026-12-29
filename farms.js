@@ -74,9 +74,9 @@ export const DESIGNS = [
   { id: 'uc-kat-hibrit', name: 'Üç katlı kabak-karpuz hibrit', ico: 'pumpkin', kat: 'Bitki', zor: 4, tip: 'oto', teorik: true, boy: '100×100, 3 kat', out: [['pumpkin', 78800], ['melon_slice', 395200]],
     ne: 'Kabak ve karpuz saplarının dönüşümlü ekildiği, gözlemci ve pistonla kendi kendine hasat yapan katlı tarla. Farklı bitkiler yan yana olunca daha hızlı büyür.',
     adim: ['Saplar ve boş topraklar dama düzeninde dizilir.', 'Meyve çıkınca gözlemci pistonu tetikler, piston meyveyi kırar.', 'Alttaki hunili vagonlar ürünü toplar.', 'Karpuzu dilim olarak sat: 9 dilim 3,60$, bir karpuz bloğu 2$.'],
-    mal: [['Gözlemci', 15000], ['Piston', 14133], ['Redstone tozu', 30000], ['Kabak tohumu', 7500], ['Karpuz tohumu', 7500], ['Normal ray', 26100], ['Elektrikli ray', 3900], ['Hunili vagon', 150], ['Toprak', 29133], ['Işık taşı', 867]],
+    mal: [['Gözlemci', 12513], ['Piston', 12516], ['Redstone tozu', 12513], ['Redstone bloğu', 1656], ['Kabak tohumu', 6240], ['Karpuz tohumu', 6273], ['Elektrikli ray', 27048], ['Hunili vagon', 276], ['Huni', 2208], ['Sandık', 1104], ['Toprak', 25029], ['Taş tuğla', 24288], ['Cam', 1116], ['Işık taşı', 363], ['Taş basamak', 363], ['Su kovası', 363]],
     arti: ['Yaratık sınırına takılmaz.', 'Kemik tozu harcamaz.', 'Üstüne kat ekleyerek büyütülür.', 'Durmadan kendi kendine çalışır.'], eksi: ['Çok demir, kuvars ve redstone ister.', 'Vagon trafiği yoğundur.', 'Kurması uzun sürer.'],
-    not: 'Bu gelir ölçülmedi. Modeldeki 12.513 sapın oyunun büyüme hızıyla verebileceği en yüksek miktar. Malzeme listesi de yaklaşık.',
+    not: 'Bu gelir ölçülmedi. Modeldeki 12.513 sapın oyunun büyüme hızıyla verebileceği en yüksek miktar.',
     v: [['Cr-b-9L27Po', 'Hibrit farm, Türkçe video (4:14\'ten itibaren)', 'DrewSnow', 254]], r: [['Wiki', 'https://minecraft.wiki/w/Tutorial:Pumpkin_and_melon_farming', 'Kabak ve karpuzun büyüme kuralları']] },
   { id: 'mega-demir', name: 'Mega demir farmı', ico: 'iron', kat: 'Demir ve altın', zor: 4, tip: 'oto', boy: '36 modül', out: [['iron_ingot', 83000]],
     ne: 'Köylülerin demir golem çağırmasından yararlanan 36 modüllü farm. Portal istemez. Saatte çıkan 100.000 eşyanın 83.000 kadarı demir külçesidir.',
@@ -481,8 +481,10 @@ export const SEMA = Object.fromEntries([
     'sulfur-dikiti': 'lo6sinuce3k3u8q/Frunos_Sulphur_Farm_4modules',
   }],
 ].flatMap(([on, son, l]) => Object.entries(l).map(([id, yol]) => [id, on + yol + son])));
-// Tek başına şema dosyası yok ama modelin blokları asıl dosyayla karşılaştırıldı, birebir aynı: sitedeki model iner. Listede olmayan modeller şema olarak verilmez
+// Tek başına şema dosyası yok ama modelin blokları asıl dosyayla karşılaştırıldı, birebir aynı: sitedeki model iner. Bu iki listede olmayan modeller şema olarak verilmez
 export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
+// Sitenin kendi tasarımı, şemanın aslı bu model. Oyunda denenmediği düğmenin altında yazar
+export const KENDI = ['uc-kat-hibrit'];
 
 // Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
 export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };
