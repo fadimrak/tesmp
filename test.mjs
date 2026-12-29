@@ -44,9 +44,14 @@ assert.deepEqual(satir({ name: 'a', uuid: 'u', team: null, kills: 0, deaths: 5, 
 const lb = JSON.parse(fs.readFileSync(new URL('./siralama.json', import.meta.url), 'utf8'));
 assert(lb.l.length && !Number.isNaN(Date.parse(lb.t)) && lb.l.every((p) => p.ad && p.uuid && Object.entries(p.s).every(([k, [n, v]]) => ALAN[k] && n > 0 && Number.isFinite(v))), 'sıralama dosyası bozuk');
 // Oyundaki menü: sayfa numarası, değer biçimi, eski gezişin yerini yenisi alır
-const { cevir } = await import('./menu.mjs'), kafa = (ad, yazi) => ({ ad, yazi: [yazi], uuid: 'u' }), mt = (t, liste, git, ...esya) => JSON.stringify({ t: `2026-12-27T${t}:00Z`, liste, esya: [...esya, { ad: git[0], yazi: ['Sayfa ' + git[1]] }] });
+const { cevir, farklar } = await import('./menu.mjs'), kafa = (ad, yazi) => ({ ad, yazi: [yazi], uuid: 'u' }), mt = (t, liste, git, ...esya) => JSON.stringify({ t: `2026-12-27T${t}:00Z`, liste, esya: [...esya, { ad: git[0], yazi: ['Sayfa ' + git[1]] }] });
 const mn = cevir([mt('01:00', 'Para', ['Önceki sayfa', '2/8'], kafa('#91 bayat', 'Para: 1K$')), mt('08:01', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 eski', 'Para: 9M$')), mt('08:02', 'Para', ['Önceki sayfa', '1/8'], kafa('#46 .Bedrock_1', 'Para: 468.2K$')), mt('08:03', 'Kill', ['Sonraki sayfa', '2/8'], kafa('#1 vuran', 'Kill: 5')), mt('08:04', 'Para', ['Sonraki sayfa', '2/8'], kafa('#1 yeni', 'Para: 5M$')), mt('08:05', 'Shard', ['Sonraki sayfa', '2/8'], kafa('#1 yeni', 'Shard: 3.1K Shard'))].join('\n'));
 assert.deepEqual(mn, { t: { para: '2026-12-27T08:04:00Z', shard: '2026-12-27T08:05:00Z' }, l: { para: [[1, 'yeni', 'u', '5M$'], [46, '.Bedrock_1', 'u', '468,2K$']], shard: [[1, 'yeni', 'u', '3,1K']] }, adlar: ['vuran'] });
+// Sıra farkı: çıkan, inen, yeni giren; yarım gezilmiş eski listede sonda olan yeni sayılmaz, aynı geziş okları silmez
+const fe = { t: { para: 'a', bounty: 'a' }, l: { para: [[1, 'x', 'x'], [2, 'y', 'y'], [4, 'z', 'z']], bounty: [[1, 'x', 'x']] } }, fy = { t: { para: 'b', bounty: 'b' }, l: { para: [[1, 'y', 'y'], [2, 'x', 'x'], [3, 'q', 'q'], [4, 'z', 'z'], [5, 'w', 'w']], bounty: [[1, 'x', 'x'], [2, 'w', 'w']] } };
+const fark = farklar(fe, fy);
+assert.deepEqual(fark, { para: { t: 'a', u: { y: 1, x: -1, q: 0 } }, bounty: { t: 'a', u: { w: 0 } } });
+assert.deepEqual(farklar({ ...fy, fark }, fy), fark);
 const menu = JSON.parse(fs.readFileSync(new URL('./menu.json', import.meta.url), 'utf8'));
 assert(['para', 'shard', 'bounty'].every((k) => !Number.isNaN(Date.parse(menu.t[k])) && menu.l[k].length && menu.l[k].every(([n, ad, id, v]) => n > 0 && ad && id && v)) && menu.adlar.length > 100, 'menü dosyası bozuk');
 // Kemik tozu uyarısı: başabaş fiyatından alınınca elde sıfır kalır, toz istemeyen farmda uyarı çıkmaz

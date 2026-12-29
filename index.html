@@ -457,13 +457,15 @@ let asked = linked ?? store.get('player', '');
 const SIRA = { para: 'Para', playtime: 'Oyun süresi', kills: 'Öldürme', deaths: 'Ölüm', kdr: 'K/D', 'mobs-killed': 'Mob öldürme', 'blocks-broken': 'Kırılan blok', 'blocks-placed': 'Koyulan blok', shard: 'Shard', bounty: 'Toplanan bounty' };
 (async () => {
   const [S, M] = await Promise.all(['siralama', 'menu'].map(async (f) => { const r = await fetch(`./${f}.json`, { cache: 'no-cache' }); if (!r.ok) throw r.status; return r.json(); })), int = (n) => nf(0).format(n);
+  const ok = (f) => f === undefined ? '' : f ? ` <span class="${f > 0 ? 'good' : 'bad'}" style="white-space:nowrap" role="img" aria-label="${Math.abs(f)} sıra ${f > 0 ? 'yükseldi' : 'düştü'}">${f > 0 ? '▲' : '▼'} ${Math.abs(f)}</span>` : ' <span class="warn">yeni</span>';
   const ciz = (k) => {
+    const F = M.fark?.[k];
     const l = M.l[k] ?? S.l.filter((p) => p.s[k]).map(({ ad, uuid, takim, s: { [k]: [n, v] } }) => [n, ad, uuid, k === 'playtime' ? int(v / 3600) + ' saat' : nf(2).format(v), takim]).sort((a, b) => a[0] - b[0]);
     for (const b of $('lbTur').children) b.setAttribute('aria-pressed', b.dataset.k === k);
-    $('lbNot').textContent = `${S.toplam[k] ? `Sunucudaki ${int(S.toplam[k])} oyuncunun` : 'Sunucunun'} ilk 100'ü. Son yenileme: ${ago(M.l[k] ? M.t[k] : S.t)}.`;
+    $('lbNot').textContent = `${S.toplam[k] ? `Sunucudaki ${int(S.toplam[k])} oyuncunun` : 'Sunucunun'} ilk 100'ü. Son yenileme: ${ago(M.l[k] ? M.t[k] : S.t)}.${F ? ` Oklar ${new Date(F.t).toLocaleDateString('tr', { day: 'numeric', month: 'long' })} listesine göre.` : ''}`;
     $('lb').innerHTML = `<thead><tr><th scope="col">Sıra</th><th scope="col">Oyuncu</th><th scope="col" style="text-align:right">${SIRA[k]}</th></tr></thead><tbody>${l.map(([n, ad, uuid, v, takim]) => {
       const kart = /^\.?\w{2,16}$/.test(ad);
-      return `<tr${n < 4 ? ` style="--c:${['#ffd84a', '#d5d7de', '#e08a4a'][n - 1]}"` : ''}><td>${int(n)}.</td><td><span class="kim"><img src="https://tesmp.net/kafa/${encodeURIComponent(uuid)}/48?view=face" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span><a ${kart ? `href="?oyuncu=${ad}#oyuncu"` : `href="https://tesmp.net/oyuncu/${encodeURIComponent(ad)}" ${ext}`}>${esc(ad)}</a>${takim ? ` <span class="mute">${esc(takim)}</span>` : ''}</span></span></td><td class="num">${esc(v)}</td></tr>`;
+      return `<tr${n < 4 ? ` style="--c:${['#ffd84a', '#d5d7de', '#e08a4a'][n - 1]}"` : ''}><td>${int(n)}.</td><td><span class="kim"><img src="https://tesmp.net/kafa/${encodeURIComponent(uuid)}/48?view=face" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span><a ${kart ? `href="?oyuncu=${ad}#oyuncu"` : `href="https://tesmp.net/oyuncu/${encodeURIComponent(ad)}" ${ext}`}>${esc(ad)}</a>${takim ? ` <span class="mute">${esc(takim)}</span>` : ''}${ok(F?.u[uuid])}</span></span></td><td class="num">${esc(v)}</td></tr>`;
     }).join('') || '<tr><td colspan="3" style="white-space:normal">İlk 100\'den henüz kimse eklenmedi.</td></tr>'}</tbody>`;
   };
   $('lbTur').innerHTML = Object.entries(SIRA).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');

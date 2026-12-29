@@ -26,9 +26,26 @@ export function cevir(metin) {
   return { t, l, adlar: [...adlar].sort() };
 }
 
+/** Önceki menu.json'a göre sıra farkı: { para: { t: önceki listenin saati, u: { uuid: +çıktığı / -indiği sıra, 0: listeye yeni girdi } } } */
+export function farklar(eski, yeni) {
+  const f = {};
+  for (const k in yeni.l) {
+    if (!eski.l[k]) continue;
+    if (eski.t[k] === yeni.t[k]) { if (eski.fark?.[k]) f[k] = eski.fark[k]; continue; } // aynı geziş yeniden çevrildi, oklar silinmesin
+    const once = new Map(eski.l[k].map(([n, , id]) => [id, n])), son = Math.max(...once.values());
+    const tam = k === 'bounty' || once.size >= 100; // son sayfası gezilmemiş listede olmayan kişi yeni girmiş sayılmaz
+    const u = {};
+    for (const [n, , id] of yeni.l[k]) if (once.has(id) ? once.get(id) !== n : tam || n <= son) u[id] = once.has(id) ? once.get(id) - n : 0;
+    f[k] = { t: eski.t[k], u };
+  }
+  return f;
+}
+
 if (process.argv[1]?.endsWith('menu.mjs')) {
   const s = cevir(fs.readFileSync(process.argv[2] ?? process.env.APPDATA + '/ModrinthApp/profiles/mp/siralama.jsonl', 'utf8'));
   if (Object.keys(s.l).length !== 3) throw new Error('Para, Shard ve Bounty listelerinin üçü de gezilmeli');
-  fs.writeFileSync(new URL('./menu.json', import.meta.url), JSON.stringify(s));
+  const yol = new URL('./menu.json', import.meta.url);
+  s.fark = farklar(JSON.parse(fs.readFileSync(yol, 'utf8')), s);
+  fs.writeFileSync(yol, JSON.stringify(s));
   console.log(Object.entries(s.l).map(([k, v]) => `${k} ${v.length}`).join(', '), '·', s.adlar.length, 'ad ·', JSON.stringify(s.t));
 }
