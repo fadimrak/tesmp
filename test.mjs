@@ -38,6 +38,9 @@ for (const id of ['mikro-kakao', 'pirozom-toz', 'tas-jenerator']) {
   const L = Array.from({ length: u.readInt32BE(o) }, (_, i) => u.readBigUInt64BE(o + 4 + i * 8)); assert.equal(L.length, Math.ceil(m.h.length * Number(bit) / 64), id);
   assert(m.h.every((v, i) => { const k = BigInt(i) * bit, j = Number(k >> 6n); return Number(((L[j + 1] ?? 0n) << 64n | L[j]) >> (k & 63n) & (1n << bit) - 1n) === v; }), id + ': şema modelden farklı');
 }
+// Modelde kuru olan deniz turşusu dosyada da kuru yazılmalı, sulu olan sulu kalmalı
+const kuru = async (p) => Buffer.from(await litematic({ b: [1, 1, 1], p: [p], h: [1] }, 'a', '').arrayBuffer()).toString('latin1').match(/waterlogged\0.(true|false)/)?.[1];
+assert.deepEqual(await Promise.all(['sea_pickle[pickles=1]', 'sea_pickle[pickles=2,waterlogged=true]', 'tube_coral_wall_fan[facing=east]', 'tube_coral_block', 'glass'].map(kuru)), ['false', 'true', 'false', undefined, undefined]);
 // Sıralama: sunucuda sırası olmayan alan atlanır, dosyadaki her kayıt çizilebilir olmalı
 const { satir, ALAN } = await import('./siralama.mjs');
 assert.deepEqual(satir({ name: 'a', uuid: 'u', team: null, kills: 0, deaths: 5, places: { deaths: 2, playtime: 101 } }), { ad: 'a', uuid: 'u', takim: undefined, s: { deaths: [2, 5] } });

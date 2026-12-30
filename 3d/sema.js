@@ -9,6 +9,7 @@ const K = (l) => [9, [bayt(10, 1), bayt(l.length), ...l.flatMap((c) => c[1])]];
 const durum = (s) => {
   const [, ad, q] = s.match(/^(\w+)(?:\[(.*)\])?$/), P = q ? q.split(',').map((e) => e.split('=')) : [];
   if (ad.endsWith('_leaves')) P.push(['persistent', 'true']); // yoksa yapıştırılınca dökülür
+  if (/^(sea_pickle|conduit|\w+_coral(_\w*fan)?)$/.test(ad) && !P.some(([k]) => k === 'waterlogged')) P.push(['waterlogged', 'false']); // oyunda bunlar yazılmazsa sulu sayılır
   return C({ Name: S('minecraft:' + (ad === 'chain' ? 'iron_chain' : ad)), ...(P.length && { Properties: C(Object.fromEntries(P.map(([k, v]) => [k, S(v)]))) }) });
 };
 
