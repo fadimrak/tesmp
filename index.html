@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TeSMP Farm Rehberi</title>
-<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 64 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
+<meta name="description" property="og:description" content="TeSMP'de en çok kazandıran 68 farm: saatlik gelir, nasıl çalıştığı, malzemesi ve yapım videosu. Güncel satış fiyatları, craft kârları ve kazanç hesaplayıcı.">
 <link rel="icon" type="image/png" href="logo.png">
 <meta property="og:title" content="TeSMP Farm Rehberi">
 <meta property="og:image" content="https://tesmp.fadimrak.xyz/logo.png">
@@ -503,7 +503,7 @@ dlg.addEventListener('click', (e) => {
   const n = e.target.closest('[data-near]'); if (n) { e.preventDefault(); history.replaceState(null, '', n.hash); drawDesign(DESIGNS.find((d) => d.id === n.dataset.near)); }
 });
 let kapat3d, sira3d = 0; // açık modeli kapatır, id verilirse yenisini açar
-const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, hataları olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifine bakarak kuruldu, hataları olabilir. Tasarım: ', kendi: 'Bu sitenin kendi çizimi, oyunda denenmedi.' };
+const KAYNAK = { sema: 'Tasarımcının kendi dosyasından, blok blok aynısı. Tasarım: ', video: 'Yapım videosuna bakarak kuruldu, hataları olabilir. Tasarım: ', benzer: 'Karttaki tasarımın kendisi değil, aynı işi yapan bir benzeri. Tasarım: ', tarif: 'Yapım tarifine bakarak kuruldu, hataları olabilir. Tasarım: ', kendi: 'Bu sitenin kendi çizimi, oyunda denenmedi' };
 // Yorumlar: yazan kendi yorumunu, ?yonetici ile şifresini giren site sahibi hepsini silebilir
 if (new URLSearchParams(location.search).has('yonetici')) store.set('yonetici', prompt('Yönetici şifresi (çıkmak için boş bırak)') ?? '');
 async function yorumlar(id) {
@@ -553,7 +553,7 @@ async function model3d(id) {
     kapat3d = a.kapat; const { t, y, n } = a.m;
     const not = [KAYNAK[t] + (y ?? ''), n, END_CLOSED && a.m.p.some((s) => s.includes('shulker_box')) && 'End açılmadığı için sunucuda shulker kutusu yok, modelde kutunun durduğu yere varil koy ya da ürünü hunilerle sandıklara akıt'].filter(Boolean).join('. ');
     const kendi = KENDI.includes(id), bire = kendi || BIREBIR.includes(id), sema = SEMA[id] ? `<a class="dugme" href="${SEMA[id]}" target="_blank" rel="noopener">${t === 'benzer' ? 'Benzer tasarımın şemasını indir' : 'Orijinal şemayı indir'}</a><p class="mute">Tasarımcının kendi dosyası, Litematica moduyla açılır.${id === 'mob-pirozom' ? ' İçinde yalnızca mob farmı var, Pirozom bölümü yok.' : ''} Yönünü çevirme, dosyada chunk sınırı işaretliyse ona hizala.</p>`
-      : kendi ? '<button type="button">Şemayı indir (.litematic)</button><p class="warn">Hepsini kurmadan önce küçük bir parçasını kurup çalıştığını gör. Vagonlar dosyada yok, her ray hattına bir hunili vagon koy.</p>'
+      : kendi ? `<button type="button">Şemayı indir (.litematic)</button><p class="warn">Hepsini kurmadan önce küçük bir parçasını kurup çalıştığını gör. ${id === 'acelya-seti' ? 'Sandık, fırlatıcı ve filtrelerin içi dosyada boş, karttaki adımlara göre doldur.' : 'Vagonlar dosyada yok, her ray hattına bir hunili vagon koy.'}</p>`
       : bire ? '<button type="button">Şemayı indir (.litematic)</button><p class="mute">Bloklar asıl dosyayla birebir aynı, Litematica moduyla açılır. Filtre eşyaları, köylüler, hayvanlar ve vagonlar içinde yok, onları videoya ya da kaynağa bakarak koy.</p>'
       : `<p class="warn">Bu model fikir vermek için, ${t === 'sema' ? 'farmın tamamını göstermiyor' : 'oyunda denenmedi'}. O yüzden şemasını vermiyoruz, kurarken karttaki videoyu ya da kaynağı izle.</p>`;
     sahne.insertAdjacentHTML('afterend', `<p class="mute">${esc(not)}</p>${sema}<details id="takip"><summary></summary><p class="mute">Topladığını işaretle, tarayıcın hatırlar.${t === 'sema' ? '' : ' Liste 3D modelden sayıldı, yaklaşıktır.'}</p><ul class="sum"></ul><button type="button">İşaretleri temizle</button></details>`);

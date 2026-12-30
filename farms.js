@@ -433,6 +433,34 @@ export const DESIGNS = [
     eksi: ['Fener ve Yenilenme etkisi ister.', 'Şişeler 2, 3 ya da 4. seviye olmalı.', 'Merkezin 96 blok çevresinde yaratık doğacak yer kalmamalı. Okyanus üstü ya da çok yüksek bir yer seç.', 'Şemayı döndürme, yönü değişince çalışmaz.', 'Totemler üst üste binmez, tek başına saatte 8 çift sandık doldurur.'],
     not: 'Rakamlar zorluk Zor iken ölçülmüş, daha düşük zorlukta şişe yetmeyebilir. Makro ve autoclicker yasak, kılıcı kendin salla.',
     v: [], r: [tmc('y/11k-25k-raid-farm', 'Şema ve anlatım')] },
+  // --- portalsız eklenenler ---
+  { id: 'acelya-seti', name: 'Kendi tozunu üreten açelya seti', ico: 'flower', kat: 'Bitki', zor: 3, tip: 'oto', teorik: true, boy: '25×79×19', out: [['flowering_azalea', 8200], ['azalea', 14200], ['wheat_seeds', 14000]],
+    ne: 'Açelya farmı ile yedi kemik tozu modülü tek şemada. Modüller saatte 14.000 toz üretir, açelya 12.000 harcar, dışarıdan toz almazsın. Ürünler filtreyle ayrılıp sandıklara iner.',
+    adim: ['Her modülün yosuna bakan alttaki fırlatıcısına bir yığın kemik tozu, üstteki fırlatıcısına bir lav kovası koy.', 'Filtre hunilerinin ilk yuvasına 41 ürün, kalan dört yuvasına adını değiştirdiğin birer eşya koy. Farma yakın dört huni çiçekli açelya, sonraki ikisi açelya, son ikisi buğday tohumu içindir.', 'Önce kemik tozu modüllerinin, sonra açelya farmının şalterini aç.', 'Su, tozu açelyaya taşır. Toplanan ürünler filtreden geçip depoya iner.', 'Yosun halı ucuz olduğu için ayrılmaz, kaktüste yok olur.'],
+    mal: [['Yosun bloğu', 673], ['Kemik tozu', 448], ['Huni', 413], ['Cam', 381], ['Çiçekli açelya', 164], ['Slime bloğu', 161], ['Gözlemci', 157], ['Taş', 154], ['Sandık', 120], ['İskele', 98], ['Gübre varili', 93], ['Açelya', 82], ['Buğday tohumu', 82], ['Yapışkan piston', 44], ['Bal bloğu', 21], ['Lav kovası', 21]],
+    arti: ['Kemik tozu satın almazsın.', 'Portal ve shulker kutusu istemez.', 'Deposu ve filtresi şemanın içinde.'], eksi: ['Depo sütunları farmın 30 blok altına iner, orayı boşaltman gerekir.', 'Açelya sandıkları yaklaşık 4 saatte dolar, taşan ürün kaktüste yok olur.', 'Tek açelya farmından çok daha pahalıdır.'],
+    not: 'Rakam iki tasarımın kaynağındaki üretimden hesaplandı. Birleşik hâli oyunda denenmedi.',
+    v: [['eNYZiuVNBe0', 'Kemik tozu modülünün yapımı', 'The Archivists']], r: [tmc('7d/87k-moss-foliage-farm', 'Açelya farmının kaynağı'), tmc('n/tileable-lag-efficient-moss-bone-meal-farm-chromoss', 'Kemik tozu modülünün kaynağı')] },
+  { id: 'chromoss', name: 'Modüllü kemik tozu farmı (Chromoss)', ico: 'moss', kat: 'Bitki', zor: 2, tip: 'oto', boy: '10×67×11, 10 modül', out: [['bone_meal', 20000]],
+    ne: 'Lav ve suyla taş üretir, taşı yosuna çevirir, yosunu gübre varilinde kemik tozu yapar. Her modül saatte 2.000 toz verir, istediğin kadar modülü üst üste koyarsın.',
+    adim: ['Her modülün yosuna bakan alttaki fırlatıcısına bir yığın kemik tozu koy.', 'Ortadaki yosunun üstüne bakan fırlatıcıya bir lav kovası koy.', 'Şemada bırakıcıların önünde duran toz karı koyma. Ürün oradan çıkar, altına huni ve sandık diz.', 'Şalterle açıp kapatırsın.'],
+    mal: [['Yosun bloğu', 882], ['Huni', 400], ['Cam', 221], ['Gözlemci', 220], ['Taş', 220], ['Slime bloğu', 160], ['İskele', 134], ['Gübre varili', 132], ['Yapışkan piston', 52], ['Lav kovası', 30], ['Bal bloğu', 30], ['Fırlatıcı', 20]],
+    arti: ['Tek modülle başlayıp büyütürsün.', 'Çalışırken dışarıdan malzeme istemez.', 'Açelya, meyve ve kakao farmlarını besler.'], eksi: ['Tozu sunucuya satmak az kazandırır. Bloğa çevirip oyunculara sat ya da başka farmda kullan.', 'Arada toz dışında eşya da çıkar, başka farma bağlarken filtre koy.', 'Videodaki chunk loader TeSMP\'de çalışmıyor, onu kurma. Farm sen yanındayken çalışır.'],
+    v: [['eNYZiuVNBe0', 'Blok blok yapım videosu', 'The Archivists']], r: [tmc('n/tileable-lag-efficient-moss-bone-meal-farm-chromoss', 'Bütün boyların şeması ve anlatım')] },
+  { id: 'oto-armadillo', name: 'Otomatik fırçalı armadillo farmı', ico: 'scute', kat: 'Hayvan', zor: 3, tip: 'oto', boy: '18×12×11', out: [['armadillo_scute', 20250]], cost: [['feather', 4500], ['copper_block', 500], ['oak_log', 562]],
+    not: 'Rakam saatte 4.500 tüy verdiğinde çıkan miktar. Tam hızda saatte 162.000 pul verir ama 36.000 tüy, 4.000 bakır bloğu ve 4.500 kütük ister. Tüyün tanesi 8,4$\'ı geçerse zarar edersin.',
+    ne: 'Üreticiler sürekli fırça yapar, fırlatıcılar altı armadilloyu fırçalar. Fırçaları birleştirip dayanıklılığını artırdığı için bir tüyden 4,5 pul çıkarır.',
+    adim: ['Farmı kur, karşılaştırıcıya bağlı her bırakıcıya iki fırça koy.', 'Armadilloları 1×1 yere kapatıp üstlerindeki çite kayışla bağla.', 'Altısı da yerleşince önce magma bloklarını, sonra suyu koy.', 'Tüy, bakır bloğu ve kütüğü doldurup şalteri aç.', 'Şalteri üst üste açıp kapatma, fırçalar boşa gider.'],
+    mal: [['Beyaz boyalı cam', 105], ['Huni', 73], ['Bırakıcı', 60], ['Gözlemci', 58], ['Beyaz beton', 54], ['Karşılaştırıcı', 28], ['Üretici', 20], ['Fırlatıcı', 19], ['Redstone yineleyici', 19], ['Demir kapı', 12], ['Bileme taşı', 6], ['Armadillo', 6], ['Hunili vagon', 2]],
+    arti: ['Elle fırçalamazsın, yanında durman yeter.', 'Bir tüy yaklaşık 9$\'lık pula dönüşür.', 'Malzeme bitince tıkanmaz.'], eksi: ['Gelirini bulabildiğin tüy belirler. Kurmadan önce tüyü nereden alacağını çöz.', 'Şemadaki besleme shulker kutusuyla çalışır. Kutuların yerine sandık koyup malzemeyi elle doldurman gerekir.'],
+    v: [], r: [tmc('94/162k-playerless-armadillo-scute-farm', 'Şema ve anlatım')] },
+  { id: 'koyunlu-yun', name: '64 koyunlu yün farmı', ico: 'wool', kat: 'Hayvan', zor: 2, tip: 'oto', boy: '7×11×22', out: [['white_wool', 4480]], cost: [['iron_ingot', 19]],
+    not: 'Makas masrafı ölçülmedi. Koyun başına ortalama iki yün ve makasın 238 kullanımından hesaplandı.',
+    ne: '64 koyun çimenli bölmelerde otlar, fırlatıcılardaki makaslar yünü kırkar. Kapı ve basamaklar koyunları yerinde tutar.',
+    adim: ['64 koyunu bölmelere yerleştir.', '16 fırlatıcıya makas koy.', 'Koyun ot yedikçe yünü geri gelir, makas yeniden kırkar.', 'Hunili vagonlar yünü depoya taşır.'],
+    mal: [['Çimenli toprak', 294], ['Cilalı kayrak taşı', 76], ['Ray', 67], ['Cam', 64], ['Koyun', 64], ['Ladin kapı', 50], ['Huni', 28], ['Fırlatıcı', 16], ['Makas', 16], ['Bırakıcı', 16], ['Elektrikli ray', 15], ['Sandık', 12], ['Hunili vagon', 2], ['Sandıklı vagon', 1]],
+    arti: ['Üç koyunlu küçük farmın dört katı yün verir.', 'Kemik tozu istemez.', 'Az yer kaplar.'], eksi: ['64 koyunu çoğaltıp yerleştirmek zaman alır.', 'Makaslar biter, ara sıra doldur.', '1.21.8 ve öncesinde bir oyun hatası yüzünden %35 az yün verir.'],
+    v: [['tVRcOPZ-IIQ', 'Tanıtım videosu', 'Dark']], r: [tmc('6d/45k-64-sheep-wool-farm', 'Şema ve anlatım')] },
 ];
 // "Ne arıyorsun?" kısayolları
 export const BEST = [
@@ -470,6 +498,9 @@ export const SEMA = Object.fromEntries([
     'cicek': '1516580069512974426/1516580070649499708/Simple_3gt_flower_farm',
     'orumcek-agi': '1382469328401600634/1382469499634319550/Infesting_Weaving_Potion',
     'bal-petegi': '1387162869636010017/1387165546868641832/80_Hive_Autofilling_Honeycomb_Farm',
+    'chromoss': '1315522702492172300/1575167530463526993/Chromoss_Cube_1x10x1_with_clock_and_dropper_output',
+    'oto-armadillo': '1315522702492172300/1545093061497852014/ARM_2.01g',
+    'koyunlu-yun': '1521299027784634388/1521455490612330567/Darks_Wool_Farm_V2_fix',
     'koylu-bugday': '1250538660219060311/1250538662446370846/Wheat_Tower_v006_1_layer',
   }],
   ['https://www.mediafire.com/file/', '.litematic/file', {
@@ -484,7 +515,7 @@ export const SEMA = Object.fromEntries([
 // Tek başına şema dosyası yok ama modelin blokları asıl dosyayla karşılaştırıldı, birebir aynı: sitedeki model iner. Bu iki listede olmayan modeller şema olarak verilmez
 export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
 // Sitenin kendi tasarımı, şemanın aslı bu model. Oyunda denenmediği düğmenin altında yazar
-export const KENDI = ['uc-kat-hibrit'];
+export const KENDI = ['uc-kat-hibrit', 'acelya-seti'];
 
 // Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
 export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };

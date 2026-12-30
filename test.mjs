@@ -15,7 +15,7 @@ assert.equal(new Set(ids).size, ids.length, 'yinelenen id');
 const art = fs.readFileSync(new URL('./fx.js', import.meta.url), 'utf8').match(/const ART = \{([\s\S]*?)\n\};/)[1];
 for (const [, n, a] of art.matchAll(/(\w+): '([^']+)'/g)) assert.equal(a.length, 64, `ikon ${n} 8x8 değil`);
 // Farm kartları: fiyat, ikon, bağlantı ve kimlikler. --net ile bağlantılar canlı denenir
-assert.equal(DESIGNS.length, 64); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 64);
+assert.equal(DESIGNS.length, 68); assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 68);
 assert.equal(net({ out: [['a', 10]], cost: [['b', 40]] }, { a: 3, b: 1 }), -10);
 for (const c of [['bone_block', 1], ['bone_meal', 9]]) assert.equal(net({ out: [['a', 10]], cost: [c] }, { a: 3, bone_block: 3, bone_meal: 1 / 3 }), 22); // masraf sunucu değil oyuncu fiyatından
 for (const d of DESIGNS) {
