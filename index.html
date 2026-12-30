@@ -379,7 +379,7 @@ dialog{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh 
 <p>Site ile ilgili iletişim için Discord: <b style="color:#fff">fadimrak</b></p>
 </footer>
 <script type="module">
-import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, KENDI, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, spawner, YARATIK, suit, SEVIYE } from './farms.js';
+import { TRICKS, TRAPS, RULES, SPAWNERS, DESIGNS, ZOR, BEST, SEMA, BIREBIR, KENDI, MOBCAP, END_CLOSED, END_ITEMS, PAZAR, gross, net, kemik, sandik, parca, shard, spawner, YARATIK, suit, SEVIYE } from './farms.js';
 import { img, xp, reveal, flip, setSlot } from './fx.js';
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -624,6 +624,7 @@ const yigin = new Map(D.list.map(([n, , s]) => [n, s]));
 // Kartın başındaki uyarılar: fiyat değişince kendiliğinden güncellenir
 function uyarilar(d) {
   const l = [], k = kemik(d, P), c = sandik(d, (i) => yigin.get(names[i]) ?? 64), int = (n) => nf(0).format(n);
+  if (MOBCAP.includes(d.id)) l.push('TeSMP\'de mobcap normalden düşük. Bu farm doğal doğan yaratıklara bağlı, yazan gelirden az verebilir. Ne kadar az vereceği ölçülmedi, önce küçük kurup dene.');
   if (k) {
     const g = gross(d, P), kalan = net(d, P), sinir = nf(1).format(Math.floor(k.sinir * 10) / 10) + '$';
     l.push(toz === 'uret' ? `Kendi kemik tozunla çalıştırmak için saatte ${int(k.n)} kemik bloğu üretmen gerekir. Eksiğini tanesi ${sinir}'dan pahalıya alırsan o kısım zarar ettirir.`

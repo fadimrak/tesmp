@@ -516,6 +516,8 @@ export const SEMA = Object.fromEntries([
 export const BIREBIR = ['mega-demir', 'mega-slime', 'vagon-bambu', 'buz', 'okyanus-baligi', 'kemik-tozu', 'orman-meyvesi'];
 // Sitenin kendi tasarımı, şemanın aslı bu model. Oyunda denenmediği düğmenin altında yazar
 export const KENDI = ['uc-kat-hibrit', 'acelya-seti'];
+// Doğal doğan yaratığa bağlı farmlar: TeSMP'de mobcap normalden düşük, rakamları normal sınırda ölçülmüş
+export const MOBCAP = ['orumcek', 'mega-creeper', 'mob-pirozom', 'mega-guardian', 'genel-mob', 'bogulmus', 'muzik-diski', 'cadi', 'eko-guardian', 'bataklik-slime', 'karakol', 'creeper-farm', 'murekkep', 'parlayan-murekkep', 'okyanus-baligi'];
 
 // Oyuncuların sattığı fiyat. Sunucu bloğa 3$ veriyor ama o fiyata alamazsın. Pazar değişince yalnızca burayı değiştir.
 export const PAZAR = { bone_block: 8, bone_meal: 8 / 9 };
